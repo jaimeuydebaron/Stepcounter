@@ -13,6 +13,9 @@
 #include "rgb.h"
 #include "buttons.h"
 #include "adc.h"
+#include "task_blinky.h"
+#include "task_buttons.h"
+#include "task_joystick.h"
 
 /* Private definitions ------------------------------------------------------*/
 #define TICK_FREQUENCY_HZ 1000
@@ -20,14 +23,15 @@
 
 #define BLINKY_FREQUENCY_HZ 2
 #define BUTTON_TASK_FREQUENCY_HZ 67
+#define JOYSTICK_TASK_FREQUENCY_HZ 67
 
 #define BLINKY_PERIOD_TICKS (TICK_FREQUENCY_HZ/BLINKY_FREQUENCY_HZ)
 #define BUTTON_TASK_PERIOD_TICKS (TICK_FREQUENCY_HZ/BUTTON_TASK_FREQUENCY_HZ)
+#define JOYSTICK_TASK_PERIOD_TICKS (TICK_FREQUENCY_HZ/JOYSTICK_TASK_FREQUENCY_HZ)
 
 static uint32_t blinkyNextRun = 0;
 static uint32_t buttonTaskNextRun = 0; // For differential scheduling
-
-static uint16_t raw_adc[2];
+static uint32_t joystickTaskNextRun = 0;
 
 /* Lab 2 Code below */
 //void app_main(void)
@@ -105,11 +109,13 @@ static uint16_t raw_adc[2];
 /* Lab 3 part 5 and 6 Code */
 void blinky_task_execute(void);
 void button_task_execute(void); // Have to define these before app_main because app_main calls these.
+void joystick_task_execute(void);
 
 void app_main(void)
 {
 	blinkyNextRun = HAL_GetTick() + BLINKY_PERIOD_TICKS;
 	buttonTaskNextRun = HAL_GetTick() + BUTTON_TASK_PERIOD_TICKS;
+	joystickTaskNextRun = HAL_GetTick() + JOYSTICK_TASK_PERIOD_TICKS;
 
 	while (1)
 	{
@@ -123,43 +129,12 @@ void app_main(void)
 		if (ticks > buttonTaskNextRun)
 		{
 			button_task_execute();
-			HAL_ADC_Start_DMA(&hadc1, (uint32_t*)raw_adc, 2);
 			buttonTaskNextRun += BUTTON_TASK_PERIOD_TICKS;
+		}
+		if (ticks > joystickTaskNextRun)
+		{
+			joystick_task_execute();
+			joystickTaskNextRun += JOYSTICK_TASK_PERIOD_TICKS;
 		}
 	}
 }
-
-void blinky_task_execute(void)
-{
-	HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5);
-}
-
-void button_task_execute(void)
-{
-	buttons_update(); // Button polling
-	rgb_colour_all_on();
-
-	if (buttons_checkButton(UP) == PUSHED)
-	{
-		rgb_led_toggle(RGB_UP);
-	}
-	if (buttons_checkButton(DOWN) == PUSHED)
-	{
-		rgb_led_toggle(RGB_DOWN);
-	}
-	if (buttons_checkButton(RIGHT) == PUSHED)
-	{
-		rgb_led_toggle(RGB_RIGHT);
-	}
-	if (buttons_checkButton(LEFT) == PUSHED)
-	{
-		rgb_led_toggle(RGB_LEFT);
-	}
-}
-
-void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc)
-{
-
-}
-
-
