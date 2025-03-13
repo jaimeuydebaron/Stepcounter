@@ -8,7 +8,7 @@
 #ifndef SRC_TASK_JOYSTICK_H_
 #define SRC_TASK_JOYSTICK_H_
 
-void joystick_task_execute(void);
+uint16_t joystick_task_execute(void);
 void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc);
 
 #endif /* SRC_TASK_JOYSTICK_H_ */

@@ -36,6 +36,7 @@ static uint32_t blinkyNextRun = 0;
 static uint32_t buttonTaskNextRun = 0; // For differential scheduling
 static uint32_t joystickTaskNextRun = 0;
 static uint32_t displayTaskNextRun = 0;
+static uint32_t* inputADC;
 
 /* Lab 2 Code below */
 //void app_main(void)
@@ -111,10 +112,6 @@ static uint32_t displayTaskNextRun = 0;
 //}
 
 /* Lab 3 part 5 and 6 Code */
-void blinky_task_execute(void);
-void button_task_execute(void); // Have to define these before app_main because app_main calls these.
-void joystick_task_execute(void);
-void display_task_execute(void);
 
 void app_main(void)
 {
@@ -122,6 +119,7 @@ void app_main(void)
 	buttonTaskNextRun = HAL_GetTick() + BUTTON_TASK_PERIOD_TICKS;
 	joystickTaskNextRun = HAL_GetTick() + JOYSTICK_TASK_PERIOD_TICKS;
 	displayTaskNextRun = HAL_GetTick() + DISPLAY_TASK_PERIOD_TICKS;
+
 	display_init();
 
 	while (1)
@@ -140,12 +138,12 @@ void app_main(void)
 		}
 		if (ticks > joystickTaskNextRun)
 		{
-			joystick_task_execute();
+			inputADC = joystick_task_execute();
 			joystickTaskNextRun += JOYSTICK_TASK_PERIOD_TICKS;
 		}
 		if (ticks > displayTaskNextRun)
 		{
-			display_task_execute();
+			display_task_execute(inputADC);
 			displayTaskNextRun += DISPLAY_TASK_PERIOD_TICKS;
 		}
 	}
