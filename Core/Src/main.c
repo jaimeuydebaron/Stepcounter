@@ -20,6 +20,7 @@
 #include "main.h"
 #include "adc.h"
 #include "dma.h"
+#include "i2c.h"
 #include "gpio.h"
 
 /* Private includes ----------------------------------------------------------*/
@@ -92,6 +93,7 @@ int main(void)
   MX_GPIO_Init();
   MX_DMA_Init();
   MX_ADC1_Init();
+  MX_I2C1_Init();
   /* USER CODE BEGIN 2 */
   rgb_led_all_off(); // Turn off all DS LEDs before program run
   /* USER CODE END 2 */
@@ -102,7 +104,7 @@ int main(void)
   {
     /* USER CODE END WHILE */
 
-	/* USER CODE BEGIN 3 */
+    /* USER CODE BEGIN 3 */
 //	  HAL_Delay(15); // Used to be 200 ms but for button polling we decreased it
 //	  HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5); // Blink LD1
 //	  buttons_update(); // This is button polling

@@ -16,6 +16,7 @@
 #include "task_blinky.h"
 #include "task_buttons.h"
 #include "task_joystick.h"
+#include "task_display.h"
 
 /* Private definitions ------------------------------------------------------*/
 #define TICK_FREQUENCY_HZ 1000
@@ -24,14 +25,17 @@
 #define BLINKY_FREQUENCY_HZ 2
 #define BUTTON_TASK_FREQUENCY_HZ 67
 #define JOYSTICK_TASK_FREQUENCY_HZ 67
+#define DISPLAY_TASK_FREQUENCY_HZ 4
 
 #define BLINKY_PERIOD_TICKS (TICK_FREQUENCY_HZ/BLINKY_FREQUENCY_HZ)
 #define BUTTON_TASK_PERIOD_TICKS (TICK_FREQUENCY_HZ/BUTTON_TASK_FREQUENCY_HZ)
 #define JOYSTICK_TASK_PERIOD_TICKS (TICK_FREQUENCY_HZ/JOYSTICK_TASK_FREQUENCY_HZ)
+#define DISPLAY_TASK_PERIOD_TICKS (TICK_FREQUENCY_HZ/DISPLAY_TASK_FREQUENCY_HZ)
 
 static uint32_t blinkyNextRun = 0;
 static uint32_t buttonTaskNextRun = 0; // For differential scheduling
 static uint32_t joystickTaskNextRun = 0;
+static uint32_t displayTaskNextRun = 0;
 
 /* Lab 2 Code below */
 //void app_main(void)
@@ -110,12 +114,15 @@ static uint32_t joystickTaskNextRun = 0;
 void blinky_task_execute(void);
 void button_task_execute(void); // Have to define these before app_main because app_main calls these.
 void joystick_task_execute(void);
+void display_task_execute(void);
 
 void app_main(void)
 {
 	blinkyNextRun = HAL_GetTick() + BLINKY_PERIOD_TICKS;
 	buttonTaskNextRun = HAL_GetTick() + BUTTON_TASK_PERIOD_TICKS;
 	joystickTaskNextRun = HAL_GetTick() + JOYSTICK_TASK_PERIOD_TICKS;
+	displayTaskNextRun = HAL_GetTick() + DISPLAY_TASK_PERIOD_TICKS;
+	display_init();
 
 	while (1)
 	{
@@ -135,6 +142,11 @@ void app_main(void)
 		{
 			joystick_task_execute();
 			joystickTaskNextRun += JOYSTICK_TASK_PERIOD_TICKS;
+		}
+		if (ticks > displayTaskNextRun)
+		{
+			display_task_execute();
+			displayTaskNextRun += DISPLAY_TASK_PERIOD_TICKS;
 		}
 	}
 }
