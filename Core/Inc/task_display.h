@@ -9,6 +9,6 @@
 #define INC_TASK_DISPLAY_H_
 
 void display_init(void);
-void display_task_execute(uint32_t* inputADC);
+void display_task_execute(bool transmit_enable);
 
 #endif /* INC_TASK_DISPLAY_H_ */

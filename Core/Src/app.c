@@ -17,6 +17,7 @@
 #include "task_buttons.h"
 #include "task_joystick.h"
 #include "task_display.h"
+#include "task_pwm.h"
 
 /* Private definitions ------------------------------------------------------*/
 #define TICK_FREQUENCY_HZ 1000
@@ -36,7 +37,7 @@ static uint32_t blinkyNextRun = 0;
 static uint32_t buttonTaskNextRun = 0; // For differential scheduling
 static uint32_t joystickTaskNextRun = 0;
 static uint32_t displayTaskNextRun = 0;
-static uint32_t* inputADC;
+static bool transmit_enable = true;
 
 /* Lab 2 Code below */
 //void app_main(void)
@@ -119,7 +120,7 @@ void app_main(void)
 	buttonTaskNextRun = HAL_GetTick() + BUTTON_TASK_PERIOD_TICKS;
 	joystickTaskNextRun = HAL_GetTick() + JOYSTICK_TASK_PERIOD_TICKS;
 	displayTaskNextRun = HAL_GetTick() + DISPLAY_TASK_PERIOD_TICKS;
-
+	pwm_init();
 	display_init();
 
 	while (1)
@@ -133,7 +134,7 @@ void app_main(void)
 		}
 		if (ticks > buttonTaskNextRun)
 		{
-			button_task_execute();
+			transmit_enable = button_task_execute(transmit_enable);
 			buttonTaskNextRun += BUTTON_TASK_PERIOD_TICKS;
 		}
 		if (ticks > joystickTaskNextRun)
@@ -143,7 +144,7 @@ void app_main(void)
 		}
 		if (ticks > displayTaskNextRun)
 		{
-			display_task_execute(inputADC);
+			display_task_execute(transmit_enable);
 			displayTaskNextRun += DISPLAY_TASK_PERIOD_TICKS;
 		}
 	}

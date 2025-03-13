@@ -10,7 +10,9 @@
 #include "stdint.h"
 #include "stdio.h"
 #include "task_joystick.h"
+#include "task_buttons.h"
 #include "usart.h"
+#include "tim.h"
 
 #define FONT Font_7x10
 #define COLOUR White
@@ -23,7 +25,7 @@ void display_init(void)
 
 }
 
-void display_task_execute(void)
+void display_task_execute(bool transmit_enable)
 {
 	uint16_t pos_x = joystick_task_execute_return_x();
 	uint16_t pos_y = joystick_task_execute_return_y();
@@ -43,6 +45,10 @@ void display_task_execute(void)
 
 	ssd1306_UpdateScreen();
 
-	HAL_UART_Transmit(&huart2, (uint8_t*) buffer_x, sizeof(buffer_x), 100);
-	HAL_UART_Transmit(&huart2, (uint8_t*) buffer_y, sizeof(buffer_y), 100);
+	if (transmit_enable)
+	{
+		HAL_UART_Transmit(&huart2, (uint8_t*) buffer_x, sizeof(buffer_x), 100);
+		HAL_UART_Transmit(&huart2, (uint8_t*) buffer_y, sizeof(buffer_y), 100);
+	}
+
 }

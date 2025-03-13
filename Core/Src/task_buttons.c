@@ -7,19 +7,26 @@
 
 #include "rgb.h"
 #include "buttons.h"
+#include "tim.h"
+#include "stdbool.h"
+#include "pwm.h"
+#include "task_pwm.h"
 
-void button_task_execute(void)
+static bool transmit_enable = true;
+
+bool button_task_execute(bool transmit_enable)
 {
 	buttons_update(); // Button polling
 	rgb_colour_all_on();
 
 	if (buttons_checkButton(UP) == PUSHED)
 	{
-		rgb_led_toggle(RGB_UP);
+		pwm_task();
 	}
 	if (buttons_checkButton(DOWN) == PUSHED)
 	{
 		rgb_led_toggle(RGB_DOWN);
+		transmit_enable = !transmit_enable;
 	}
 	if (buttons_checkButton(RIGHT) == PUSHED)
 	{
@@ -29,4 +36,7 @@ void button_task_execute(void)
 	{
 		rgb_led_toggle(RGB_LEFT);
 	}
+
+	return transmit_enable;
 }
+
