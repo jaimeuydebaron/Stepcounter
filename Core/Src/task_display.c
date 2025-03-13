@@ -9,13 +9,10 @@
 #include "ssd1306.h"
 #include "stdint.h"
 #include "stdio.h"
+#include "task_joystick.h"
 
-#define FONT Font_11x18
+#define FONT Font_7x10
 #define COLOUR White
-
-
-static uint8_t cursor_x = 0;
-static uint8_t cursor_y = 0;
 
 void display_init(void)
 {
@@ -25,18 +22,21 @@ void display_init(void)
 
 }
 
-void display_task_execute(uint32_t* inputADC)
+void display_task_execute(void)
 {
-	uint16_t pos_y = inputADC[0];
-	uint16_t pos_x = inputADC[1];
-	char buffer_x[20];
-	char buffer_y[20];
-	ssd1306_SetCursor(cursor_x, cursor_y);
+	uint16_t pos_y = joystick_task_execute_return_x();
+	uint16_t pos_x = joystick_task_execute_return_y();
 
-	snprintf(buffer_x, sizeof(buffer_x), "Hello Pablo", pos_x);
-	snprintf(buffer_y, sizeof(buffer_y), "\n%d", pos_y);
+	char buffer_x[32];
+	char buffer_y[32];
 
+	ssd1306_SetCursor(0, 0);
+	snprintf(buffer_x, sizeof(buffer_x), "X: %4d", pos_x);
 	ssd1306_WriteString(buffer_x, FONT, COLOUR);
+
+	ssd1306_SetCursor(0, 11);
+	snprintf(buffer_y, sizeof(buffer_y), "Y: %4d", pos_y);
 	ssd1306_WriteString(buffer_y, FONT, COLOUR);
+
 	ssd1306_UpdateScreen();
 }

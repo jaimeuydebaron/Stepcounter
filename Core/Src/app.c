@@ -138,7 +138,7 @@ void app_main(void)
 		}
 		if (ticks > joystickTaskNextRun)
 		{
-			inputADC = joystick_task_execute();
+			joystick_task_execute();
 			joystickTaskNextRun += JOYSTICK_TASK_PERIOD_TICKS;
 		}
 		if (ticks > displayTaskNextRun)
