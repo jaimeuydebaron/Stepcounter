@@ -21,14 +21,14 @@ uint16_t joystick_task_execute_return_x(void)
 {
 	HAL_ADC_Start_DMA(&hadc1, (uint32_t*)raw_adc, 2);
 
-	return raw_adc[0];
+	return raw_adc[1];
 }
 
 uint16_t joystick_task_execute_return_y(void)
 {
 	HAL_ADC_Start_DMA(&hadc1, (uint32_t*)raw_adc, 2);
 
-	return raw_adc[1];
+	return raw_adc[0];
 }
 
 void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc)

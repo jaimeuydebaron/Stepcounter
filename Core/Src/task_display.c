@@ -10,6 +10,7 @@
 #include "stdint.h"
 #include "stdio.h"
 #include "task_joystick.h"
+#include "usart.h"
 
 #define FONT Font_7x10
 #define COLOUR White
@@ -24,19 +25,24 @@ void display_init(void)
 
 void display_task_execute(void)
 {
-	uint16_t pos_y = joystick_task_execute_return_x();
-	uint16_t pos_x = joystick_task_execute_return_y();
+	uint16_t pos_x = joystick_task_execute_return_x();
+	uint16_t pos_y = joystick_task_execute_return_y();
 
-	char buffer_x[32];
-	char buffer_y[32];
+	char buffer_x[9];
+	char buffer_y[10];
+
+	snprintf(buffer_x, sizeof(buffer_x), "x: %4u ", pos_x);
+	snprintf(buffer_y, sizeof(buffer_y), "y: %4u\r\n", pos_y);
+
 
 	ssd1306_SetCursor(0, 0);
-	snprintf(buffer_x, sizeof(buffer_x), "X: %4d", pos_x);
 	ssd1306_WriteString(buffer_x, FONT, COLOUR);
 
 	ssd1306_SetCursor(0, 11);
-	snprintf(buffer_y, sizeof(buffer_y), "Y: %4d", pos_y);
 	ssd1306_WriteString(buffer_y, FONT, COLOUR);
 
 	ssd1306_UpdateScreen();
+
+	HAL_UART_Transmit(&huart2, (uint8_t*) buffer_x, sizeof(buffer_x), 100);
+	HAL_UART_Transmit(&huart2, (uint8_t*) buffer_y, sizeof(buffer_y), 100);
 }
