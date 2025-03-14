@@ -11,6 +11,8 @@
 typedef struct {
     uint16_t x_pos;
     uint16_t y_pos;
+    uint16_t x_centre;
+    uint16_t y_centre;
     char* x_direction;
     char* y_direction;
     float x_percentage;
