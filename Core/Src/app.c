@@ -37,6 +37,7 @@ static uint32_t blinkyNextRun = 0;
 static uint32_t buttonTaskNextRun = 0; // For differential scheduling
 static uint32_t joystickTaskNextRun = 0;
 static uint32_t displayTaskNextRun = 0;
+static joystick_info_t joystick_info;
 static bool transmit_enable = true;
 
 /* Lab 2 Code below */
@@ -139,12 +140,12 @@ void app_main(void)
 		}
 		if (ticks > joystickTaskNextRun)
 		{
-			joystick_task_execute();
+			joystick_info = joystick_task_execute();
 			joystickTaskNextRun += JOYSTICK_TASK_PERIOD_TICKS;
 		}
 		if (ticks > displayTaskNextRun)
 		{
-			display_task_execute(transmit_enable);
+			display_task_execute(transmit_enable, joystick_info);
 			displayTaskNextRun += DISPLAY_TASK_PERIOD_TICKS;
 		}
 	}

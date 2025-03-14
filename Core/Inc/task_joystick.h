@@ -8,9 +8,18 @@
 #ifndef SRC_TASK_JOYSTICK_H_
 #define SRC_TASK_JOYSTICK_H_
 
-uint16_t joystick_task_execute(void);
-uint16_t joystick_task_execute_return_x(void);
-uint16_t joystick_task_execute_return_y(void);
+typedef struct {
+    uint16_t x_pos;
+    uint16_t y_pos;
+    char* x_direction;
+    char* y_direction;
+    float x_percentage;
+    float y_percentage;
+} joystick_info_t;
+
+joystick_info_t joystick_task_execute(void);
+void joystick_set_pos(void);
+void joystick_set_direction(void);
 void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc);
 
 #endif /* SRC_TASK_JOYSTICK_H_ */
