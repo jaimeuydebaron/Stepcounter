@@ -31,8 +31,8 @@ void display_task_execute(bool transmit_enable, joystick_info_t joystick)
 	char buffer_y[50];
 
 
-	snprintf(buffer_x, sizeof(buffer_x), "x:%4u D:%c P:%3u", joystick.x_pos, *joystick.x_direction, joystick.x_percentage);
-	snprintf(buffer_y, sizeof(buffer_y), "y:%4u D:%c P:%3u\r\n", joystick.y_pos, *joystick.y_direction, joystick.y_percentage);
+	snprintf(buffer_x, sizeof(buffer_x), "x:%4u D:%c P:%3u%%", joystick.x_pos, *joystick.x_direction, joystick.x_percentage);
+	snprintf(buffer_y, sizeof(buffer_y), "y:%4u D:%c P:%3u%%\r\n", joystick.y_pos, *joystick.y_direction, joystick.y_percentage);
 
 
 	ssd1306_SetCursor(0, 0);

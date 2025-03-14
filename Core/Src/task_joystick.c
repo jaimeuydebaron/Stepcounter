@@ -13,10 +13,10 @@
 
 
 #define TOLERANCE 200
-#define RIGHT_MAX 550
-#define LEFT_MAX 4200
-#define UP_MAX 350
-#define DOWN_MAX 4200
+#define RIGHT_MAX 340
+#define LEFT_MAX 4095
+#define UP_MAX 340
+#define DOWN_MAX 4095
 
 static uint16_t raw_adc[2];
 static joystick_info_t joystick;
@@ -63,30 +63,54 @@ void joystick_set_direction(void)
 void joystick_set_percentage(void)
 {
 
+//	if (joystick.x_pos < (joystick.x_centre - TOLERANCE))
+//	{
+//		joystick.x_percentage = (RIGHT_MAX / joystick.x_pos) * 100;
+//	}
+//	else if (joystick.x_pos > (joystick.x_centre + TOLERANCE))
+//	{
+//		joystick.x_percentage = (joystick.x_pos / LEFT_MAX) * 100;
+//	}
+//	else
+//	{
+//		joystick.x_percentage = 0;
+//	}
+//
+//	if (joystick.y_pos < (joystick.y_centre - TOLERANCE))
+//	{
+//		joystick.y_percentage = (UP_MAX / joystick.y_pos) * 100;
+//	}
+//	else if (joystick.y_pos > (joystick.y_centre + TOLERANCE))
+//	{
+//		joystick.y_percentage = (joystick.y_pos / DOWN_MAX) * 100;
+//	} else
+//	{
+//		joystick.y_percentage = 0;
+//	}
+
+	uint16_t space_left = LEFT_MAX - joystick.x_centre;
+	uint16_t space_right = joystick.x_centre - RIGHT_MAX;
+	joystick.x_percentage = 0;
 	if (joystick.x_pos < (joystick.x_centre - TOLERANCE))
 	{
-		joystick.x_percentage = (RIGHT_MAX / joystick.x_pos) * 100;
+		joystick.x_percentage = 100 * (joystick.x_centre - joystick.x_pos) / space_right;
 	}
 	else if (joystick.x_pos > (joystick.x_centre + TOLERANCE))
 	{
-		joystick.x_percentage = (joystick.x_pos / LEFT_MAX) * 100;
-	} else
-	{
-		joystick.x_percentage = 0;
+		joystick.x_percentage = 100 * (joystick.x_pos - joystick.x_centre) / space_left;
 	}
 
+	uint16_t space_up = joystick.y_centre - UP_MAX;
+	uint16_t space_down = DOWN_MAX - joystick.y_centre;
+	joystick.y_percentage = 0;
 	if (joystick.y_pos < (joystick.y_centre - TOLERANCE))
 	{
-		joystick.y_percentage = (UP_MAX / joystick.y_pos) * 100;
+		joystick.y_percentage = 100 * (joystick.y_centre - joystick.y_pos) / space_up;
 	}
 	else if (joystick.y_pos > (joystick.y_centre + TOLERANCE))
 	{
-		joystick.y_percentage = (joystick.y_pos / DOWN_MAX) * 100;
-	} else
-	{
-		joystick.y_percentage = 0;
+		joystick.y_percentage = 100 * (joystick.y_pos - joystick.y_centre) / space_down;
 	}
-
 }
 
 //void joystick_set_centre(void)
