@@ -62,32 +62,6 @@ void joystick_set_direction(void)
 
 void joystick_set_percentage(void)
 {
-
-//	if (joystick.x_pos < (joystick.x_centre - TOLERANCE))
-//	{
-//		joystick.x_percentage = (RIGHT_MAX / joystick.x_pos) * 100;
-//	}
-//	else if (joystick.x_pos > (joystick.x_centre + TOLERANCE))
-//	{
-//		joystick.x_percentage = (joystick.x_pos / LEFT_MAX) * 100;
-//	}
-//	else
-//	{
-//		joystick.x_percentage = 0;
-//	}
-//
-//	if (joystick.y_pos < (joystick.y_centre - TOLERANCE))
-//	{
-//		joystick.y_percentage = (UP_MAX / joystick.y_pos) * 100;
-//	}
-//	else if (joystick.y_pos > (joystick.y_centre + TOLERANCE))
-//	{
-//		joystick.y_percentage = (joystick.y_pos / DOWN_MAX) * 100;
-//	} else
-//	{
-//		joystick.y_percentage = 0;
-//	}
-
 	uint16_t space_left = LEFT_MAX - joystick.x_centre;
 	uint16_t space_right = joystick.x_centre - RIGHT_MAX;
 	joystick.x_percentage = 0;

@@ -27,25 +27,25 @@ Idx Name          Size      VMA       LMA       File off  Algn
                   ALLOC
  11 .ARM.attributes 00000028  00000000  00000000  0000a090  2**0
                   CONTENTS, READONLY
- 12 .debug_info   000199fa  00000000  00000000  0000a0b8  2**0
+ 12 .debug_info   00019a09  00000000  00000000  0000a0b8  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 13 .debug_abbrev 0000428f  00000000  00000000  00023ab2  2**0
+ 13 .debug_abbrev 0000428f  00000000  00000000  00023ac1  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 14 .debug_aranges 00001640  00000000  00000000  00027d48  2**3
+ 14 .debug_aranges 00001640  00000000  00000000  00027d50  2**3
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 15 .debug_rnglists 0000112b  00000000  00000000  00029388  2**0
+ 15 .debug_rnglists 0000112b  00000000  00000000  00029390  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 16 .debug_macro  0001a5b6  00000000  00000000  0002a4b3  2**0
+ 16 .debug_macro  0001a5b6  00000000  00000000  0002a4bb  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 17 .debug_line   00020fe8  00000000  00000000  00044a69  2**0
+ 17 .debug_line   00020fe6  00000000  00000000  00044a71  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 18 .debug_str    0009a1bf  00000000  00000000  00065a51  2**0
+ 18 .debug_str    0009a1bf  00000000  00000000  00065a57  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 19 .comment      00000043  00000000  00000000  000ffc10  2**0
+ 19 .comment      00000043  00000000  00000000  000ffc16  2**0
                   CONTENTS, READONLY
- 20 .debug_frame  000052b4  00000000  00000000  000ffc54  2**2
+ 20 .debug_frame  000052b0  00000000  00000000  000ffc5c  2**2
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 21 .debug_line_str 0000007e  00000000  00000000  00104f08  2**0
+ 21 .debug_line_str 0000007e  00000000  00000000  00104f0c  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
 
 Disassembly of section .text:
@@ -3802,11 +3802,11 @@ void display_task_execute(bool transmit_enable, joystick_info_t joystick)
 {
  8001698:	b084      	sub	sp, #16
  800169a:	b5f0      	push	{r4, r5, r6, r7, lr}
- 800169c:	b09f      	sub	sp, #124	@ 0x7c
+ 800169c:	b08f      	sub	sp, #60	@ 0x3c
  800169e:	af02      	add	r7, sp, #8
  80016a0:	0004      	movs	r4, r0
  80016a2:	2004      	movs	r0, #4
- 80016a4:	2580      	movs	r5, #128	@ 0x80
+ 80016a4:	2540      	movs	r5, #64	@ 0x40
  80016a6:	1940      	adds	r0, r0, r5
  80016a8:	2608      	movs	r6, #8
  80016aa:	46b4      	mov	ip, r6
@@ -3818,11 +3818,11 @@ void display_task_execute(bool transmit_enable, joystick_info_t joystick)
  80016b6:	1dfb      	adds	r3, r7, #7
  80016b8:	1c22      	adds	r2, r4, #0
  80016ba:	701a      	strb	r2, [r3, #0]
-	char buffer_x[50];
-	char buffer_y[50];
+	char buffer_x[19];
+	char buffer_y[20];
 
 
-	snprintf(buffer_x, sizeof(buffer_x), "x:%4u D:%c P:%3u%%", joystick.x_pos, *joystick.x_direction, joystick.x_percentage);
+	snprintf(buffer_x, sizeof(buffer_x), "x:%4u D:%c P:%3u%% ", joystick.x_pos, *joystick.x_direction, joystick.x_percentage);
  80016bc:	2304      	movs	r3, #4
  80016be:	195b      	adds	r3, r3, r5
  80016c0:	2208      	movs	r2, #8
@@ -3848,12 +3848,12 @@ void display_task_execute(bool transmit_enable, joystick_info_t joystick)
  80016e8:	4463      	add	r3, ip
  80016ea:	8a1b      	ldrh	r3, [r3, #16]
  80016ec:	4a2e      	ldr	r2, [pc, #184]	@ (80017a8 <display_task_execute+0x110>)
- 80016ee:	263c      	movs	r6, #60	@ 0x3c
+ 80016ee:	261c      	movs	r6, #28
  80016f0:	19b8      	adds	r0, r7, r6
  80016f2:	9301      	str	r3, [sp, #4]
  80016f4:	9100      	str	r1, [sp, #0]
  80016f6:	0023      	movs	r3, r4
- 80016f8:	2132      	movs	r1, #50	@ 0x32
+ 80016f8:	2113      	movs	r1, #19
  80016fa:	f006 fa17 	bl	8007b2c <sniprintf>
 	snprintf(buffer_y, sizeof(buffer_y), "y:%4u D:%c P:%3u%%\r\n", joystick.y_pos, *joystick.y_direction, joystick.y_percentage);
  80016fe:	2304      	movs	r3, #4
@@ -3886,7 +3886,7 @@ void display_task_execute(bool transmit_enable, joystick_info_t joystick)
  8001734:	9301      	str	r3, [sp, #4]
  8001736:	9100      	str	r1, [sp, #0]
  8001738:	0023      	movs	r3, r4
- 800173a:	2132      	movs	r1, #50	@ 0x32
+ 800173a:	2114      	movs	r1, #20
  800173c:	f006 f9f6 	bl	8007b2c <sniprintf>
 
 
@@ -3933,20 +3933,20 @@ void display_task_execute(bool transmit_enable, joystick_info_t joystick)
  8001782:	19b9      	adds	r1, r7, r6
  8001784:	480b      	ldr	r0, [pc, #44]	@ (80017b4 <display_task_execute+0x11c>)
  8001786:	2364      	movs	r3, #100	@ 0x64
- 8001788:	2232      	movs	r2, #50	@ 0x32
+ 8001788:	2213      	movs	r2, #19
  800178a:	f005 fc5f 	bl	800704c <HAL_UART_Transmit>
 		HAL_UART_Transmit(&huart2, (uint8_t*) buffer_y, sizeof(buffer_y), 100);
  800178e:	1939      	adds	r1, r7, r4
  8001790:	4808      	ldr	r0, [pc, #32]	@ (80017b4 <display_task_execute+0x11c>)
  8001792:	2364      	movs	r3, #100	@ 0x64
- 8001794:	2232      	movs	r2, #50	@ 0x32
+ 8001794:	2214      	movs	r2, #20
  8001796:	f005 fc59 	bl	800704c <HAL_UART_Transmit>
 	}
 
 }
  800179a:	46c0      	nop			@ (mov r8, r8)
  800179c:	46bd      	mov	sp, r7
- 800179e:	b01d      	add	sp, #116	@ 0x74
+ 800179e:	b00d      	add	sp, #52	@ 0x34
  80017a0:	bcf0      	pop	{r4, r5, r6, r7}
  80017a2:	bc08      	pop	{r3}
  80017a4:	b004      	add	sp, #16
@@ -4105,11 +4105,6 @@ void joystick_set_percentage(void)
  8001890:	b580      	push	{r7, lr}
  8001892:	b082      	sub	sp, #8
  8001894:	af00      	add	r7, sp, #0
-//	} else
-//	{
-//		joystick.y_percentage = 0;
-//	}
-
 	uint16_t space_left = LEFT_MAX - joystick.x_centre;
  8001896:	4b46      	ldr	r3, [pc, #280]	@ (80019b0 <joystick_set_percentage+0x120>)
  8001898:	889a      	ldrh	r2, [r3, #4]
