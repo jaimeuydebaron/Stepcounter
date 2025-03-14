@@ -10,7 +10,7 @@
 #include "stdbool.h"
 #include "pwm.h"
 
-#define duty_percent_increase 25
+#define duty_percent_increase 10
 #define max_duty 100
 
 
