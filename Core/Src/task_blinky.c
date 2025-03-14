@@ -5,9 +5,11 @@
  *      Author: juy13
  */
 
+/* Include statements */
 #include "gpio.h"
 
-void blinky_task_execute(void)
+/* Program */
+void blinky_task_execute(void) /* Toggles pin PA5, corresponding to LD1 on the Nucleo board */
 {
 	HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5);
 }

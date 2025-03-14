@@ -5,6 +5,7 @@
  *      Author: juy13
  */
 
+/* Include statements */
 #include "rgb.h"
 #include "buttons.h"
 #include "tim.h"
@@ -12,9 +13,10 @@
 #include "pwm.h"
 #include "task_pwm.h"
 
+/* Program */
 static bool transmit_enable = true;
 
-bool button_task_execute(bool transmit_enable)
+bool button_task_execute(bool transmit_enable) /* Program to toggle DS1-DS4 when SW1-SW4 is pressed */
 {
 	buttons_update(); // Button polling
 	rgb_colour_all_on();

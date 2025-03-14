@@ -40,6 +40,42 @@ static uint32_t displayTaskNextRun = 0;
 static joystick_info_t joystick;
 static bool transmit_enable = true;
 
+void app_main(void) /* Differential scheduler to call tasks at different frequencies */
+{
+	blinkyNextRun = HAL_GetTick() + BLINKY_PERIOD_TICKS;
+	buttonTaskNextRun = HAL_GetTick() + BUTTON_TASK_PERIOD_TICKS;
+	joystickTaskNextRun = HAL_GetTick() + JOYSTICK_TASK_PERIOD_TICKS;
+	displayTaskNextRun = HAL_GetTick() + DISPLAY_TASK_PERIOD_TICKS;
+	pwm_init();
+	display_init();
+
+	while (1)
+	{
+		uint32_t ticks = HAL_GetTick();
+
+		if (ticks > blinkyNextRun)
+		{
+			blinky_task_execute();
+			blinkyNextRun += BLINKY_PERIOD_TICKS;
+		}
+		if (ticks > buttonTaskNextRun)
+		{
+			transmit_enable = button_task_execute(transmit_enable);
+			buttonTaskNextRun += BUTTON_TASK_PERIOD_TICKS;
+		}
+		if (ticks > joystickTaskNextRun)
+		{
+			joystick = joystick_task_execute();
+			joystickTaskNextRun += JOYSTICK_TASK_PERIOD_TICKS;
+		}
+		if (ticks > displayTaskNextRun)
+		{
+			display_task_execute(transmit_enable, joystick);
+			displayTaskNextRun += DISPLAY_TASK_PERIOD_TICKS;
+		}
+	}
+}
+
 /* Lab 2 Code below */
 //void app_main(void)
 //{
@@ -114,39 +150,3 @@ static bool transmit_enable = true;
 //}
 
 /* Lab 3 part 5 and 6 Code */
-
-void app_main(void)
-{
-	blinkyNextRun = HAL_GetTick() + BLINKY_PERIOD_TICKS;
-	buttonTaskNextRun = HAL_GetTick() + BUTTON_TASK_PERIOD_TICKS;
-	joystickTaskNextRun = HAL_GetTick() + JOYSTICK_TASK_PERIOD_TICKS;
-	displayTaskNextRun = HAL_GetTick() + DISPLAY_TASK_PERIOD_TICKS;
-	pwm_init();
-	display_init();
-
-	while (1)
-	{
-		uint32_t ticks = HAL_GetTick();
-
-		if (ticks > blinkyNextRun)
-		{
-			blinky_task_execute();
-			blinkyNextRun += BLINKY_PERIOD_TICKS;
-		}
-		if (ticks > buttonTaskNextRun)
-		{
-			transmit_enable = button_task_execute(transmit_enable);
-			buttonTaskNextRun += BUTTON_TASK_PERIOD_TICKS;
-		}
-		if (ticks > joystickTaskNextRun)
-		{
-			joystick = joystick_task_execute();
-			joystickTaskNextRun += JOYSTICK_TASK_PERIOD_TICKS;
-		}
-		if (ticks > displayTaskNextRun)
-		{
-			display_task_execute(transmit_enable, joystick);
-			displayTaskNextRun += DISPLAY_TASK_PERIOD_TICKS;
-		}
-	}
-}
