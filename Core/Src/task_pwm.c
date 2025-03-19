@@ -27,7 +27,7 @@ void pwm_task(void) /* Program that increases the brightness of DS1 by 10% per p
 {
 	duty_cycle = duty_cycle + DUTY_PERCENT_INCREASE;
 
-	if (duty_cycle > DUTY_PERCENT_INCREASE) {
+	if (duty_cycle > MAX_DUTY) {
 		duty_cycle = 0;
 	}
 	pwm_setDutyCycle(&htim2, TIM_CHANNEL_3, duty_cycle);

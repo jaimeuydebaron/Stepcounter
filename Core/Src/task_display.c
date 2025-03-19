@@ -12,7 +12,7 @@
 #include "stdint.h"
 #include "stdio.h"
 #include "task_joystick.h"
-#include "task_buttons.h"
+#include "stdbool.h"
 #include "usart.h"
 #include "tim.h"
 
@@ -33,11 +33,11 @@ void display_init(void) /* Program that initialises the display */
 
 void display_task_execute(bool transmit_enable, joystick_info_t joystick) /* Program that prints the position of x and y, its direction, and percentage in real time, also handles UART transmissions */
 {
-	char x_buffer[19];
-	char y_buffer[20];
+	static char x_buffer[50];
+	static char y_buffer[50];
 
-	snprintf(x_buffer, sizeof(x_buffer), "x:%4u D:%c P:%3u%% ", joystick.x_pos, *joystick.x_direction, joystick.x_percentage);
-	snprintf(y_buffer, sizeof(x_buffer), "y:%4u D:%c P:%3u%%\r\n", joystick.y_pos, *joystick.y_direction, joystick.y_percentage);
+	snprintf(x_buffer, sizeof(x_buffer), "x:%4u %s %3u%% ", joystick.x_pos, joystick.x_direction, joystick.x_percentage);
+	snprintf(y_buffer, sizeof(y_buffer), "y:%4u %s %3u%%\r\n", joystick.y_pos, joystick.y_direction, joystick.y_percentage);
 
 	ssd1306_SetCursor(CURSOR_ORIGIN_X, CURSOR_ORIGIN_Y);
 	ssd1306_WriteString(x_buffer, FONT, COLOUR);

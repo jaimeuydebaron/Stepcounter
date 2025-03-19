@@ -8,13 +8,10 @@
 /* Include statements */
 #include "rgb.h"
 #include "buttons.h"
-#include "tim.h"
 #include "stdbool.h"
-#include "pwm.h"
 #include "task_pwm.h"
 
 /* Program */
-static bool transmit_enable = true;
 
 bool button_task_execute(bool transmit_enable) /* Program to toggle DS1-DS4 when SW1-SW4 is pressed */
 {

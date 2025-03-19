@@ -29,7 +29,6 @@
 /* USER CODE BEGIN Includes */
 #include "app.h"
 #include "rgb.h"
-#include "buttons.h"
 
 /* USER CODE END Includes */
 
@@ -100,7 +99,7 @@ int main(void)
   MX_USART2_UART_Init();
   MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
-  rgb_led_all_off(); // Turn off all DS LEDs before program run
+
 
   /* USER CODE END 2 */
 

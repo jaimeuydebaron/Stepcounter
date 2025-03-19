@@ -42,6 +42,7 @@ static bool transmit_enable = true;
 
 void app_main(void) /* Differential scheduler to call tasks at different frequencies */
 {
+	rgb_led_all_off(); // Turn off all DS LEDs before program run
 	blinkyNextRun = HAL_GetTick() + BLINKY_PERIOD_TICKS;
 	buttonTaskNextRun = HAL_GetTick() + BUTTON_TASK_PERIOD_TICKS;
 	joystickTaskNextRun = HAL_GetTick() + JOYSTICK_TASK_PERIOD_TICKS;

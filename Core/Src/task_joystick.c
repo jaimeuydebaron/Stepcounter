@@ -10,6 +10,8 @@
 #include "gpio.h"
 #include "adc.h"
 #include "task_joystick.h"
+#include "stdio.h"
+#include "string.h"
 
 /* Program */
 #define TOLERANCE 200
@@ -37,26 +39,26 @@ void joystick_set_direction(void) /* Program that finds the direction of joystic
 
 	if (joystick.x_pos < (joystick.x_centre - TOLERANCE))
 	{
-		joystick.x_direction = "R";
+		strcpy(joystick.x_direction, "Right");
 	}
 	else if (joystick.x_pos > (joystick.x_centre + TOLERANCE))
 	{
-		joystick.x_direction = "L";
+		strcpy(joystick.x_direction, "Left ");
 	} else
 	{
-		joystick.x_direction = "C";
+		strcpy(joystick.x_direction, "Rest ");
 	}
 
 	if (joystick.y_pos < (joystick.y_centre - TOLERANCE))
 	{
-		joystick.y_direction = "U";
+		strcpy(joystick.y_direction, "Up   ");
 	}
 	else if (joystick.y_pos > (joystick.y_centre + TOLERANCE))
 	{
-		joystick.y_direction = "D";
+		strcpy(joystick.y_direction, "Down ");
 	} else
 	{
-		joystick.y_direction = "C";
+		strcpy(joystick.y_direction, "Rest ");
 	}
 }
 
