@@ -19,6 +19,8 @@
 #include "task_display.h"
 #include "task_pwm.h"
 
+#include "state_machine.h"
+
 /* Private definitions ------------------------------------------------------*/
 #define TICK_FREQUENCY_HZ 1000
 #define HZ_TO_TICKS(FREQUENCY_HZ) (TICK_FREQUENCY_HZ/FREQUENCY_HZ)
@@ -63,6 +65,7 @@ void app_main(void) /* Differential scheduler to call tasks at different frequen
 		{
 			transmit_enable = button_task_execute(transmit_enable);
 			buttonTaskNextRun += BUTTON_TASK_PERIOD_TICKS;
+			switch_state_to_testing();
 		}
 		if (ticks > joystickTaskNextRun)
 		{
@@ -76,78 +79,3 @@ void app_main(void) /* Differential scheduler to call tasks at different frequen
 		}
 	}
 }
-
-/* Lab 2 Code below */
-//void app_main(void)
-//{
-//	rgb_colour_all_on();
-//
-//	if (HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_11))
-//	{
-//		rgb_led_on(RGB_UP);
-//	}
-//	else
-//	{
-//		rgb_led_off(RGB_UP);
-//	}
-//	if (HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_1))
-//	{
-//		rgb_led_on(RGB_DOWN);
-//	}
-//	else
-//	{
-//		rgb_led_off(RGB_DOWN);
-//	}
-//	if (HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_10))
-//	{
-//		rgb_led_on(RGB_RIGHT);
-//	}
-//	else
-//	{
-//		rgb_led_off(RGB_RIGHT);
-//	}
-//	if (HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_13))
-//	{
-//		rgb_led_off(RGB_LEFT);
-//	}
-//	else
-//	{
-//		rgb_led_on(RGB_LEFT);
-//	}
-//}
-
-/* Lab 3 part 3 Code below */
-//void HAL_GPIO_EXTI_Rising_Callback(uint16_t GPIO_Pin)
-//{
-//	static int count = 0;
-//	if (GPIO_Pin & GPIO_PIN_10)
-//	{
-//		count++;
-//		rgb_led_toggle(RGB_RIGHT);
-//	}
-//}
-
-/* Lab 3 part 4 Code (Lab 2 Code using buttons.c) */
-//void app_main(void) // Works with a 15 ms update feature
-//{
-//	rgb_colour_all_on();
-//
-//	if (buttons_checkButton(UP) == PUSHED)
-//	{
-//		rgb_led_toggle(RGB_UP);
-//	}
-//	if (buttons_checkButton(DOWN) == PUSHED)
-//	{
-//		rgb_led_toggle(RGB_DOWN);
-//	}
-//	if (buttons_checkButton(RIGHT) == PUSHED)
-//	{
-//		rgb_led_toggle(RGB_RIGHT);
-//	}
-//	if (buttons_checkButton(LEFT) == PUSHED)
-//	{
-//		rgb_led_toggle(RGB_LEFT);
-//	}
-//}
-
-/* Lab 3 part 5 and 6 Code */

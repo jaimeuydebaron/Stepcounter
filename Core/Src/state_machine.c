@@ -5,17 +5,17 @@
  *      Author: juy13
  */
 
-static State current_main_state = STATE_STARTUP;
-static State current_display_state = STATE_STARTUP;
+/*Include statements*/
+#include "task_buttons.h"
+
+static main_state current_main_state = STATE_NORMAL_OPERATION;
+static display_state current_display_state = STATE_CURRENT_STEPS;
 //static State current_unit_state = STATE_STARTUP;
 
 
 void main_state_switcher(void)
 {
     switch (current_main_state) {
-        case STATE_STARTUP:
-
-            break;
         case STATE_TESTING:
 
             break;
