@@ -15,7 +15,7 @@
 
 /* Program */
 #define TOLERANCE 200
-#define RIGHT_MAX 340
+#define RIGHT_MAX 485
 #define LEFT_MAX 4095
 #define UP_MAX 340
 #define DOWN_MAX 4095
@@ -88,6 +88,14 @@ void joystick_set_percentage(void) /* Program that finds the percentage of joyst
 	else if (joystick.y_pos > (joystick.y_centre + TOLERANCE))
 	{
 		joystick.y_percentage = PERCENT_SCALER * (joystick.y_pos - joystick.y_centre) / space_down;
+	}
+	if (joystick.x_percentage >= 100)
+	{
+		joystick.x_percentage = 100;
+	}
+	if (joystick.y_percentage >= 100)
+	{
+		joystick.y_percentage = 100;
 	}
 }
 
