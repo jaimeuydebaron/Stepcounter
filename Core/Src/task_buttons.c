@@ -15,7 +15,7 @@
 
 /* Program */
 static int count = 135;
-static int joystick_count = 135;
+//static int joystick_count = 135;
 static bool transmit_enable = true;
 static system_info_t system_info;
 
@@ -31,7 +31,6 @@ system_info_t button_task_execute(void) /* Program to toggle DS1-DS4 when SW1-SW
 	{
 		pwm_task();
 		system_info.steps += 80;
-
 	}
 
 

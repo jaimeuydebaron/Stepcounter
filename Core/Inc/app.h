@@ -16,9 +16,9 @@ typedef struct {
 	display_state_t display_state;
 	step_goal_units_t step_goal_units;
 	dist_units_t dist_units;
-    int16_t steps;
-    int16_t distance;
-    int16_t goal;
+    uint16_t steps;
+    uint16_t distance;
+    uint16_t goal;
 } system_info_t;
 
 void app_main(void);

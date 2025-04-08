@@ -24,7 +24,6 @@
 #define CURSOR_ORIGIN_X 0
 #define CURSOR_ORIGIN_Y 0
 #define CURSOR_NEW_LINE_Y 11
-#define CURSOR_NEW_NEW_LINE_Y 21
 static system_info_t system_info;
 
 void display_init(void) /* Program that initialises the display */
@@ -46,7 +45,7 @@ void display_task_execute(bool transmit_enable, joystick_info_t joystick) /* Pro
 
 	if (system_info.display_state == STATE_CURRENT_STEPS) {
 		ssd1306_Fill(Black);
-		snprintf(buffer_title, sizeof(buffer_title), "Current Steps     ");
+		snprintf(buffer_title, sizeof(buffer_title), "Current Steps");
 		snprintf(buffer_steps, sizeof(buffer_steps), "%u", system_info.steps);
 
 
@@ -55,41 +54,32 @@ void display_task_execute(bool transmit_enable, joystick_info_t joystick) /* Pro
 		} else if (system_info.step_goal_units == GOAL) {
 			snprintf(buffer_steps, sizeof(buffer_steps), "%u / %u", system_info.steps, system_info.goal);
 		}
-		ssd1306_SetCursor(CURSOR_ORIGIN_X, CURSOR_ORIGIN_Y);
-		ssd1306_WriteString(buffer_title, FONT, COLOUR);
-
-		ssd1306_SetCursor(CURSOR_ORIGIN_X, CURSOR_NEW_LINE_Y);
-		ssd1306_WriteString(buffer_steps, FONT, COLOUR);
 
 	} else if (system_info.display_state == STATE_GOAL_PROGRESS) {
 		ssd1306_Fill(Black);
-		snprintf(buffer_title, sizeof(buffer_title), "Goal Progress    ");
+		snprintf(buffer_title, sizeof(buffer_title), "Goal Progress");
 		uint16_t percentage = (system_info.steps * 100) / system_info.goal;
 		snprintf(buffer_goal, sizeof(buffer_goal), "%u%%", percentage);
-
-		ssd1306_SetCursor(CURSOR_ORIGIN_X, CURSOR_ORIGIN_Y);
-		ssd1306_WriteString(buffer_title, FONT, COLOUR);
-
-		ssd1306_SetCursor(CURSOR_ORIGIN_X, CURSOR_NEW_LINE_Y);
-		ssd1306_WriteString(buffer_goal, FONT, COLOUR);
 
 	} else if (system_info.display_state == STATE_DISTANCE_TRAVELLED) {
 		ssd1306_Fill(Black);
 		snprintf(buffer_title, sizeof(buffer_title), "Distance Traveled");
 		snprintf(buffer_steps, sizeof(buffer_steps), "%u", system_info.steps);
-
+		system_info.distance = system_info.steps * 0.90 / 1000;
 
 		if (system_info.dist_units == KM) {
 			snprintf(buffer_steps, sizeof(buffer_steps), "%u KM", system_info.distance);
 		} else if (system_info.dist_units == YD) {
-			snprintf(buffer_steps, sizeof(buffer_steps), "%u YD", system_info.distance);
+			uint16_t yards = system_info.distance * 1000 * 1.0936133;
+			snprintf(buffer_steps, sizeof(buffer_steps), "%u YD", yards);
 		}
-		ssd1306_SetCursor(CURSOR_ORIGIN_X, CURSOR_ORIGIN_Y);
-		ssd1306_WriteString(buffer_title, FONT, COLOUR);
 
-		ssd1306_SetCursor(CURSOR_ORIGIN_X, CURSOR_NEW_LINE_Y);
-		ssd1306_WriteString(buffer_steps, FONT, COLOUR);
 	}
+	ssd1306_SetCursor(CURSOR_ORIGIN_X, CURSOR_ORIGIN_Y);
+	ssd1306_WriteString(buffer_title, FONT, COLOUR);
+
+	ssd1306_SetCursor(CURSOR_ORIGIN_X, CURSOR_NEW_LINE_Y);
+	ssd1306_WriteString(buffer_steps, FONT, COLOUR);
 
 
 	ssd1306_UpdateScreen();

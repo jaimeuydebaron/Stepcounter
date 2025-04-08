@@ -142,17 +142,16 @@ void joystick_set_percentage(void) /* Program that finds the percentage of joyst
 					just_switched_unit = true;
 				}
 			}
-		}
-		if (system_info.display_state == STATE_DISTANCE_TRAVELLED) {
-			if (system_info.dist_units == KM) {
-				system_info.dist_units = YD;
-				just_switched_unit = true;
-			} else {
-				system_info.dist_units = KM;
-				just_switched_unit = true;
+			if (system_info.display_state == STATE_DISTANCE_TRAVELLED) {
+				if (system_info.dist_units == KM) {
+					system_info.dist_units = YD;
+					just_switched_unit = true;
+				} else {
+					system_info.dist_units = KM;
+					just_switched_unit = true;
+				}
 			}
 		}
-
 	}
 
 
