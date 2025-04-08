@@ -9,7 +9,10 @@
 #define INC_TASK_BUTTONS_H_
 
 #include "stdbool.h"
+#include "app.h"
 
-bool button_task_execute(bool transmit_enable);
+system_info_t button_task_execute(void);
+
+bool transmit(void);
 
 #endif /* INC_TASK_BUTTONS_H_ */

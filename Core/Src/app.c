@@ -11,6 +11,7 @@
 
 /* Private includes ---------------------------------------------------------*/
 #include "rgb.h"
+#include "app.h"
 #include "buttons.h"
 #include "adc.h"
 #include "task_blinky.h"
@@ -41,6 +42,24 @@ static uint32_t joystickTaskNextRun = 0;
 static uint32_t displayTaskNextRun = 0;
 static joystick_info_t joystick;
 static bool transmit_enable = true;
+static system_info_t system_info;
+
+void system_info_init(void)
+{
+	system_info.prev_state = STATE_NORMAL_OPERATION;
+	system_info.current_state = STATE_NORMAL_OPERATION;
+	system_info.display_state = STATE_CURRENT_STEPS;
+	system_info.step_goal_units = STEPS;
+	system_info.dist_units = KM;
+	system_info.steps = 0;
+	system_info.distance = 0;
+	system_info.goal = 1000;
+}
+
+system_info_t get_system_info(void)
+{
+	return system_info;
+}
 
 void app_main(void) /* Differential scheduler to call tasks at different frequencies */
 {
@@ -51,6 +70,8 @@ void app_main(void) /* Differential scheduler to call tasks at different frequen
 	displayTaskNextRun = HAL_GetTick() + DISPLAY_TASK_PERIOD_TICKS;
 	pwm_init();
 	display_init();
+	system_info_init();
+
 
 	while (1)
 	{
@@ -63,19 +84,26 @@ void app_main(void) /* Differential scheduler to call tasks at different frequen
 		}
 		if (ticks > buttonTaskNextRun)
 		{
-			transmit_enable = button_task_execute(transmit_enable);
+			system_info = button_task_execute();
+			transmit_enable = transmit();
 			buttonTaskNextRun += BUTTON_TASK_PERIOD_TICKS;
-			switch_state_to_testing();
+
 		}
 		if (ticks > joystickTaskNextRun)
 		{
-			joystick = joystick_task_execute();
+			system_info = joystick_task_execute();
+			joystick = get_joystick_info();
+
 			joystickTaskNextRun += JOYSTICK_TASK_PERIOD_TICKS;
 		}
 		if (ticks > displayTaskNextRun)
 		{
+
 			display_task_execute(transmit_enable, joystick);
 			displayTaskNextRun += DISPLAY_TASK_PERIOD_TICKS;
 		}
 	}
 }
+
+
+

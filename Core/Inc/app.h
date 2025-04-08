@@ -7,10 +7,27 @@
 
 #ifndef INC_APP_H_
 #define INC_APP_H_
+#include "stdint.h"
+#include "state_machine.h"
+
+typedef struct {
+	main_state_t prev_state;
+	main_state_t current_state;
+	display_state_t display_state;
+	step_goal_units_t step_goal_units;
+	dist_units_t dist_units;
+    int16_t steps;
+    int16_t distance;
+    int16_t goal;
+} system_info_t;
 
 void app_main(void);
-void blinky_task_execute(void);
-void button_task_execute(void);
-void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc);
+system_info_t get_system_info(void);
+//void blinky_task_execute(void);
+//void button_task_execute(void);
+//void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc);
+void system_info_init(void);
+
+
 
 #endif /* INC_APP_H_ */

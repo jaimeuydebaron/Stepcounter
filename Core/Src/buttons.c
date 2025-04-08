@@ -67,6 +67,12 @@ buttonProperties_t buttons[NUM_BUTTONS] =
 			.port = GPIOC,
 			.pin = GPIO_PIN_10,
 			.normalState = GPIO_PIN_RESET
+		},
+		[JOYSTICK] =
+		{
+			.port = GPIOB,
+			.pin = GPIO_PIN_1,
+			.normalState = GPIO_PIN_RESET
 		}
 };
 

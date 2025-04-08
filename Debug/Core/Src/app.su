@@ -1,1 +1,3 @@
-../Core/Src/app.c:43:6:app_main	72	static
+../Core/Src/app.c:47:6:system_info_init	8	static
+../Core/Src/app.c:59:15:get_system_info	16	static
+../Core/Src/app.c:64:6:app_main	88	static
