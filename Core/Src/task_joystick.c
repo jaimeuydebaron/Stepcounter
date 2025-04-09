@@ -108,9 +108,9 @@ void joystick_set_percentage(void) /* Program that finds the percentage of joyst
 		}
 	}
 
-	if (joystick.x_percentage >= 100)
+	if (joystick.x_percentage >= 75)
 	{
-		joystick.x_percentage = 100;
+//		joystick.x_percentage = 100;
 		if ((joystick.x_pos < (joystick.x_centre - TOLERANCE)) && (just_switched_screen == false)){
 			if (system_info.display_state >= 2) {
 				system_info.display_state = 0;
@@ -129,9 +129,10 @@ void joystick_set_percentage(void) /* Program that finds the percentage of joyst
 			}
 		}
 	}
-	if (joystick.y_percentage >= 100)
+
+	if (joystick.y_percentage >= 80)
 	{
-		joystick.y_percentage = 100;
+//		joystick.y_percentage = 100;
 		if ((joystick.y_pos < (joystick.y_centre - TOLERANCE)) && (just_switched_unit == false)) {
 			if (system_info.display_state == STATE_CURRENT_STEPS) {
 				if (system_info.step_goal_units == STEPS) {

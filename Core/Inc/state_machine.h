@@ -26,6 +26,11 @@ typedef enum {
 } step_goal_units_t;
 
 typedef enum {
+	GOAL_NORMAL,
+	GOAL_SET,
+} goal_state_t;
+
+typedef enum {
 	KM,
 	YD,
 } dist_units_t;

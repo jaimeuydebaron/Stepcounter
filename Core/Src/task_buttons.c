@@ -12,12 +12,16 @@
 #include "task_pwm.h"
 #include "app.h"
 #include "state_machine.h"
+#include "main.h"
 
 /* Program */
 static int count = 135;
-//static int joystick_count = 135;
 static bool transmit_enable = true;
 static system_info_t system_info;
+static uint16_t start_tick = 0;
+static uint16_t stop_tick = 0;
+static bool just_switched_goal = false;
+
 
 system_info_t button_task_execute(void) /* Program to toggle DS1-DS4 when SW1-SW4 is pressed */
 {
@@ -26,18 +30,12 @@ system_info_t button_task_execute(void) /* Program to toggle DS1-DS4 when SW1-SW
 	rgb_colour_all_on();
 	count ++;
 
-
-	if (buttons_checkButton(UP) == PUSHED)
-	{
+	if (buttons_checkButton(UP) == PUSHED) {
 		pwm_task();
-		system_info.steps += 80;
+		system_info.steps += 80; // Add 80 steps everytime button up is pressed
 	}
-
-
-	if (buttons_checkButton(DOWN) == PUSHED)
-	{
+	if (buttons_checkButton(DOWN) == PUSHED) {
 		rgb_led_toggle(RGB_DOWN);
-		transmit_enable = !transmit_enable;
 
 		if 	(count <= 67)
 		{
@@ -50,19 +48,38 @@ system_info_t button_task_execute(void) /* Program to toggle DS1-DS4 when SW1-SW
 		}
 		count = 0;
 	}
-
-	if (buttons_checkButton(RIGHT) == PUSHED)
-	{
+	if (buttons_checkButton(RIGHT) == PUSHED) {
 		rgb_led_toggle(RGB_RIGHT);
 	}
-	if (buttons_checkButton(LEFT) == PUSHED)
-	{
+	if (buttons_checkButton(LEFT) == PUSHED) {
 		rgb_led_toggle(RGB_LEFT);
 	}
-	if (buttons_checkButton(JOYSTICK) == PUSHED)
-	{
 
+	if (system_info.display_state == STATE_GOAL_PROGRESS) {
+		switch (buttons_checkButton(JOYSTICK)) {
+			case PUSHED:
+				start_tick = HAL_GetTick();
+			break;
+			case RELEASED:
+				stop_tick = HAL_GetTick();
+			break;
+			case NO_CHANGE:
+
+			break;
+		}
+		if (stop_tick - start_tick >= 67) {
+			just_switched_goal = !just_switched_goal;
+			stop_tick = 0;
+			start_tick = 0;
+		}
+		if (just_switched_goal) {
+			system_info.goal_state = GOAL_SET;
+
+		} else {
+			system_info.goal_state = GOAL_NORMAL;
+		}
 	}
+
 
 	return system_info;
 

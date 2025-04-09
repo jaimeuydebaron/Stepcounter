@@ -49,11 +49,13 @@ void system_info_init(void)
 	system_info.prev_state = STATE_NORMAL_OPERATION;
 	system_info.current_state = STATE_NORMAL_OPERATION;
 	system_info.display_state = STATE_CURRENT_STEPS;
+	system_info.goal_state = GOAL_NORMAL;
 	system_info.step_goal_units = STEPS;
 	system_info.dist_units = KM;
 	system_info.steps = 0;
 	system_info.distance = 0;
 	system_info.goal = 1000;
+	system_info.temp_count = 0;
 }
 
 system_info_t get_system_info(void)
