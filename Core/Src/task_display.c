@@ -11,75 +11,96 @@
 #include "ssd1306.h"
 #include "stdint.h"
 #include "stdio.h"
-#include "task_joystick.h"
-#include "stdbool.h"
 #include "usart.h"
-#include "tim.h"
 #include "app.h"
-#include "state_machine.h"
 
 /* Program */
 #define FONT Font_7x10
 #define COLOUR White
+
 #define CURSOR_ORIGIN_X 0
 #define CURSOR_ORIGIN_Y 0
 #define CURSOR_NEW_LINE_Y 11
-static system_info_t system_info;
 
-void display_init(void) /* Program that initialises the display */
+#define BUFFER_SIZE 50
+
+#define STEP_TO_DISTANCE 0.9
+#define METER_TO_KILOMETRE 1000
+#define METER_TO_YARD 1.0936133
+#define PERCENT_SCALE 100
+
+static system_info_t system_info;
+static uint8_t percentage;
+static uint16_t yards;
+
+void display_init(void)
 {
 	ssd1306_Init();
-	ssd1306_SetCursor(CURSOR_ORIGIN_X, CURSOR_ORIGIN_Y);
-	//ssd1306_WriteString("Hello world!", Font_7x10, White);
-
 }
 
-void display_task_execute(bool transmit_enable, joystick_info_t joystick) /* Program that prints the position of x and y, its direction, and percentage in real time, also handles UART transmissions */
+void display_task_execute(void)
 {
+	// Get system information using getter function
 	system_info = get_system_info();
 
-	static char buffer_title[50];
-	static char buffer_info[50];
+	// Declare title and information buffers
+	static char buffer_title[BUFFER_SIZE];
+	static char buffer_info[BUFFER_SIZE];
 
-	if (system_info.display_state == STATE_CURRENT_STEPS) {
-		ssd1306_Fill(Black);
-		snprintf(buffer_title, sizeof(buffer_title), "Current Steps");
-		snprintf(buffer_info, sizeof(buffer_info), "%u", system_info.steps);
+	// Switch-case to handle different main display types
+	// Nested switch-cases are for substates for each type of display
+	switch (system_info.display_state) {
+		case STATE_CURRENT_STEPS:
+			ssd1306_Fill(Black);
+			snprintf(buffer_title, sizeof(buffer_title), "Current Steps");
 
 
-		if (system_info.step_goal_units == STEPS) {
-			snprintf(buffer_info, sizeof(buffer_info), "%u", system_info.steps);
-		} else if (system_info.step_goal_units == GOAL) {
-			snprintf(buffer_info, sizeof(buffer_info), "%u / %u", system_info.steps, system_info.goal);
-		}
+			switch (system_info.step_goal_units) {
+				case STEPS:
+					snprintf(buffer_info, sizeof(buffer_info), "%u Steps", system_info.steps);
+				break;
+				case GOAL:
+					snprintf(buffer_info, sizeof(buffer_info), "%u / %u", system_info.steps, system_info.goal);
+				break;
+			}
+		break;
+
+		case STATE_GOAL_PROGRESS:
+			ssd1306_Fill(Black);
+
+			switch (system_info.goal_state) {
+				case GOAL_NORMAL:
+					snprintf(buffer_title, sizeof(buffer_title), "Goal Progress");
+					percentage = (system_info.steps * PERCENT_SCALE) / system_info.goal;
+					snprintf(buffer_info, sizeof(buffer_info), "%u%%", percentage);
+				break;
+				case GOAL_SET:
+					snprintf(buffer_title, sizeof(buffer_title), "Set Your Goal !!");
+					snprintf(buffer_info, sizeof(buffer_info), "New Goal: %u", system_info.goal);
+				break;
+			}
+		break;
+
+		case STATE_DISTANCE_TRAVELLED:
+			ssd1306_Fill(Black);
+			snprintf(buffer_title, sizeof(buffer_title), "Distance Travelled");
+
+			system_info.distance = system_info.steps * STEP_TO_DISTANCE / METER_TO_KILOMETRE;
+
+			switch (system_info.dist_units) {
+				case KM:
+					snprintf(buffer_info, sizeof(buffer_info), "%u KM", system_info.distance);
+				break;
+				case YD:
+					yards = system_info.distance * METER_TO_KILOMETRE * METER_TO_YARD;
+					snprintf(buffer_info, sizeof(buffer_info), "%u YD", yards);
+				break;
+			}
+		break;
 
 	}
-	if (system_info.display_state == STATE_GOAL_PROGRESS) {
-		ssd1306_Fill(Black);
-		if (system_info.goal_state == GOAL_NORMAL) {
-			snprintf(buffer_title, sizeof(buffer_title), "Goal Progress");
-			uint16_t percentage = (system_info.steps * 100) / system_info.goal;
-			snprintf(buffer_info, sizeof(buffer_info), "%u%%", percentage);
-		} else if (system_info.goal_state == GOAL_SET) {
-			snprintf(buffer_title, sizeof(buffer_title), "Set Your Goal");
-			snprintf(buffer_info, sizeof(buffer_info), "Goal: %u", system_info.goal);
-		}
 
-	}
-	if (system_info.display_state == STATE_DISTANCE_TRAVELLED) {
-		ssd1306_Fill(Black);
-		snprintf(buffer_title, sizeof(buffer_title), "Distance Traveled");
-		snprintf(buffer_info, sizeof(buffer_info), "%u", system_info.steps);
-		system_info.distance = system_info.steps * 0.90 / 1000;
-
-		if (system_info.dist_units == KM) {
-			snprintf(buffer_info, sizeof(buffer_info), "%u KM", system_info.distance);
-		} else if (system_info.dist_units == YD) {
-			uint16_t yards = system_info.distance * 1000 * 1.0936133;
-			snprintf(buffer_info, sizeof(buffer_info), "%u YD", yards);
-		}
-
-	}
+	// Setting write cursor, writing buffer outputs, and updating the screen
 	ssd1306_SetCursor(CURSOR_ORIGIN_X, CURSOR_ORIGIN_Y);
 	ssd1306_WriteString(buffer_title, FONT, COLOUR);
 
@@ -94,36 +115,4 @@ void display_task_execute(bool transmit_enable, joystick_info_t joystick) /* Pro
 //		HAL_UART_Transmit(&huart2, (uint8_t*) x_buffer, sizeof(x_buffer), HAL_MAX_DELAY);
 //		HAL_UART_Transmit(&huart2, (uint8_t*) y_buffer, sizeof(y_buffer), HAL_MAX_DELAY);
 //	}
-
-	/* Debug code*/
-	static char buffer_a[100];
-//	static char buffer_b[50];
-//	static char buffer_c[50];
-
-	if (system_info.goal_state == GOAL_NORMAL) {
-		snprintf(buffer_a, sizeof(buffer_a), "NORMAL\n\r");
-	}
-	if (system_info.goal_state == GOAL_SET){
-		snprintf(buffer_a, sizeof(buffer_a), "SET STATE\n\r");;
-	}
-
-//	snprintf(buffer_b, sizeof(buffer_b), "%u\n\r", system_info.temp_count);
-
-//	if (system_info.display_state == STATE_GOAL_PROGRESS) {
-//		snprintf(buffer_a, sizeof(buffer_a), "goal progress\n\r");
-//	}
-//	if (system_info.display_state == STATE_CURRENT_STEPS) {
-//		snprintf(buffer_a, sizeof(buffer_a), "steps\n\r");
-//	}
-//	if (system_info.display_state == STATE_DISTANCE_TRAVELLED) {
-//		snprintf(buffer_a, sizeof(buffer_a), "distance travelled\n\r");;
-//	}
-
-//	snprintf(buffer_b, sizeof(buffer_b), "%u steps\n\r", system_info.steps);
-//	snprintf(buffer_c, sizeof(buffer_c), "%u goal\n\r", system_info.goal);
-	HAL_UART_Transmit(&huart2, (uint8_t*) buffer_a, sizeof(buffer_a), HAL_MAX_DELAY);
-//	HAL_UART_Transmit(&huart2, (uint8_t*) buffer_b, sizeof(buffer_b), HAL_MAX_DELAY);
-//	HAL_UART_Transmit(&huart2, (uint8_t*) buffer_c, sizeof(buffer_c), HAL_MAX_DELAY);
 }
-
-

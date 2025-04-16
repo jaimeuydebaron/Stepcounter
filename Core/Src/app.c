@@ -21,7 +21,6 @@
 #include "task_pwm.h"
 #include "pwm.h"
 
-#include "state_machine.h"
 
 /* Private definitions ------------------------------------------------------*/
 #define TICK_FREQUENCY_HZ 1000
@@ -42,7 +41,6 @@ static uint32_t buttonTaskNextRun = 0; // For differential scheduling
 static uint32_t joystickTaskNextRun = 0;
 static uint32_t displayTaskNextRun = 0;
 static joystick_info_t joystick;
-static bool transmit_enable = true;
 static system_info_t system_info;
 
 void system_info_init(void)
@@ -90,7 +88,6 @@ void app_main(void) /* Differential scheduler to call tasks at different frequen
 		if (ticks > buttonTaskNextRun)
 		{
 			system_info = button_task_execute();
-			transmit_enable = transmit();
 			buttonTaskNextRun += BUTTON_TASK_PERIOD_TICKS;
 
 		}
@@ -104,7 +101,7 @@ void app_main(void) /* Differential scheduler to call tasks at different frequen
 		if (ticks > displayTaskNextRun)
 		{
 
-			display_task_execute(transmit_enable, joystick);
+			display_task_execute();
 			displayTaskNextRun += DISPLAY_TASK_PERIOD_TICKS;
 		}
 //		pwm_setDutyCycle(&htim16, TIM_CHANNEL_1, 50);

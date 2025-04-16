@@ -11,50 +11,34 @@
 #include "stdbool.h"
 #include "task_pwm.h"
 #include "app.h"
-#include "state_machine.h"
+
 #include "main.h"
 
 /* Program */
-static int count = 135;
-static bool transmit_enable = true;
+#define TEST_STEP_INCREMENT 80
+#define DOUBLE_TAP_THRESHOLD 67
+
+static int double_tap_count = 135;
 static system_info_t system_info;
 static uint16_t start_tick = 0;
 static uint16_t stop_tick = 0;
 static bool just_switched_goal = false;
 
-
-system_info_t button_task_execute(void) /* Program to toggle DS1-DS4 when SW1-SW4 is pressed */
+void switch_to_testing(void)
 {
-	buttons_update(); // Button polling
-	system_info = get_system_info();
-	rgb_colour_all_on();
-	count ++;
-
-	if (buttons_checkButton(UP) == PUSHED) {
-		pwm_task();
-		system_info.steps += 80; // Add 80 steps everytime button up is pressed
-	}
-	if (buttons_checkButton(DOWN) == PUSHED) {
-		rgb_led_toggle(RGB_DOWN);
-
-		if 	(count <= 67)
-		{
-			if (system_info.current_state != STATE_TESTING) {
-				system_info.prev_state = system_info.current_state;
-				system_info.current_state = STATE_TESTING;
-			} else {
-				system_info.current_state = system_info.prev_state;
-			}
+	if 	(double_tap_count <= DOUBLE_TAP_THRESHOLD) {
+		if (system_info.current_state != STATE_TESTING) {
+			system_info.prev_state = system_info.current_state;
+			system_info.current_state = STATE_TESTING;
+		} else {
+			system_info.current_state = system_info.prev_state;
 		}
-		count = 0;
 	}
-	if (buttons_checkButton(RIGHT) == PUSHED) {
-		rgb_led_toggle(RGB_RIGHT);
-	}
-	if (buttons_checkButton(LEFT) == PUSHED) {
-		rgb_led_toggle(RGB_LEFT);
-	}
+	double_tap_count = 0;
+}
 
+void switch_to_goal_setting(void)
+{
 	if (system_info.display_state == STATE_GOAL_PROGRESS) {
 		switch (buttons_checkButton(JOYSTICK)) {
 			case PUSHED:
@@ -67,9 +51,9 @@ system_info_t button_task_execute(void) /* Program to toggle DS1-DS4 when SW1-SW
 
 			break;
 		}
-		if (stop_tick - start_tick >= 67) {
+		if (stop_tick - start_tick >= DOUBLE_TAP_THRESHOLD) {
 			just_switched_goal = !just_switched_goal;
-			stop_tick = 1;
+			stop_tick = 0;
 			start_tick = 0;
 		}
 		if (just_switched_goal) {
@@ -92,16 +76,33 @@ system_info_t button_task_execute(void) /* Program to toggle DS1-DS4 when SW1-SW
 			break;
 		}
 	}
-
-
-	return system_info;
-
-
 }
 
-bool transmit(void)
+void check_buttons(void)
 {
-	return transmit_enable;
+	if (buttons_checkButton(UP) == PUSHED) {
+		pwm_task();
+		system_info.steps += TEST_STEP_INCREMENT; // Add 80 steps every time button up is pressed
+	}
+	if (buttons_checkButton(DOWN) == PUSHED) {
+		rgb_led_toggle(RGB_DOWN);
+		switch_to_testing();
+	}
+	if (buttons_checkButton(RIGHT) == PUSHED) {
+		rgb_led_toggle(RGB_RIGHT);
+	}
+	if (buttons_checkButton(LEFT) == PUSHED) {
+		rgb_led_toggle(RGB_LEFT);
+	}
 }
 
-
+system_info_t button_task_execute(void)
+{
+	buttons_update();
+	system_info = get_system_info();
+	rgb_colour_all_on();
+	double_tap_count++;
+	check_buttons();
+	switch_to_goal_setting();
+	return system_info;
+}

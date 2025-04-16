@@ -13,30 +13,51 @@
 #include "stdio.h"
 #include "string.h"
 #include "app.h"
-#include "state_machine.h"
 #include "stdbool.h"
 #include "pwm.h"
 
 /* Program */
 #define TOLERANCE 200
+
 #define RIGHT_MAX 485
 #define LEFT_MAX 4095
+
 #define UP_MAX 340
 #define DOWN_MAX 4095
+
+#define X_CENTRE 2280
+#define Y_CENTRE 2290
+
 #define PERCENT_SCALER 100
 #define PERCENT_RESET 0
+
+#define TEST_CHANGE_STEPS_SCALER 0.01
+#define JOYSTICK_TRIGGER_THRESHOLD 55
+
+#define BUZZER_DURATION 1500
+#define BUZZER_HALF_DUTY 50
+
 
 static uint16_t raw_adc[3];
 static joystick_info_t joystick;
 static system_info_t system_info;
-//static int count = 0;
+
 static bool just_switched_screen = false;
 static bool just_switched_unit = false;
+static bool goal_reached = false;
 static bool buzzer_played = false;
+
+static uint16_t buzzer_count;
 static uint16_t potentiometer;
 static uint16_t new_goal;
 
-void joystick_set_pos(void) /* Program to set the position of the joystick into a struct at all times */
+static uint16_t space_left;
+static uint16_t space_right;
+static uint16_t space_up;
+static uint16_t space_down;
+
+
+void joystick_get_pos(void)
 {
 	HAL_ADC_Start_DMA(&hadc1, (uint32_t*)raw_adc, 3);
 	potentiometer = raw_adc[0];
@@ -44,79 +65,58 @@ void joystick_set_pos(void) /* Program to set the position of the joystick into 
 	joystick.x_pos = raw_adc[2];
 }
 
-void joystick_set_direction(void) /* Program that finds the direction of joystick displacement */
+void testing_add_steps(void)
 {
-	joystick.x_centre = 2280;
-	joystick.y_centre = 2290;
-
-	if (joystick.x_pos < (joystick.x_centre - TOLERANCE)) {
-		strcpy(joystick.x_direction, "Right");
-	} else if (joystick.x_pos > (joystick.x_centre + TOLERANCE)) {
-		strcpy(joystick.x_direction, "Left ");
-	} else {
-		strcpy(joystick.x_direction, "Rest ");
+	if ((system_info.current_state == STATE_TESTING) && (system_info.steps <= system_info.goal)) {
+		system_info.steps += joystick.y_percentage * TEST_CHANGE_STEPS_SCALER * system_info.goal / 100;
+		if (system_info.steps >= system_info.goal) {
+			system_info.steps = system_info.goal;
+		}
 	}
+}
 
-	if (joystick.y_pos < (joystick.y_centre - TOLERANCE)) {
-		strcpy(joystick.y_direction, "Up   ");
-	} else if (joystick.y_pos > (joystick.y_centre + TOLERANCE)) {
-		strcpy(joystick.y_direction, "Down ");
-	} else {
-		strcpy(joystick.y_direction, "Rest ");
+void testing_subtract_steps(void)
+{
+	if ((system_info.current_state == STATE_TESTING) && (system_info.steps >= 0)) {
+		system_info.steps -= joystick.y_percentage * TEST_CHANGE_STEPS_SCALER * system_info.goal / 100;
+		if (system_info.steps <= 0) {
+			system_info.steps = 0;
+		}
 	}
-
 }
 
 void joystick_set_percentage(void) /* Program that finds the percentage of joystick displacement */
 {
-	uint16_t space_left = LEFT_MAX - joystick.x_centre;
-	uint16_t space_right = joystick.x_centre - RIGHT_MAX;
+	joystick.x_centre = X_CENTRE;
+	joystick.y_centre = Y_CENTRE;
+
+	space_left = LEFT_MAX - joystick.x_centre;
+	space_right = joystick.x_centre - RIGHT_MAX;
 	joystick.x_percentage = PERCENT_RESET;
 
-	if (joystick.x_pos < (joystick.x_centre - TOLERANCE))
-	{
+	if (joystick.x_pos < (joystick.x_centre - TOLERANCE)) {
 		joystick.x_percentage = PERCENT_SCALER * (joystick.x_centre - joystick.x_pos) / space_right;
 
-	}
-	else if (joystick.x_pos > (joystick.x_centre + TOLERANCE))
-	{
+	} else if (joystick.x_pos > (joystick.x_centre + TOLERANCE)) {
 		joystick.x_percentage = PERCENT_SCALER * (joystick.x_pos - joystick.x_centre) / space_left;
 	}
 
-	uint16_t space_up = joystick.y_centre - UP_MAX;
-	uint16_t space_down = DOWN_MAX - joystick.y_centre;
+	space_up = joystick.y_centre - UP_MAX;
+	space_down = DOWN_MAX - joystick.y_centre;
 	joystick.y_percentage = PERCENT_RESET;
-
-
-	if (joystick.y_pos < (joystick.y_centre - TOLERANCE))
-	{
-
+	if (joystick.y_pos < (joystick.y_centre - TOLERANCE)) {
 		joystick.y_percentage = PERCENT_SCALER * (joystick.y_centre - joystick.y_pos) / space_up;
-
-		if ((system_info.current_state == STATE_TESTING) && (system_info.steps < system_info.goal)) {
-			system_info.steps += joystick.y_percentage * 0.05;
-			if (system_info.steps >= system_info.goal) {
-				system_info.steps = system_info.goal;
-			}
-		}
-
-	}
-	else if (joystick.y_pos > (joystick.y_centre + TOLERANCE))
-	{
-
+		testing_add_steps();
+	} else if (joystick.y_pos > (joystick.y_centre + TOLERANCE)) {
 		joystick.y_percentage = PERCENT_SCALER * (joystick.y_pos - joystick.y_centre) / space_down;
-
-		if ((system_info.current_state == STATE_TESTING) && (system_info.steps > 0)) {
-			system_info.steps -= joystick.y_percentage * 0.05;
-			if (system_info.steps <= 0) {
-				system_info.steps = 0;
-			}
-		}
+		testing_subtract_steps();
 	}
 
-	if (joystick.x_percentage >= 75)
-	{
-//		joystick.x_percentage = 100;
+}
+
+void change_screen(void)
+{
+	if (joystick.x_percentage >= JOYSTICK_TRIGGER_THRESHOLD) {
 		if ((joystick.x_pos < (joystick.x_centre - TOLERANCE)) && (just_switched_screen == false)){
 			if (system_info.display_state >= 2) {
 				system_info.display_state = 0;
@@ -135,12 +135,17 @@ void joystick_set_percentage(void) /* Program that finds the percentage of joyst
 			}
 		}
 	}
+	if (joystick.x_percentage == 0) {
+		just_switched_screen = false;
+	}
+}
 
-	if (joystick.y_percentage >= 80)
-	{
-//		joystick.y_percentage = 100;
+void change_units(void)
+{
+
+	if (joystick.y_percentage >= JOYSTICK_TRIGGER_THRESHOLD) {
 		if ((joystick.y_pos < (joystick.y_centre - TOLERANCE)) && (just_switched_unit == false)) {
-			if (system_info.display_state == STATE_CURRENT_STEPS) {
+			if ((system_info.display_state == STATE_CURRENT_STEPS) && (system_info.current_state == STATE_NORMAL_OPERATION)) {
 				if (system_info.step_goal_units == STEPS) {
 					system_info.step_goal_units = GOAL;
 					just_switched_unit = true;
@@ -149,7 +154,7 @@ void joystick_set_percentage(void) /* Program that finds the percentage of joyst
 					just_switched_unit = true;
 				}
 			}
-			if (system_info.display_state == STATE_DISTANCE_TRAVELLED) {
+			if ((system_info.display_state == STATE_DISTANCE_TRAVELLED) && (system_info.current_state == STATE_NORMAL_OPERATION)) {
 				if (system_info.dist_units == KM) {
 					system_info.dist_units = YD;
 					just_switched_unit = true;
@@ -160,15 +165,13 @@ void joystick_set_percentage(void) /* Program that finds the percentage of joyst
 			}
 		}
 	}
-
-
-	if (joystick.x_percentage == 0) {
-		just_switched_screen = false;
-	}
 	if (joystick.y_percentage == 0) {
 		just_switched_unit = false;
 	}
+
 }
+
+
 
 void change_goal(void)
 {
@@ -186,29 +189,42 @@ void change_goal(void)
 void play_buzzer(void)
 {
 	if (system_info.steps >= system_info.goal) {
-		pwm_setDutyCycle(&htim16, TIM_CHANNEL_1, 50);
+		goal_reached = true;
 	} else {
+		goal_reached = false;
+	}
+
+	if ((goal_reached == true) && (buzzer_played == false)) {
+		buzzer_count = HAL_GetTick();
+		pwm_setDutyCycle(&htim16, TIM_CHANNEL_1, BUZZER_HALF_DUTY);
+		buzzer_played = true;
+	}
+
+	if (HAL_GetTick() - buzzer_count >= BUZZER_DURATION) {
 		pwm_setDutyCycle(&htim16, TIM_CHANNEL_1, 0);
+	}
+
+	if (!goal_reached) {
+		buzzer_played = false;
 	}
 }
 
 system_info_t joystick_task_execute(void)
 {
 	system_info = get_system_info();
-	joystick_set_pos();
-	joystick_set_direction();
+	joystick_get_pos();
 	joystick_set_percentage();
+	change_screen();
+	change_units();
 	change_goal();
 	play_buzzer();
 	return system_info;
 }
 
-joystick_info_t get_joystick_info(void) /* Program that calls the preceding functions */
+joystick_info_t get_joystick_info(void)
 {
 	return joystick;
 }
-
-
 
 
 

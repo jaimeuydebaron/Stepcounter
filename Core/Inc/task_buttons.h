@@ -11,8 +11,8 @@
 #include "stdbool.h"
 #include "app.h"
 
+void switch_to_testing(void);
+void switch_to_goal_setting(void);
 system_info_t button_task_execute(void);
-
-bool transmit(void);
 
 #endif /* INC_TASK_BUTTONS_H_ */

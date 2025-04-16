@@ -9,8 +9,6 @@
 "./Core/Src/rgb.o"
 "./Core/Src/ssd1306.o"
 "./Core/Src/ssd1306_fonts.o"
-"./Core/Src/state_machine.o"
-"./Core/Src/state_normal_operation.o"
 "./Core/Src/state_testing.o"
 "./Core/Src/steps_distance_calculator.o"
 "./Core/Src/stm32c0xx_hal_msp.o"
