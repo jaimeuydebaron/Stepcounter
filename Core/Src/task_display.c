@@ -33,9 +33,64 @@ static system_info_t system_info;
 static uint8_t percentage;
 static uint16_t yards;
 
+// Declare title and information buffers
+static char buffer_title[BUFFER_SIZE];
+static char buffer_info[BUFFER_SIZE];
+
 void display_init(void)
 {
 	ssd1306_Init();
+}
+
+void current_steps_display(void)
+{
+	ssd1306_Fill(Black);
+	snprintf(buffer_title, sizeof(buffer_title), "Current Steps");
+
+
+	switch (system_info.step_goal_units) {
+		case STEPS:
+			snprintf(buffer_info, sizeof(buffer_info), "%u Steps", system_info.steps);
+		break;
+		case GOAL:
+			snprintf(buffer_info, sizeof(buffer_info), "%u / %u", system_info.steps, system_info.goal);
+		break;
+	}
+}
+
+void goal_progress_display(void)
+{
+	ssd1306_Fill(Black);
+
+	switch (system_info.goal_state) {
+		case GOAL_NORMAL:
+			snprintf(buffer_title, sizeof(buffer_title), "Goal Progress");
+			percentage = (system_info.steps * PERCENT_SCALE) / system_info.goal;
+			snprintf(buffer_info, sizeof(buffer_info), "%u%%", percentage);
+		break;
+		case GOAL_SET:
+			snprintf(buffer_title, sizeof(buffer_title), "Set Your Goal !!");
+			snprintf(buffer_info, sizeof(buffer_info), "New Goal: %u", system_info.goal);
+		break;
+	}
+}
+
+void distance_travelled_display(void)
+{
+	ssd1306_Fill(Black);
+	snprintf(buffer_title, sizeof(buffer_title), "Distance Travelled");
+
+	system_info.distance = system_info.steps * STEP_TO_DISTANCE / METER_TO_KILOMETRE;
+
+	switch (system_info.dist_units) {
+		case KM:
+			snprintf(buffer_info, sizeof(buffer_info), "%u KM", system_info.distance);
+		break;
+		case YD:
+			yards = system_info.distance * METER_TO_KILOMETRE * METER_TO_YARD;
+			snprintf(buffer_info, sizeof(buffer_info), "%u YD", yards);
+		break;
+	}
 }
 
 void display_task_execute(void)
@@ -43,59 +98,19 @@ void display_task_execute(void)
 	// Get system information using getter function
 	system_info = get_system_info();
 
-	// Declare title and information buffers
-	static char buffer_title[BUFFER_SIZE];
-	static char buffer_info[BUFFER_SIZE];
-
 	// Switch-case to handle different main display types
 	// Nested switch-cases are for substates for each type of display
 	switch (system_info.display_state) {
 		case STATE_CURRENT_STEPS:
-			ssd1306_Fill(Black);
-			snprintf(buffer_title, sizeof(buffer_title), "Current Steps");
-
-
-			switch (system_info.step_goal_units) {
-				case STEPS:
-					snprintf(buffer_info, sizeof(buffer_info), "%u Steps", system_info.steps);
-				break;
-				case GOAL:
-					snprintf(buffer_info, sizeof(buffer_info), "%u / %u", system_info.steps, system_info.goal);
-				break;
-			}
+			current_steps_display();
 		break;
 
 		case STATE_GOAL_PROGRESS:
-			ssd1306_Fill(Black);
-
-			switch (system_info.goal_state) {
-				case GOAL_NORMAL:
-					snprintf(buffer_title, sizeof(buffer_title), "Goal Progress");
-					percentage = (system_info.steps * PERCENT_SCALE) / system_info.goal;
-					snprintf(buffer_info, sizeof(buffer_info), "%u%%", percentage);
-				break;
-				case GOAL_SET:
-					snprintf(buffer_title, sizeof(buffer_title), "Set Your Goal !!");
-					snprintf(buffer_info, sizeof(buffer_info), "New Goal: %u", system_info.goal);
-				break;
-			}
+			goal_progress_display();
 		break;
 
 		case STATE_DISTANCE_TRAVELLED:
-			ssd1306_Fill(Black);
-			snprintf(buffer_title, sizeof(buffer_title), "Distance Travelled");
-
-			system_info.distance = system_info.steps * STEP_TO_DISTANCE / METER_TO_KILOMETRE;
-
-			switch (system_info.dist_units) {
-				case KM:
-					snprintf(buffer_info, sizeof(buffer_info), "%u KM", system_info.distance);
-				break;
-				case YD:
-					yards = system_info.distance * METER_TO_KILOMETRE * METER_TO_YARD;
-					snprintf(buffer_info, sizeof(buffer_info), "%u YD", yards);
-				break;
-			}
+			distance_travelled_display();
 		break;
 
 	}
