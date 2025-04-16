@@ -39,7 +39,7 @@ void joystick_set_pos(void) /* Program to set the position of the joystick into 
 	potentiometer = raw_adc[0];
 	joystick.y_pos = raw_adc[2];
 	joystick.x_pos = raw_adc[1];
-}
+} /* for push */
 
 void joystick_set_direction(void) /* Program that finds the direction of joystick displacement */
 {
