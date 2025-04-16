@@ -25,7 +25,7 @@
 #define PERCENT_SCALER 100
 #define PERCENT_RESET 0
 
-static uint16_t raw_adc[3];
+static uint16_t raw_adc[2];
 static joystick_info_t joystick;
 static system_info_t system_info;
 //static int count = 0;
@@ -36,9 +36,9 @@ static uint16_t new_goal;
 
 void joystick_set_pos(void) /* Program to set the position of the joystick into a struct at all times */
 {
-	HAL_ADC_Start_DMA(&hadc1, (uint32_t*)raw_adc, 3);
-	potentiometer = raw_adc[0];
-	joystick.y_pos = raw_adc[2];
+	HAL_ADC_Start_DMA(&hadc1, (uint32_t*)raw_adc, 2);
+//	potentiometer = raw_adc[0];
+	joystick.y_pos = raw_adc[0];
 	joystick.x_pos = raw_adc[1];
 } /* for push */
 
