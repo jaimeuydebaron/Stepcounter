@@ -8260,21 +8260,17 @@ void joystick_set_pos(void) /* Program to set the position of the joystick into 
  8003912:	881a      	ldrh	r2, [r3, #0]
  8003914:	4b08      	ldr	r3, [pc, #32]	@ (8003938 <joystick_set_pos+0x38>)
  8003916:	801a      	strh	r2, [r3, #0]
-	joystick.y_pos = raw_adc[1];
+	joystick.y_pos = raw_adc[2];
  8003918:	4b05      	ldr	r3, [pc, #20]	@ (8003930 <joystick_set_pos+0x30>)
- 800391a:	885a      	ldrh	r2, [r3, #2]
+ 800391a:	889a      	ldrh	r2, [r3, #4]
  800391c:	4b07      	ldr	r3, [pc, #28]	@ (800393c <joystick_set_pos+0x3c>)
  800391e:	805a      	strh	r2, [r3, #2]
-	joystick.x_pos = raw_adc[2];
+	joystick.x_pos = raw_adc[1];
  8003920:	4b03      	ldr	r3, [pc, #12]	@ (8003930 <joystick_set_pos+0x30>)
- 8003922:	889a      	ldrh	r2, [r3, #4]
+ 8003922:	885a      	ldrh	r2, [r3, #2]
  8003924:	4b05      	ldr	r3, [pc, #20]	@ (800393c <joystick_set_pos+0x3c>)
  8003926:	801a      	strh	r2, [r3, #0]
-//	HAL_ADC_Start_DMA(&hadc1, (uint32_t*)raw_adc, 2);
-//	joystick.y_pos = raw_adc[0];
-//	joystick.x_pos = raw_adc[1];
-
-}
+} /* for push */
  8003928:	46c0      	nop			@ (mov r8, r8)
  800392a:	46bd      	mov	sp, r7
  800392c:	bd80      	pop	{r7, pc}
