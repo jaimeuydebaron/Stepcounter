@@ -32,13 +32,18 @@ static system_info_t system_info;
 static bool just_switched_screen = false;
 static bool just_switched_unit = false;
 static uint16_t potentiometer;
+static uint16_t new_goal;
 
 void joystick_set_pos(void) /* Program to set the position of the joystick into a struct at all times */
 {
 	HAL_ADC_Start_DMA(&hadc1, (uint32_t*)raw_adc, 3);
 	potentiometer = raw_adc[0];
-	joystick.y_pos = raw_adc[2];
-	joystick.x_pos = raw_adc[1];
+	joystick.y_pos = raw_adc[1];
+	joystick.x_pos = raw_adc[2];
+//	HAL_ADC_Start_DMA(&hadc1, (uint32_t*)raw_adc, 2);
+//	joystick.y_pos = raw_adc[0];
+//	joystick.x_pos = raw_adc[1];
+
 }
 
 void joystick_set_direction(void) /* Program that finds the direction of joystick displacement */
@@ -112,33 +117,24 @@ void joystick_set_percentage(void) /* Program that finds the percentage of joyst
 
 	if (joystick.x_percentage >= 75)
 	{
+//		joystick.x_percentage = 100;
 		if ((joystick.x_pos < (joystick.x_centre - TOLERANCE)) && (just_switched_screen == false)){
-			if (system_info.display_state == STATE_CURRENT_STEPS) {
-				system_info.display_state = STATE_GOAL_PROGRESS;
-				system_info.goal_state = GOAL_NORMAL;
+			if (system_info.display_state >= 2) {
+				system_info.display_state = 0;
 				just_switched_screen = true;
-			} else if ((system_info.display_state == STATE_GOAL_PROGRESS) && (system_info.goal_state == GOAL_NORMAL)){
-				system_info.display_state = STATE_DISTANCE_TRAVELLED;
-				just_switched_screen = true;
-			} else if (system_info.display_state == STATE_DISTANCE_TRAVELLED) {
-				system_info.display_state = STATE_CURRENT_STEPS;
+			} else {
+				system_info.display_state += 1;
 				just_switched_screen = true;
 			}
 		} else if (joystick.x_pos > (joystick.x_centre + TOLERANCE) && (just_switched_screen == false)){
-			if (system_info.display_state == STATE_CURRENT_STEPS) {
-				system_info.display_state = STATE_DISTANCE_TRAVELLED;
+			if (system_info.display_state <= 0) {
+				system_info.display_state = 2;
 				just_switched_screen = true;
-			} else if (system_info.display_state == STATE_DISTANCE_TRAVELLED) {
-				system_info.display_state = STATE_GOAL_PROGRESS;
-				system_info.goal_state = GOAL_NORMAL;
-				just_switched_screen = true;
-			} else if ((system_info.display_state == STATE_GOAL_PROGRESS) && (system_info.goal_state == GOAL_NORMAL)) {
-				system_info.display_state = STATE_CURRENT_STEPS;
+			} else {
+				system_info.display_state -= 1;
 				just_switched_screen = true;
 			}
 		}
-
-
 	}
 
 	if (joystick.y_percentage >= 80)
@@ -178,7 +174,8 @@ void joystick_set_percentage(void) /* Program that finds the percentage of joyst
 void change_goal(void)
 {
 	if ((system_info.display_state == STATE_GOAL_PROGRESS) && (system_info.goal_state == GOAL_SET)) {
-		system_info.goal = 4 * potentiometer;
+		new_goal = 4 * potentiometer;
+		system_info.goal = new_goal;
 		if (system_info.goal >= 15000 - 200) {
 			system_info.goal = 15000;
 		} else if (system_info.goal <= 500) {
@@ -186,6 +183,7 @@ void change_goal(void)
 		}
 	}
 }
+
 
 system_info_t joystick_task_execute(void)
 {
