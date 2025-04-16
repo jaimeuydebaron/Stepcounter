@@ -10,10 +10,9 @@
     <persistedState key="workingSets" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xD;&#xA;&lt;workingSets/>"/>
     <persistedState key="aggregateWorkingSetId" value="Aggregate for window 1744062737490"/>
     <tags>topLevel</tags>
+    <tags>shellMaximized</tags>
     <children xsi:type="basic:PartSashContainer" xmi:id="_kdDXJhP6EfCS1ZHIuPGtKg" selectedElement="_kdDXKBP6EfCS1ZHIuPGtKg" horizontal="true">
-      <children xsi:type="advanced:PerspectiveStack" xmi:id="_kdDXJxP6EfCS1ZHIuPGtKg" elementId="org.eclipse.ui.ide.perspectivestack" visible="false" containerData="7500" selectedElement="_kkFzQhP6EfCS1ZHIuPGtKg">
-        <tags>Minimized</tags>
-        <tags>MinimizedByZoom</tags>
+      <children xsi:type="advanced:PerspectiveStack" xmi:id="_kdDXJxP6EfCS1ZHIuPGtKg" elementId="org.eclipse.ui.ide.perspectivestack" containerData="7500" selectedElement="_kkFzQhP6EfCS1ZHIuPGtKg">
         <children xsi:type="advanced:Perspective" xmi:id="_kkFzQhP6EfCS1ZHIuPGtKg" elementId="org.eclipse.cdt.ui.CPerspective" selectedElement="_kkFzQxP6EfCS1ZHIuPGtKg" label="C/C++" iconURI="platform:/plugin/org.eclipse.cdt.ui/icons/view16/c_pers.gif">
           <persistedState key="persp.hiddenItems" value="persp.hideToolbarSC:print,persp.hideToolbarSC:org.eclipse.ui.edit.undo,persp.hideToolbarSC:org.eclipse.ui.edit.redo,persp.hideToolbarSC:org.eclipse.ui.edit.text.toggleShowSelectedElementOnly,persp.hideToolbarSC:org.eclipse.debug.ui.commands.RunToLine,"/>
           <tags>persp.actionSet:com.st.stm32cube.ide.mcu.informationcenter.actionSet3</tags>
@@ -143,7 +142,6 @@
       </children>
       <children xsi:type="basic:PartStack" xmi:id="_kdDXKBP6EfCS1ZHIuPGtKg" elementId="stickyFolderRight" containerData="2500" selectedElement="_kdDXKhP6EfCS1ZHIuPGtKg">
         <tags>active</tags>
-        <tags>Maximized</tags>
         <children xsi:type="advanced:Placeholder" xmi:id="_kdDXKRP6EfCS1ZHIuPGtKg" elementId="org.eclipse.help.ui.HelpView" toBeRendered="false" ref="_kdDXIxP6EfCS1ZHIuPGtKg" closeable="true">
           <tags>View</tags>
           <tags>categoryTag:Help</tags>
@@ -335,7 +333,7 @@
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_khtNohP6EfCS1ZHIuPGtKg" elementId="org.eclipse.ui.workbench.file">
         <tags>Draggable</tags>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_plLHgBP6EfCf7-1AY29N5w" elementId="print" visible="false" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/print_edit.png" tooltip="Print" command="_i5KjvRP6EfCS1ZHIuPGtKg"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="__f-soBp2EfCzx7pmR4o1tg" elementId="print" visible="false" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/print_edit.png" tooltip="Print" command="_i5KjvRP6EfCS1ZHIuPGtKg"/>
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_khtNoxP6EfCS1ZHIuPGtKg" elementId="group.edit" toBeRendered="false">
         <tags>toolbarSeparator</tags>
@@ -343,8 +341,8 @@
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_khtNpRP6EfCS1ZHIuPGtKg" elementId="org.eclipse.ui.workbench.edit">
         <tags>Draggable</tags>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_plM8sRP6EfCf7-1AY29N5w" elementId="undo" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/undo_edit.png" tooltip="Undo" enabled="false" command="_i5KjqxP6EfCS1ZHIuPGtKg"/>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_plNjwBP6EfCf7-1AY29N5w" elementId="redo" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/redo_edit.png" tooltip="Redo" enabled="false" command="_i5KkThP6EfCS1ZHIuPGtKg"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="__f-sphp2EfCzx7pmR4o1tg" elementId="undo" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/undo_edit.png" tooltip="Undo" enabled="false" command="_i5KjqxP6EfCS1ZHIuPGtKg"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="__f-spxp2EfCzx7pmR4o1tg" elementId="redo" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/redo_edit.png" tooltip="Redo" enabled="false" command="_i5KkThP6EfCS1ZHIuPGtKg"/>
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_khtNphP6EfCS1ZHIuPGtKg" elementId="additions" toBeRendered="false">
         <tags>toolbarSeparator</tags>
@@ -368,7 +366,7 @@
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_khtNqhP6EfCS1ZHIuPGtKg" elementId="org.eclipse.ui.workbench.navigate">
         <tags>Draggable</tags>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_plOK0BP6EfCf7-1AY29N5w" elementId="org.eclipse.ui.window.pinEditor" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/pin_editor.png" tooltip="Pin Editor" enabled="false" type="Check" command="_i5KjYRP6EfCS1ZHIuPGtKg"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="__f-srRp2EfCzx7pmR4o1tg" elementId="org.eclipse.ui.window.pinEditor" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/pin_editor.png" tooltip="Pin Editor" enabled="false" type="Check" command="_i5KjYRP6EfCS1ZHIuPGtKg"/>
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_khtNqxP6EfCS1ZHIuPGtKg" elementId="group.editor" toBeRendered="false">
         <tags>toolbarSeparator</tags>
@@ -402,8 +400,8 @@
         <tags>Draggable</tags>
       </children>
     </trimBars>
-    <trimBars xmi:id="_i4UN9xP6EfCS1ZHIuPGtKg" elementId="org.eclipse.ui.trim.vertical1" contributorURI="platform:/plugin/org.eclipse.ui.workbench" side="Left">
-      <children xsi:type="menu:ToolControl" xmi:id="_kxQFgBP6EfCS1ZHIuPGtKg" elementId="org.eclipse.ui.ide.perspectivestack(minimized)" contributionURI="bundleclass://org.eclipse.e4.ui.workbench.addons.swt/org.eclipse.e4.ui.workbench.addons.minmax.TrimStack">
+    <trimBars xmi:id="_i4UN9xP6EfCS1ZHIuPGtKg" elementId="org.eclipse.ui.trim.vertical1" contributorURI="platform:/plugin/org.eclipse.ui.workbench" toBeRendered="false" side="Left">
+      <children xsi:type="menu:ToolControl" xmi:id="_kxQFgBP6EfCS1ZHIuPGtKg" elementId="org.eclipse.ui.ide.perspectivestack(minimized)" toBeRendered="false" contributionURI="bundleclass://org.eclipse.e4.ui.workbench.addons.swt/org.eclipse.e4.ui.workbench.addons.minmax.TrimStack">
         <tags>TrimStack</tags>
         <tags>Draggable</tags>
       </children>
@@ -1902,7 +1900,7 @@
   <addons xmi:id="_i4UOBhP6EfCS1ZHIuPGtKg" elementId="MinMax Addon" contributorURI="platform:/plugin/org.eclipse.ui.workbench" contributionURI="bundleclass://org.eclipse.e4.ui.workbench.addons.swt/org.eclipse.e4.ui.workbench.addons.minmax.MinMaxAddon"/>
   <addons xmi:id="_i4UOBxP6EfCS1ZHIuPGtKg" elementId="org.eclipse.ui.workbench.addon.0" contributorURI="platform:/plugin/org.eclipse.ui.workbench" contributionURI="bundleclass://org.eclipse.e4.ui.workbench/org.eclipse.e4.ui.internal.workbench.addons.HandlerProcessingAddon"/>
   <addons xmi:id="_i4nI4BP6EfCS1ZHIuPGtKg" elementId="SplitterAddon" contributionURI="bundleclass://org.eclipse.e4.ui.workbench.addons.swt/org.eclipse.e4.ui.workbench.addons.splitteraddon.SplitterAddon"/>
-  <addons xmi:id="_pTHHIBP6EfCf7-1AY29N5w" elementId="org.eclipse.ui.ide.addon.0" contributionURI="bundleclass://org.eclipse.ui.ide/org.eclipse.ui.internal.ide.addons.SaveAllDirtyPartsAddon"/>
+  <addons xmi:id="_IYS0IKimEeS11vbz3f9ezw" elementId="org.eclipse.ui.ide.addon.0" contributorURI="platform:/plugin/org.eclipse.ui.ide" contributionURI="bundleclass://org.eclipse.ui.ide/org.eclipse.ui.internal.ide.addons.SaveAllDirtyPartsAddon"/>
   <addons xmi:id="_dz0JgGOlEeSMMaPQU2nlzw" elementId="org.eclipse.ui.ide.application.addon.0" contributorURI="platform:/plugin/org.eclipse.ui.ide.application" contributionURI="bundleclass://org.eclipse.ui.ide.application/org.eclipse.ui.internal.ide.application.addons.ModelCleanupAddon"/>
   <categories xmi:id="_i5Eb4BP6EfCS1ZHIuPGtKg" elementId="org.eclipse.team.ui.category.team" name="Version control (Team)" description="Actions that apply when working with a version control system"/>
   <categories xmi:id="_i5Eb4RP6EfCS1ZHIuPGtKg" elementId="org.eclipse.ui.category.views" name="Views" description="Commands for opening views"/>

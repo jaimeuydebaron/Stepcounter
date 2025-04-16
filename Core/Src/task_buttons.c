@@ -69,7 +69,7 @@ system_info_t button_task_execute(void) /* Program to toggle DS1-DS4 when SW1-SW
 		}
 		if (stop_tick - start_tick >= 67) {
 			just_switched_goal = !just_switched_goal;
-			stop_tick = 0;
+			stop_tick = 1;
 			start_tick = 0;
 		}
 		if (just_switched_goal) {
@@ -77,6 +77,19 @@ system_info_t button_task_execute(void) /* Program to toggle DS1-DS4 when SW1-SW
 
 		} else {
 			system_info.goal_state = GOAL_NORMAL;
+		}
+	} else if ((system_info.display_state == STATE_CURRENT_STEPS) || (system_info.display_state == STATE_DISTANCE_TRAVELLED)) {
+		switch (buttons_checkButton(JOYSTICK)) {
+			case PUSHED:
+				system_info.goal_state = GOAL_NORMAL;
+			break;
+			case RELEASED:
+				system_info.goal_state = GOAL_NORMAL;
+			break;
+			case NO_CHANGE:
+				system_info.goal_state = GOAL_NORMAL;
+
+			break;
 		}
 	}
 

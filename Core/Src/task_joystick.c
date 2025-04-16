@@ -31,10 +31,12 @@ static system_info_t system_info;
 //static int count = 0;
 static bool just_switched_screen = false;
 static bool just_switched_unit = false;
+//static uint16_t potentiometer;
 
 void joystick_set_pos(void) /* Program to set the position of the joystick into a struct at all times */
 {
 	HAL_ADC_Start_DMA(&hadc1, (uint32_t*)raw_adc, 2);
+//	potentiometer = raw_adc[0];
 	joystick.y_pos = raw_adc[0];
 	joystick.x_pos = raw_adc[1];
 }
@@ -110,24 +112,33 @@ void joystick_set_percentage(void) /* Program that finds the percentage of joyst
 
 	if (joystick.x_percentage >= 75)
 	{
-//		joystick.x_percentage = 100;
 		if ((joystick.x_pos < (joystick.x_centre - TOLERANCE)) && (just_switched_screen == false)){
-			if (system_info.display_state >= 2) {
-				system_info.display_state = 0;
+			if (system_info.display_state == STATE_CURRENT_STEPS) {
+				system_info.display_state = STATE_GOAL_PROGRESS;
+				system_info.goal_state = GOAL_NORMAL;
 				just_switched_screen = true;
-			} else {
-				system_info.display_state += 1;
+			} else if ((system_info.display_state == STATE_GOAL_PROGRESS) && (system_info.goal_state == GOAL_NORMAL)){
+				system_info.display_state = STATE_DISTANCE_TRAVELLED;
+				just_switched_screen = true;
+			} else if (system_info.display_state == STATE_DISTANCE_TRAVELLED) {
+				system_info.display_state = STATE_CURRENT_STEPS;
 				just_switched_screen = true;
 			}
 		} else if (joystick.x_pos > (joystick.x_centre + TOLERANCE) && (just_switched_screen == false)){
-			if (system_info.display_state <= 0) {
-				system_info.display_state = 2;
+			if (system_info.display_state == STATE_CURRENT_STEPS) {
+				system_info.display_state = STATE_DISTANCE_TRAVELLED;
 				just_switched_screen = true;
-			} else {
-				system_info.display_state -= 1;
+			} else if (system_info.display_state == STATE_DISTANCE_TRAVELLED) {
+				system_info.display_state = STATE_GOAL_PROGRESS;
+				system_info.goal_state = GOAL_NORMAL;
+				just_switched_screen = true;
+			} else if ((system_info.display_state == STATE_GOAL_PROGRESS) && (system_info.goal_state == GOAL_NORMAL)) {
+				system_info.display_state = STATE_CURRENT_STEPS;
 				just_switched_screen = true;
 			}
 		}
+
+
 	}
 
 	if (joystick.y_percentage >= 80)
