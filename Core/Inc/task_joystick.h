@@ -27,5 +27,6 @@ void joystick_set_direction(void);
 void joystick_set_percentage(void);
 void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc);
 void change_goal(void);
+void play_buzzer(void);
 
 #endif /* SRC_TASK_JOYSTICK_H_ */

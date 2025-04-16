@@ -107,7 +107,7 @@ void app_main(void) /* Differential scheduler to call tasks at different frequen
 			display_task_execute(transmit_enable, joystick);
 			displayTaskNextRun += DISPLAY_TASK_PERIOD_TICKS;
 		}
-		pwm_setDutyCycle(&htim16, TIM_CHANNEL_1, 50);
+//		pwm_setDutyCycle(&htim16, TIM_CHANNEL_1, 50);
 	}
 }
 

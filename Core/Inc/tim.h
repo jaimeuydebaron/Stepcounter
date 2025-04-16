@@ -34,6 +34,8 @@ extern "C" {
 
 extern TIM_HandleTypeDef htim2;
 
+extern TIM_HandleTypeDef htim16;
+
 /* USER CODE BEGIN Private defines */
 
 /* USER CODE END Private defines */

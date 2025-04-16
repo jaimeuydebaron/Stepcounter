@@ -15,6 +15,7 @@
 #include "app.h"
 #include "state_machine.h"
 #include "stdbool.h"
+#include "pwm.h"
 
 /* Program */
 #define TOLERANCE 200
@@ -25,12 +26,13 @@
 #define PERCENT_SCALER 100
 #define PERCENT_RESET 0
 
-static uint16_t raw_adc[2];
+static uint16_t raw_adc[3];
 static joystick_info_t joystick;
 static system_info_t system_info;
 //static int count = 0;
 static bool just_switched_screen = false;
 static bool just_switched_unit = false;
+static bool buzzer_played = false;
 static uint16_t potentiometer;
 static uint16_t new_goal;
 
@@ -181,6 +183,14 @@ void change_goal(void)
 	}
 }
 
+void play_buzzer(void)
+{
+	if (system_info.steps >= system_info.goal) {
+		pwm_setDutyCycle(&htim16, TIM_CHANNEL_1, 50);
+	} else {
+		pwm_setDutyCycle(&htim16, TIM_CHANNEL_1, 0);
+	}
+}
 
 system_info_t joystick_task_execute(void)
 {
@@ -189,6 +199,7 @@ system_info_t joystick_task_execute(void)
 	joystick_set_direction();
 	joystick_set_percentage();
 	change_goal();
+	play_buzzer();
 	return system_info;
 }
 
