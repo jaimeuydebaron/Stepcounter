@@ -37,9 +37,9 @@ void joystick_set_pos(void) /* Program to set the position of the joystick into 
 {
 	HAL_ADC_Start_DMA(&hadc1, (uint32_t*)raw_adc, 3);
 	potentiometer = raw_adc[0];
-	joystick.y_pos = raw_adc[2];
-	joystick.x_pos = raw_adc[1];
-} /* for push */
+	joystick.y_pos = raw_adc[1];
+	joystick.x_pos = raw_adc[2];
+}
 
 void joystick_set_direction(void) /* Program that finds the direction of joystick displacement */
 {
@@ -61,6 +61,7 @@ void joystick_set_direction(void) /* Program that finds the direction of joystic
 	} else {
 		strcpy(joystick.y_direction, "Rest ");
 	}
+
 }
 
 void joystick_set_percentage(void) /* Program that finds the percentage of joystick displacement */

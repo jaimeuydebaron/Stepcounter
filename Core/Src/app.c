@@ -19,6 +19,7 @@
 #include "task_joystick.h"
 #include "task_display.h"
 #include "task_pwm.h"
+#include "pwm.h"
 
 #include "state_machine.h"
 
@@ -75,6 +76,8 @@ void app_main(void) /* Differential scheduler to call tasks at different frequen
 	system_info_init();
 
 
+	HAL_TIM_PWM_Start(&htim16, TIM_CHANNEL_1);
+
 	while (1)
 	{
 		uint32_t ticks = HAL_GetTick();
@@ -104,6 +107,7 @@ void app_main(void) /* Differential scheduler to call tasks at different frequen
 			display_task_execute(transmit_enable, joystick);
 			displayTaskNextRun += DISPLAY_TASK_PERIOD_TICKS;
 		}
+		pwm_setDutyCycle(&htim16, TIM_CHANNEL_1, 50);
 	}
 }
 

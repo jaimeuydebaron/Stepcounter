@@ -39,7 +39,8 @@ Core/Src/app.o: ../Core/Src/app.c ../Core/Inc/main.h \
  ../Core/Inc/app.h ../Core/Inc/state_machine.h ../Core/Inc/buttons.h \
  ../Core/Inc/adc.h ../Core/Inc/task_blinky.h ../Core/Inc/task_buttons.h \
  ../Core/Inc/app.h ../Core/Inc/task_joystick.h ../Core/Inc/task_display.h \
- ../Core/Inc/task_pwm.h ../Core/Inc/state_machine.h
+ ../Core/Inc/task_pwm.h ../Core/Inc/pwm.h ../Core/Inc/tim.h \
+ ../Core/Inc/state_machine.h
 ../Core/Inc/main.h:
 ../Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal.h:
 ../Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_ll_system.h:
@@ -90,4 +91,6 @@ Core/Src/app.o: ../Core/Src/app.c ../Core/Inc/main.h \
 ../Core/Inc/task_joystick.h:
 ../Core/Inc/task_display.h:
 ../Core/Inc/task_pwm.h:
+../Core/Inc/pwm.h:
+../Core/Inc/tim.h:
 ../Core/Inc/state_machine.h:
