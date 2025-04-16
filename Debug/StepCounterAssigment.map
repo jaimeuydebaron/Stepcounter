@@ -1311,7 +1311,7 @@ Discarded input sections
  .debug_macro   0x00000000       0x6a ./Core/Src/state_machine.o
  .debug_macro   0x00000000      0x1df ./Core/Src/state_machine.o
  .debug_line    0x00000000      0x44a ./Core/Src/state_machine.o
- .debug_str     0x00000000     0x3cac ./Core/Src/state_machine.o
+ .debug_str     0x00000000     0x3cbf ./Core/Src/state_machine.o
  .comment       0x00000000       0x44 ./Core/Src/state_machine.o
  .ARM.attributes
                 0x00000000       0x2c ./Core/Src/state_machine.o
@@ -1422,7 +1422,7 @@ Discarded input sections
  .debug_macro   0x00000000      0x409 ./Core/Src/state_normal_operation.o
  .debug_macro   0x00000000       0xca ./Core/Src/state_normal_operation.o
  .debug_line    0x00000000      0x816 ./Core/Src/state_normal_operation.o
- .debug_str     0x00000000    0x8f34f ./Core/Src/state_normal_operation.o
+ .debug_str     0x00000000    0x8f362 ./Core/Src/state_normal_operation.o
  .comment       0x00000000       0x44 ./Core/Src/state_normal_operation.o
  .ARM.attributes
                 0x00000000       0x2c ./Core/Src/state_normal_operation.o
@@ -1437,7 +1437,7 @@ Discarded input sections
  .debug_macro   0x00000000       0x11 ./Core/Src/state_testing.o
  .debug_macro   0x00000000      0xa8a ./Core/Src/state_testing.o
  .debug_line    0x00000000       0x3c ./Core/Src/state_testing.o
- .debug_str     0x00000000     0x2d17 ./Core/Src/state_testing.o
+ .debug_str     0x00000000     0x2d2a ./Core/Src/state_testing.o
  .comment       0x00000000       0x44 ./Core/Src/state_testing.o
  .ARM.attributes
                 0x00000000       0x2c ./Core/Src/state_testing.o
@@ -1452,7 +1452,7 @@ Discarded input sections
  .debug_macro   0x00000000       0x11 ./Core/Src/steps_distance_calculator.o
  .debug_macro   0x00000000      0xa8a ./Core/Src/steps_distance_calculator.o
  .debug_line    0x00000000       0x48 ./Core/Src/steps_distance_calculator.o
- .debug_str     0x00000000     0x2d23 ./Core/Src/steps_distance_calculator.o
+ .debug_str     0x00000000     0x2d36 ./Core/Src/steps_distance_calculator.o
  .comment       0x00000000       0x44 ./Core/Src/steps_distance_calculator.o
  .ARM.attributes
                 0x00000000       0x2c ./Core/Src/steps_distance_calculator.o
@@ -1784,7 +1784,7 @@ Discarded input sections
  .debug_macro   0x00000000       0x16 ./Core/Src/syscalls.o
  .debug_macro   0x00000000       0xce ./Core/Src/syscalls.o
  .debug_line    0x00000000      0x8b2 ./Core/Src/syscalls.o
- .debug_str     0x00000000     0x97b8 ./Core/Src/syscalls.o
+ .debug_str     0x00000000     0x97cb ./Core/Src/syscalls.o
  .comment       0x00000000       0x44 ./Core/Src/syscalls.o
  .debug_frame   0x00000000      0x244 ./Core/Src/syscalls.o
  .ARM.attributes
@@ -7664,79 +7664,78 @@ LOAD C:/ST/STM32CubeIDE_1.16.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.ext
  .debug_line    0x0001d0d7     0x35a0 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart.o
  .debug_line    0x00020677      0xeb4 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart_ex.o
 
-.debug_str      0x00000000    0x9a421
- .debug_str     0x00000000    0x8f183 ./Core/Src/adc.o
-                              0x8fb38 (size before relaxing)
- .debug_str     0x0008f183      0x593 ./Core/Src/app.o
-                              0x8f8a6 (size before relaxing)
- .debug_str     0x0008f716      0x149 ./Core/Src/buttons.o
-                              0x8f1af (size before relaxing)
- .debug_str     0x0008f85f      0x1ed ./Core/Src/dma.o
-                              0x8f580 (size before relaxing)
- .debug_str     0x0008fa4c       0x32 ./Core/Src/gpio.o
-                              0x8f64e (size before relaxing)
- .debug_str     0x0008fa7e      0x2d5 ./Core/Src/i2c.o
-                              0x8fd45 (size before relaxing)
- .debug_str     0x0008fd53      0x181 ./Core/Src/main.o
-                              0x8f574 (size before relaxing)
- .debug_str     0x0008fed4      0x338 ./Core/Src/pwm.o
-                              0x8f9a7 (size before relaxing)
- .debug_str     0x0009020c      0x15a ./Core/Src/rgb.o
-                              0x8f538 (size before relaxing)
- .debug_str     0x00090366     0x412d ./Core/Src/ssd1306.o
-                              0x936f2 (size before relaxing)
- .debug_str     0x00094493       0x9f ./Core/Src/ssd1306_fonts.o
-                              0x8f624 (size before relaxing)
- .debug_str     0x00094532       0x2c ./Core/Src/stm32c0xx_hal_msp.o
-                              0x8f3b1 (size before relaxing)
- .debug_str     0x0009455e      0x132 ./Core/Src/stm32c0xx_it.o
-                              0x8f9b9 (size before relaxing)
- .debug_str     0x00094690      0x4dc ./Core/Src/sysmem.o
-                               0x5fd0 (size before relaxing)
- .debug_str     0x00094b6c       0xb4 ./Core/Src/system_stm32c0xx.o
-                              0x8f116 (size before relaxing)
- .debug_str     0x00094c20       0x1a ./Core/Src/task_blinky.o
-                              0x8f35e (size before relaxing)
- .debug_str     0x00094c3a       0x4c ./Core/Src/task_buttons.o
-                              0x8f651 (size before relaxing)
- .debug_str     0x00094c86      0x8fa ./Core/Src/task_display.o
-                              0x935cb (size before relaxing)
- .debug_str     0x00095580      0x167 ./Core/Src/task_joystick.o
-                              0x93390 (size before relaxing)
- .debug_str     0x000956e7       0x4e ./Core/Src/task_pwm.o
-                              0x8f9d9 (size before relaxing)
- .debug_str     0x00095735      0x17d ./Core/Src/tim.o
-                              0x8fbea (size before relaxing)
- .debug_str     0x000958b2       0xa8 ./Core/Src/usart.o
-                              0x8fa6c (size before relaxing)
- .debug_str     0x0009595a       0x44 ./Core/Startup/startup_stm32c071rbtx.o
-                                 0x87 (size before relaxing)
- .debug_str     0x0009599e      0x41a ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal.o
+.debug_str      0x00000000    0x9a477
+ .debug_str     0x00000000    0x8f196 ./Core/Src/adc.o
+                              0x8fb4b (size before relaxing)
+ .debug_str     0x0008f196      0x593 ./Core/Src/app.o
+                              0x8f8b9 (size before relaxing)
+ .debug_str     0x0008f729      0x149 ./Core/Src/buttons.o
+                              0x8f1c2 (size before relaxing)
+ .debug_str     0x0008f872      0x1ed ./Core/Src/dma.o
+                              0x8f593 (size before relaxing)
+ .debug_str     0x0008fa5f       0x32 ./Core/Src/gpio.o
+                              0x8f661 (size before relaxing)
+ .debug_str     0x0008fa91      0x2d5 ./Core/Src/i2c.o
+                              0x8fd58 (size before relaxing)
+ .debug_str     0x0008fd66      0x181 ./Core/Src/main.o
+                              0x8f587 (size before relaxing)
+ .debug_str     0x0008fee7      0x338 ./Core/Src/pwm.o
+                              0x8f9ba (size before relaxing)
+ .debug_str     0x0009021f      0x15a ./Core/Src/rgb.o
+                              0x8f54b (size before relaxing)
+ .debug_str     0x00090379     0x412d ./Core/Src/ssd1306.o
+                              0x93705 (size before relaxing)
+ .debug_str     0x000944a6       0x9f ./Core/Src/ssd1306_fonts.o
+                              0x8f637 (size before relaxing)
+ .debug_str     0x00094545       0x2c ./Core/Src/stm32c0xx_hal_msp.o
+                              0x8f3c4 (size before relaxing)
+ .debug_str     0x00094571      0x132 ./Core/Src/stm32c0xx_it.o
+                              0x8f9cc (size before relaxing)
+ .debug_str     0x000946a3      0x4dc ./Core/Src/sysmem.o
+                               0x5fe3 (size before relaxing)
+ .debug_str     0x00094b7f       0xb4 ./Core/Src/system_stm32c0xx.o
+                              0x8f129 (size before relaxing)
+ .debug_str     0x00094c33       0x1a ./Core/Src/task_blinky.o
+                              0x8f371 (size before relaxing)
+ .debug_str     0x00094c4d       0x4c ./Core/Src/task_buttons.o
+                              0x8f664 (size before relaxing)
+ .debug_str     0x00094c99      0x8fa ./Core/Src/task_display.o
+                              0x935de (size before relaxing)
+ .debug_str     0x00095593      0x167 ./Core/Src/task_joystick.o
+                              0x933a3 (size before relaxing)
+ .debug_str     0x000956fa       0x4e ./Core/Src/task_pwm.o
+                              0x8f9ec (size before relaxing)
+ .debug_str     0x00095748      0x17d ./Core/Src/tim.o
+                              0x8fbfd (size before relaxing)
+ .debug_str     0x000958c5       0xa8 ./Core/Src/usart.o
+                              0x8fa7f (size before relaxing)
+ .debug_str     0x0009596d       0x87 ./Core/Startup/startup_stm32c071rbtx.o
+ .debug_str     0x000959f4      0x41a ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal.o
                               0x8f763 (size before relaxing)
- .debug_str     0x00095db8      0x8c3 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_adc.o
+ .debug_str     0x00095e0e      0x8c3 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_adc.o
                               0x8fed9 (size before relaxing)
- .debug_str     0x0009667b      0x256 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_cortex.o
+ .debug_str     0x000966d1      0x256 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_cortex.o
                               0x8f579 (size before relaxing)
- .debug_str     0x000968d1      0x264 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_dma.o
+ .debug_str     0x00096927      0x264 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_dma.o
                               0x8f58a (size before relaxing)
- .debug_str     0x00096b35      0x21c ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_gpio.o
+ .debug_str     0x00096b8b      0x21c ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_gpio.o
                               0x8f332 (size before relaxing)
- .debug_str     0x00096d51      0xe4d ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c.o
-                              0x904ce (size before relaxing)
- .debug_str     0x00097b9e       0xb8 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c_ex.o
-                              0x8f751 (size before relaxing)
- .debug_str     0x00097c56      0x47c ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_rcc.o
+ .debug_str     0x00096da7      0xe4d ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c.o
+                              0x904e1 (size before relaxing)
+ .debug_str     0x00097bf4       0xb8 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c_ex.o
+                              0x8f764 (size before relaxing)
+ .debug_str     0x00097cac      0x47c ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_rcc.o
                               0x8f73b (size before relaxing)
- .debug_str     0x000980d2      0x2f1 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_rcc_ex.o
+ .debug_str     0x00098128      0x2f1 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_rcc_ex.o
                               0x8f5a0 (size before relaxing)
- .debug_str     0x000983c3      0xe5a ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_tim.o
+ .debug_str     0x00098419      0xe5a ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_tim.o
                               0x9063b (size before relaxing)
- .debug_str     0x0009921d      0x64b ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_tim_ex.o
+ .debug_str     0x00099273      0x64b ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_tim_ex.o
                               0x8ffc9 (size before relaxing)
- .debug_str     0x00099868      0x955 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart.o
-                              0x90066 (size before relaxing)
- .debug_str     0x0009a1bd      0x264 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart_ex.o
-                              0x8f98c (size before relaxing)
+ .debug_str     0x000998be      0x955 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart.o
+                              0x90079 (size before relaxing)
+ .debug_str     0x0009a213      0x264 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart_ex.o
+                              0x8f99f (size before relaxing)
 
 .comment        0x00000000       0x43
  .comment       0x00000000       0x43 ./Core/Src/adc.o
