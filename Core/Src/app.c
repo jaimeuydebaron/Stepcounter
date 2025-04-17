@@ -29,7 +29,7 @@
 #define BLINKY_FREQUENCY_HZ 2
 #define BUTTON_TASK_FREQUENCY_HZ 67
 #define JOYSTICK_TASK_FREQUENCY_HZ 67
-#define DISPLAY_TASK_FREQUENCY_HZ 4
+#define DISPLAY_TASK_FREQUENCY_HZ 7
 
 #define BLINKY_PERIOD_TICKS (TICK_FREQUENCY_HZ/BLINKY_FREQUENCY_HZ)
 #define BUTTON_TASK_PERIOD_TICKS (TICK_FREQUENCY_HZ/BUTTON_TASK_FREQUENCY_HZ)
@@ -37,10 +37,9 @@
 #define DISPLAY_TASK_PERIOD_TICKS (TICK_FREQUENCY_HZ/DISPLAY_TASK_FREQUENCY_HZ)
 
 static uint32_t blinkyNextRun = 0;
-static uint32_t buttonTaskNextRun = 0; \
+static uint32_t buttonTaskNextRun = 0;
 static uint32_t joystickTaskNextRun = 0;
 static uint32_t displayTaskNextRun = 0;
-static joystick_info_t joystick;
 static system_info_t system_info;
 
 void system_info_init(void)
@@ -54,7 +53,6 @@ void system_info_init(void)
 	system_info.steps = 0;
 	system_info.distance = 0;
 	system_info.goal = 1000;
-	system_info.temp_count = 0;
 }
 
 system_info_t get_system_info(void)
@@ -64,7 +62,7 @@ system_info_t get_system_info(void)
 
 void set_system_info_display(display_state_t current_display_state)
 {
-	system_info.display_state = display_state;
+	system_info.display_state = current_display_state;
 }
 
 void set_system_info_current_state(main_state_t current_main_state)
@@ -82,7 +80,33 @@ void set_system_info_goal_state(goal_state_t current_goal_state)
 	system_info.goal_state = current_goal_state;
 }
 
-void app_main(void) /* Differential scheduler to call tasks at different frequencies */
+void set_system_info_step_goal_units(step_goal_units_t current_goal_units)
+{
+	system_info.step_goal_units = current_goal_units;
+}
+
+
+void set_system_info_step_dist_units(dist_units_t current_dist_units)
+{
+	system_info.dist_units = current_dist_units;
+}
+
+void set_system_info_steps(int16_t current_steps)
+{
+	system_info.steps = current_steps;
+}
+
+void set_system_info_distance(uint16_t current_distance)
+{
+	system_info.distance = current_distance;
+}
+
+void set_system_info_goal(uint16_t current_goal)
+{
+	system_info.goal = current_goal;
+}
+
+void app_main(void)
 {
 	rgb_led_all_off(); // Turn off all DS LEDs before program run
 	blinkyNextRun = HAL_GetTick() + BLINKY_PERIOD_TICKS;
@@ -107,15 +131,13 @@ void app_main(void) /* Differential scheduler to call tasks at different frequen
 		}
 		if (ticks > buttonTaskNextRun)
 		{
-			system_info = button_task_execute();
+			button_task_execute();
 			buttonTaskNextRun += BUTTON_TASK_PERIOD_TICKS;
 
 		}
 		if (ticks > joystickTaskNextRun)
 		{
-			system_info = joystick_task_execute();
-			joystick = get_joystick_info();
-
+			joystick_task_execute();
 			joystickTaskNextRun += JOYSTICK_TASK_PERIOD_TICKS;
 		}
 		if (ticks > displayTaskNextRun)
@@ -124,7 +146,7 @@ void app_main(void) /* Differential scheduler to call tasks at different frequen
 			display_task_execute();
 			displayTaskNextRun += DISPLAY_TASK_PERIOD_TICKS;
 		}
-//		pwm_setDutyCycle(&htim16, TIM_CHANNEL_1, 50);
+
 	}
 }
 

@@ -10,11 +10,10 @@
 #include "app.h"
 
 /* Program */
-static system_info_t system_info;
 
 void blinky_task_execute(void)
 {
-	system_info = get_system_info();
+	system_info_t system_info = get_system_info();
 	if (system_info.current_state == STATE_TESTING) {
 		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_SET);
 	} else {

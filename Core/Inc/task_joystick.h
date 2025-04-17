@@ -33,13 +33,13 @@ void change_screen(void);
 
 void change_units(void);
 
+void switch_to_goal_setting(void);
+
 void change_goal(void);
 
 void play_buzzer(void);
 
-system_info_t joystick_task_execute(void);
-
-joystick_info_t get_joystick_info(void);
+void joystick_task_execute(void);
 
 void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc);
 
