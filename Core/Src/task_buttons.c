@@ -51,6 +51,10 @@ void switch_to_goal_setting(void)
 			case NO_CHANGE:
 
 			break;
+
+			default:
+
+			break;
 		}
 		if (stop_tick - start_tick >= JOYSTICK_HOLD_THRESHOLD) {
 			just_switched_goal = !just_switched_goal;
@@ -63,20 +67,25 @@ void switch_to_goal_setting(void)
 		} else {
 			system_info.goal_state = GOAL_NORMAL;
 		}
-	} else if ((system_info.display_state == STATE_CURRENT_STEPS) || (system_info.display_state == STATE_DISTANCE_TRAVELLED)) {
-		switch (buttons_checkButton(JOYSTICK)) {
-			case PUSHED:
-				system_info.goal_state = GOAL_NORMAL;
-			break;
-			case RELEASED:
-				system_info.goal_state = GOAL_NORMAL;
-			break;
-			case NO_CHANGE:
-				system_info.goal_state = GOAL_NORMAL;
-
-			break;
-		}
 	}
+//	} else if ((system_info.display_state == STATE_CURRENT_STEPS) || (system_info.display_state == STATE_DISTANCE_TRAVELLED)) {
+//		switch (buttons_checkButton(JOYSTICK)) {
+//			case PUSHED:
+//				system_info.goal_state = GOAL_NORMAL;
+//			break;
+//			case RELEASED:
+//				system_info.goal_state = GOAL_NORMAL;
+//			break;
+//			case NO_CHANGE:
+//				system_info.goal_state = GOAL_NORMAL;
+//
+//			break;
+//
+//			default:
+//
+//			break;
+//		}
+//	}
 }
 
 void check_buttons(void)

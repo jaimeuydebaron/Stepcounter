@@ -55,6 +55,10 @@ void current_steps_display(void)
 		case GOAL:
 			snprintf(buffer_info, sizeof(buffer_info), "%u / %u", system_info.steps, system_info.goal);
 		break;
+
+		default:
+
+		break;
 	}
 }
 
@@ -71,6 +75,10 @@ void goal_progress_display(void)
 		case GOAL_SET:
 			snprintf(buffer_title, sizeof(buffer_title), "Set Your Goal !!");
 			snprintf(buffer_info, sizeof(buffer_info), "New Goal: %u", system_info.goal);
+		break;
+
+		default:
+
 		break;
 	}
 }
@@ -89,6 +97,10 @@ void distance_travelled_display(void)
 		case YD:
 			yards = system_info.distance * METER_TO_KILOMETRE * METER_TO_YARD;
 			snprintf(buffer_info, sizeof(buffer_info), "%u YD", yards);
+		break;
+
+		default:
+
 		break;
 	}
 }
@@ -113,6 +125,10 @@ void display_task_execute(void)
 			distance_travelled_display();
 		break;
 
+		default:
+
+		break;
+
 	}
 
 	// Setting write cursor, writing buffer outputs, and updating the screen
@@ -125,9 +141,19 @@ void display_task_execute(void)
 
 	ssd1306_UpdateScreen();
 
-//	if (transmit_enable)
-//	{
-//		HAL_UART_Transmit(&huart2, (uint8_t*) x_buffer, sizeof(x_buffer), HAL_MAX_DELAY);
-//		HAL_UART_Transmit(&huart2, (uint8_t*) y_buffer, sizeof(y_buffer), HAL_MAX_DELAY);
+//	static char buffer_a[50];
+//
+//	switch (system_info.display_state) {
+//		case STATE_CURRENT_STEPS:
+//			snprintf(buffer_a, sizeof(buffer_a), "current steps");
+//		break;
+//		case STATE_GOAL_PROGRESS:
+//			snprintf(buffer_a, sizeof(buffer_a), "goal progress\n\r");
+//		break;
+//		case STATE_DISTANCE_TRAVELLED:
+//			snprintf(buffer_a, sizeof(buffer_a), "distance travelled\n\r");
+//		break;
+//
 //	}
+//	HAL_UART_Transmit(&huart2, (uint8_t*) buffer_a, sizeof(buffer_a), HAL_MAX_DELAY);
 }

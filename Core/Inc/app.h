@@ -54,6 +54,8 @@ void app_main(void);
 system_info_t get_system_info(void);
 void system_info_init(void);
 
+extern system_info_t system_info;
+
 
 
 #endif /* INC_APP_H_ */

@@ -47,7 +47,7 @@ void system_info_init(void)
 {
 	system_info.prev_state = STATE_NORMAL_OPERATION;
 	system_info.current_state = STATE_NORMAL_OPERATION;
-	system_info.display_state = STATE_DISTANCE_TRAVELLED;
+	system_info.display_state = STATE_CURRENT_STEPS;
 	system_info.goal_state = GOAL_NORMAL;
 	system_info.step_goal_units = STEPS;
 	system_info.dist_units = KM;
@@ -60,6 +60,26 @@ void system_info_init(void)
 system_info_t get_system_info(void)
 {
 	return system_info;
+}
+
+void set_system_info_display(display_state_t current_display_state)
+{
+	system_info.display_state = display_state;
+}
+
+void set_system_info_current_state(main_state_t current_main_state)
+{
+	system_info.current_state = current_main_state;
+}
+
+void set_system_info_prev_state(main_state_t prev_main_state)
+{
+	system_info.prev_state = prev_main_state;
+}
+
+void set_system_info_goal_state(goal_state_t current_goal_state)
+{
+	system_info.goal_state = current_goal_state;
 }
 
 void app_main(void) /* Differential scheduler to call tasks at different frequencies */
