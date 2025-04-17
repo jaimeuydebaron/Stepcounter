@@ -15,6 +15,7 @@
 #include "app.h"
 #include "stdbool.h"
 #include "pwm.h"
+#include "stdlib.h"
 
 /* Program */
 #define TOLERANCE 200
@@ -33,10 +34,14 @@
 
 #define TEST_CHANGE_STEPS_SCALER 0.01
 #define JOYSTICK_TRIGGER_THRESHOLD 55
+#define GOAL_CHANGE_THRESHOLD 50
 
 #define BUZZER_DURATION 1500
 #define BUZZER_HALF_DUTY 50
 
+#define MAX_GOAL 15000
+#define MIN_GOAL 500
+#define MAX_GOAL_THRESHOLD 200
 
 static uint16_t raw_adc[3];
 static joystick_info_t joystick;
@@ -85,7 +90,7 @@ void testing_subtract_steps(void)
 	}
 }
 
-void joystick_set_percentage(void) /* Program that finds the percentage of joystick displacement */
+void joystick_set_percentage(void)
 {
 	joystick.x_centre = X_CENTRE;
 	joystick.y_centre = Y_CENTRE;
@@ -177,11 +182,17 @@ void change_goal(void)
 {
 	if ((system_info.display_state == STATE_GOAL_PROGRESS) && (system_info.goal_state == GOAL_SET)) {
 		new_goal = 4 * potentiometer;
-		system_info.goal = new_goal;
-		if (system_info.goal >= 15000 - 200) {
-			system_info.goal = 15000;
-		} else if (system_info.goal <= 500) {
-			system_info.goal = 500;
+
+		// Only update if the change is significant (e.g., >50)
+		if (abs(new_goal - system_info.goal) > GOAL_CHANGE_THRESHOLD) {
+			system_info.goal = new_goal;
+
+			// Clamp the goal value
+			if (system_info.goal >= MAX_GOAL - MAX_GOAL_THRESHOLD) {
+				system_info.goal = MAX_GOAL;
+			} else if (system_info.goal <= MIN_GOAL) {
+				system_info.goal = MIN_GOAL;
+			}
 		}
 	}
 }

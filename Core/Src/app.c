@@ -37,7 +37,7 @@
 #define DISPLAY_TASK_PERIOD_TICKS (TICK_FREQUENCY_HZ/DISPLAY_TASK_FREQUENCY_HZ)
 
 static uint32_t blinkyNextRun = 0;
-static uint32_t buttonTaskNextRun = 0; // For differential scheduling
+static uint32_t buttonTaskNextRun = 0; \
 static uint32_t joystickTaskNextRun = 0;
 static uint32_t displayTaskNextRun = 0;
 static joystick_info_t joystick;
@@ -47,7 +47,7 @@ void system_info_init(void)
 {
 	system_info.prev_state = STATE_NORMAL_OPERATION;
 	system_info.current_state = STATE_NORMAL_OPERATION;
-	system_info.display_state = STATE_CURRENT_STEPS;
+	system_info.display_state = STATE_DISTANCE_TRAVELLED;
 	system_info.goal_state = GOAL_NORMAL;
 	system_info.step_goal_units = STEPS;
 	system_info.dist_units = KM;

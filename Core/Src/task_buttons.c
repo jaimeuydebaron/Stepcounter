@@ -17,6 +17,7 @@
 /* Program */
 #define TEST_STEP_INCREMENT 80
 #define DOUBLE_TAP_THRESHOLD 67
+#define JOYSTICK_HOLD_THRESHOLD 500
 
 static int double_tap_count = 135;
 static system_info_t system_info;
@@ -51,7 +52,7 @@ void switch_to_goal_setting(void)
 
 			break;
 		}
-		if (stop_tick - start_tick >= DOUBLE_TAP_THRESHOLD) {
+		if (stop_tick - start_tick >= JOYSTICK_HOLD_THRESHOLD) {
 			just_switched_goal = !just_switched_goal;
 			stop_tick = 0;
 			start_tick = 0;
