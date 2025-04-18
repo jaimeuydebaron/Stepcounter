@@ -81,7 +81,7 @@ static bool moved_right;
 static int16_t current_steps;
 
 // Display and Unit State Variables (used in change_screen, change_units)
-static display_state_t current_display_state;
+static display_state_t current_display_state = STATE_CURRENT_STEPS;
 static dist_units_t current_dist_units;
 static step_goal_units_t current_goal_units;
 
@@ -92,12 +92,24 @@ static uint16_t stop_tick;
 static bool switch_goal = false;
 static bool save_goal = false;
 static uint16_t old_goal;
+static display_state_t prev_display_state;
 
 // Buzzer Logic State (used in play_buzzer)
 static bool goal_reached = false;
 static bool buzzer_played = false;
 static uint16_t buzzer_count;
 
+// Initialize joystick struct
+void joystick_init(void)
+{
+    joystick.x_pos = X_CENTRE;
+    joystick.y_pos = Y_CENTRE;
+    joystick.x_percentage = PERCENT_RESET;
+    joystick.y_percentage = PERCENT_RESET;
+
+    raw_adc[1] = Y_CENTRE;
+    raw_adc[2] = X_CENTRE;
+}
 
 // Reads joystick and potentiometer ADC values and updates their positions
 void joystick_get_pos(void)
@@ -113,7 +125,7 @@ void testing_add_steps(void)
 {
 	system_info_t system_info = get_system_info();
 	if ((system_info.current_state == STATE_TESTING) && (system_info.steps <= system_info.saved_goal)) {
-		current_steps += joystick.y_percentage * TEST_CHANGE_STEPS_SCALER * system_info.saved_goal / 100;
+		current_steps += system_info.saved_goal / 150;
 	}
 	if (system_info.steps >= system_info.saved_goal) {
 		current_steps = system_info.saved_goal;
@@ -126,7 +138,7 @@ void testing_subtract_steps(void)
 {
 	system_info_t system_info = get_system_info();
 	if ((system_info.current_state == STATE_TESTING) && (system_info.steps >= 0)) {
-		current_steps -= joystick.y_percentage * TEST_CHANGE_STEPS_SCALER * system_info.saved_goal / 100;
+		current_steps -= system_info.saved_goal / 150;
 	}
 	if (system_info.steps <= 0) {
 		current_steps = 0;
@@ -158,7 +170,6 @@ void joystick_set_percentage(void)
 void change_screen(void)
 {
 	system_info_t system_info = get_system_info();
-
 	if (!just_switched_screen && system_info.goal_state == GOAL_NORMAL) {
 		moved_left  = joystick.x_pos < (X_CENTRE - JOYSTICK_TOLERANCE);
 		moved_right = joystick.x_pos > (X_CENTRE + JOYSTICK_TOLERANCE);
@@ -167,19 +178,23 @@ void change_screen(void)
 			switch (system_info.display_state) {
 				case STATE_CURRENT_STEPS:
 					current_display_state = moved_left ? STATE_GOAL_PROGRESS : STATE_DISTANCE_TRAVELLED;
+					prev_display_state = STATE_CURRENT_STEPS;
 					break;
 				case STATE_GOAL_PROGRESS:
 					current_display_state = moved_left ? STATE_DISTANCE_TRAVELLED : STATE_CURRENT_STEPS;
+					prev_display_state = STATE_GOAL_PROGRESS;
 					break;
 				case STATE_DISTANCE_TRAVELLED:
 					current_display_state = moved_left ? STATE_CURRENT_STEPS : STATE_GOAL_PROGRESS;
+					prev_display_state = STATE_DISTANCE_TRAVELLED;
 					break;
 				default:
 					break;
 			}
-			set_system_info_display(current_display_state);
 			just_switched_screen = true;
 		}
+		set_system_info_display(current_display_state);
+
 	}
 
 	if (joystick.x_pos <= 2600 && joystick.x_pos >= 1900) {
@@ -262,6 +277,8 @@ void switch_to_goal_setting(void)
 		switch (buttons_checkButton(JOYSTICK)) {
 		default:
 			set_system_info_goal_state(GOAL_NORMAL);
+			stop_tick = 0;
+			start_tick = 0;
 		break;
 		}
 	}
@@ -306,6 +323,7 @@ void play_buzzer(void)
 // Main joystick task handler; updates all joystick-related logic each cycle
 void joystick_task_execute(void)
 {
+
 	joystick_get_pos();
 	joystick_set_percentage();
 	change_screen();

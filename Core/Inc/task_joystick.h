@@ -16,6 +16,7 @@ typedef struct {
     uint16_t y_percentage;
 } joystick_info_t;
 
+void joystick_init(void);
 
 void joystick_get_pos(void);
 

@@ -6,6 +6,8 @@
  */
 
 /* Include statements */
+
+// HAL layer includes
 #include "gpio.h"
 #include "app.h"
 
