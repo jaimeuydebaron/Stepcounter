@@ -7,6 +7,9 @@
 
 /* Include statements */
 
+// System includes
+#include "stdio.h"
+
 // HAL layer includes
 #include "app.h"
 #include "rgb.h"

@@ -27,25 +27,25 @@ Idx Name          Size      VMA       LMA       File off  Algn
                   ALLOC
  11 .ARM.attributes 00000028  00000000  00000000  0000d09c  2**0
                   CONTENTS, READONLY
- 12 .debug_info   0001aba5  00000000  00000000  0000d0c4  2**0
+ 12 .debug_info   0001abd6  00000000  00000000  0000d0c4  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 13 .debug_abbrev 000044ce  00000000  00000000  00027c69  2**0
+ 13 .debug_abbrev 000044d5  00000000  00000000  00027c9a  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 14 .debug_aranges 00001710  00000000  00000000  0002c138  2**3
+ 14 .debug_aranges 00001710  00000000  00000000  0002c170  2**3
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 15 .debug_rnglists 000011d1  00000000  00000000  0002d848  2**0
+ 15 .debug_rnglists 000011d1  00000000  00000000  0002d880  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 16 .debug_macro  0001a963  00000000  00000000  0002ea19  2**0
+ 16 .debug_macro  0001ab36  00000000  00000000  0002ea51  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 17 .debug_line   000217c5  00000000  00000000  0004937c  2**0
+ 17 .debug_line   000218be  00000000  00000000  00049587  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 18 .debug_str    0009a8b2  00000000  00000000  0006ab41  2**0
+ 18 .debug_str    0009a8b2  00000000  00000000  0006ae45  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 19 .comment      00000043  00000000  00000000  001053f3  2**0
+ 19 .comment      00000043  00000000  00000000  001056f7  2**0
                   CONTENTS, READONLY
- 20 .debug_frame  00005808  00000000  00000000  00105438  2**2
+ 20 .debug_frame  00005808  00000000  00000000  0010573c  2**2
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 21 .debug_line_str 0000006b  00000000  00000000  0010ac40  2**0
+ 21 .debug_line_str 0000006b  00000000  00000000  0010af44  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
 
 Disassembly of section .text:
@@ -7998,10 +7998,10 @@ void button_task_execute(void)
  80036f4:	20000040 	.word	0x20000040
 
 080036f8 <display_init>:
-// Declare title and information buffers
 static char buffer_title[BUFFER_SIZE];
 static char buffer_info[BUFFER_SIZE];
 
+// Initialize display
 void display_init(void)
 {
  80036f8:	b580      	push	{r7, lr}
@@ -8016,6 +8016,7 @@ void display_init(void)
 
 08003708 <current_steps_display>:
 
+// Handles current steps output and different units
 void current_steps_display(void)
 {
  8003708:	b580      	push	{r7, lr}
@@ -8025,7 +8026,6 @@ void current_steps_display(void)
  800370e:	003b      	movs	r3, r7
  8003710:	0018      	movs	r0, r3
  8003712:	f7fe fecb 	bl	80024ac <get_system_info>
-
 	ssd1306_Fill(Black);
  8003716:	2000      	movs	r0, #0
  8003718:	f7ff fcda 	bl	80030d0 <ssd1306_Fill>
@@ -8035,8 +8035,6 @@ void current_steps_display(void)
  8003720:	2132      	movs	r1, #50	@ 0x32
  8003722:	0018      	movs	r0, r3
  8003724:	f006 fef6 	bl	800a514 <sniprintf>
-
-
 	switch (system_info.step_goal_units) {
  8003728:	003b      	movs	r3, r7
  800372a:	78db      	ldrb	r3, [r3, #3]
@@ -8044,11 +8042,11 @@ void current_steps_display(void)
  800372e:	d002      	beq.n	8003736 <current_steps_display+0x2e>
  8003730:	2b01      	cmp	r3, #1
  8003732:	d009      	beq.n	8003748 <current_steps_display+0x40>
+	break;
+	case GOAL:
 		snprintf(buffer_info, sizeof(buffer_info), "%u / %u", system_info.steps, system_info.saved_goal);
 	break;
-
 	default:
-
 	break;
  8003734:	e016      	b.n	8003764 <current_steps_display+0x5c>
 		snprintf(buffer_info, sizeof(buffer_info), "%u Steps", system_info.steps);
@@ -8090,6 +8088,7 @@ void current_steps_display(void)
 
 08003780 <goal_progress_display>:
 
+// Handles goal progress output and different units
 void goal_progress_display(void)
 {
  8003780:	b580      	push	{r7, lr}
@@ -8099,11 +8098,9 @@ void goal_progress_display(void)
  8003786:	003b      	movs	r3, r7
  8003788:	0018      	movs	r0, r3
  800378a:	f7fe fe8f 	bl	80024ac <get_system_info>
-
 	ssd1306_Fill(Black);
  800378e:	2000      	movs	r0, #0
  8003790:	f7ff fc9e 	bl	80030d0 <ssd1306_Fill>
-
 	switch (system_info.goal_state) {
  8003794:	003b      	movs	r3, r7
  8003796:	791b      	ldrb	r3, [r3, #4]
@@ -8111,11 +8108,11 @@ void goal_progress_display(void)
  800379a:	d002      	beq.n	80037a2 <goal_progress_display+0x22>
  800379c:	2b01      	cmp	r3, #1
  800379e:	d01e      	beq.n	80037de <goal_progress_display+0x5e>
+	case GOAL_SET:
+		snprintf(buffer_title, sizeof(buffer_title), "Set Your Goal !!");
 		snprintf(buffer_info, sizeof(buffer_info), "New Goal: %u", system_info.displayed_goal);
 	break;
-
 	default:
-
 	break;
  80037a0:	e02b      	b.n	80037fa <goal_progress_display+0x7a>
 		snprintf(buffer_title, sizeof(buffer_title), "Goal Progress");
@@ -8181,6 +8178,7 @@ void goal_progress_display(void)
 
 08003820 <distance_travelled_display>:
 
+// Handles distance travelled output and different units
 void distance_travelled_display(void)
 {
  8003820:	b580      	push	{r7, lr}
@@ -8199,7 +8197,6 @@ void distance_travelled_display(void)
  8003838:	2132      	movs	r1, #50	@ 0x32
  800383a:	0018      	movs	r0, r3
  800383c:	f006 fe6a 	bl	800a514 <sniprintf>
-
 	system_info.distance = system_info.steps * STEP_TO_DISTANCE / METER_TO_KILOMETRE;
  8003840:	003b      	movs	r3, r7
  8003842:	2206      	movs	r2, #6
@@ -8225,7 +8222,6 @@ void distance_travelled_display(void)
  8003872:	b29a      	uxth	r2, r3
  8003874:	003b      	movs	r3, r7
  8003876:	811a      	strh	r2, [r3, #8]
-
 	switch (system_info.dist_units) {
  8003878:	003b      	movs	r3, r7
  800387a:	795b      	ldrb	r3, [r3, #5]
@@ -8233,11 +8229,11 @@ void distance_travelled_display(void)
  800387e:	d002      	beq.n	8003886 <distance_travelled_display+0x66>
  8003880:	2b01      	cmp	r3, #1
  8003882:	d008      	beq.n	8003896 <distance_travelled_display+0x76>
+	case YD:
+		yards = system_info.distance * METER_TO_KILOMETRE * METER_TO_YARD;
 		snprintf(buffer_info, sizeof(buffer_info), "%u YD", yards);
 	break;
-
 	default:
-
 	break;
  8003884:	e029      	b.n	80038da <distance_travelled_display+0xba>
 		snprintf(buffer_info, sizeof(buffer_info), "%u KM", system_info.distance);
@@ -8303,6 +8299,7 @@ void distance_travelled_display(void)
 
 08003910 <display_task_execute>:
 
+// Switch between each output depending on system_info
 void display_task_execute(void)
 {
  8003910:	b580      	push	{r7, lr}
@@ -8312,7 +8309,6 @@ void display_task_execute(void)
  8003916:	003b      	movs	r3, r7
  8003918:	0018      	movs	r0, r3
  800391a:	f7fe fdc7 	bl	80024ac <get_system_info>
-
 	switch (system_info.display_state) {
  800391e:	003b      	movs	r3, r7
  8003920:	789b      	ldrb	r3, [r3, #2]
@@ -8323,11 +8319,11 @@ void display_task_execute(void)
  800392a:	d002      	beq.n	8003932 <display_task_execute+0x22>
  800392c:	2b01      	cmp	r3, #1
  800392e:	d003      	beq.n	8003938 <display_task_execute+0x28>
+	break;
+	case STATE_DISTANCE_TRAVELLED:
 		distance_travelled_display();
 	break;
-
 	default:
-
 	break;
  8003930:	e008      	b.n	8003944 <display_task_execute+0x34>
 		current_steps_display();
@@ -8344,10 +8340,7 @@ void display_task_execute(void)
  8003942:	e000      	b.n	8003946 <display_task_execute+0x36>
 	break;
  8003944:	46c0      	nop			@ (mov r8, r8)
-
 	}
-
-	// Setting write cursor, writing buffer outputs, and updating the screen
 	ssd1306_SetCursor(CURSOR_ORIGIN_X, CURSOR_ORIGIN_Y);
  8003946:	2100      	movs	r1, #0
  8003948:	2000      	movs	r0, #0
@@ -8361,7 +8354,6 @@ void display_task_execute(void)
  8003958:	685a      	ldr	r2, [r3, #4]
  800395a:	689b      	ldr	r3, [r3, #8]
  800395c:	f7ff fcd6 	bl	800330c <ssd1306_WriteString>
-
 	ssd1306_SetCursor(CURSOR_ORIGIN_X, CURSOR_NEW_LINE_Y);
  8003960:	210b      	movs	r1, #11
  8003962:	2000      	movs	r0, #0
@@ -8375,8 +8367,6 @@ void display_task_execute(void)
  8003972:	685a      	ldr	r2, [r3, #4]
  8003974:	689b      	ldr	r3, [r3, #8]
  8003976:	f7ff fcc9 	bl	800330c <ssd1306_WriteString>
-
-
 	ssd1306_UpdateScreen();
  800397a:	f7ff fb0d 	bl	8002f98 <ssd1306_UpdateScreen>
 //			snprintf(buffer_a, sizeof(buffer_a), "distance travelled\n\r");

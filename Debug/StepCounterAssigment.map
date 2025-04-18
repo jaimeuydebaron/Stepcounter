@@ -1948,13 +1948,48 @@ Discarded input sections
  .group         0x00000000        0xc ./Core/Src/task_buttons.o
  .group         0x00000000        0xc ./Core/Src/task_buttons.o
  .group         0x00000000        0xc ./Core/Src/task_buttons.o
+ .group         0x00000000        0xc ./Core/Src/task_buttons.o
+ .group         0x00000000        0xc ./Core/Src/task_buttons.o
+ .group         0x00000000        0xc ./Core/Src/task_buttons.o
+ .group         0x00000000        0xc ./Core/Src/task_buttons.o
+ .group         0x00000000        0xc ./Core/Src/task_buttons.o
+ .group         0x00000000        0xc ./Core/Src/task_buttons.o
+ .group         0x00000000        0xc ./Core/Src/task_buttons.o
+ .group         0x00000000        0xc ./Core/Src/task_buttons.o
+ .group         0x00000000        0xc ./Core/Src/task_buttons.o
+ .group         0x00000000        0xc ./Core/Src/task_buttons.o
+ .group         0x00000000        0xc ./Core/Src/task_buttons.o
+ .group         0x00000000        0xc ./Core/Src/task_buttons.o
+ .group         0x00000000        0xc ./Core/Src/task_buttons.o
+ .group         0x00000000        0xc ./Core/Src/task_buttons.o
+ .group         0x00000000        0xc ./Core/Src/task_buttons.o
+ .group         0x00000000        0xc ./Core/Src/task_buttons.o
+ .group         0x00000000        0xc ./Core/Src/task_buttons.o
+ .group         0x00000000        0xc ./Core/Src/task_buttons.o
+ .group         0x00000000        0xc ./Core/Src/task_buttons.o
  .text          0x00000000        0x0 ./Core/Src/task_buttons.o
  .data          0x00000000        0x0 ./Core/Src/task_buttons.o
  .bss           0x00000000        0x0 ./Core/Src/task_buttons.o
  .debug_macro   0x00000000      0xa8a ./Core/Src/task_buttons.o
  .debug_macro   0x00000000       0x22 ./Core/Src/task_buttons.o
+ .debug_macro   0x00000000       0x5b ./Core/Src/task_buttons.o
+ .debug_macro   0x00000000       0x24 ./Core/Src/task_buttons.o
+ .debug_macro   0x00000000       0x94 ./Core/Src/task_buttons.o
+ .debug_macro   0x00000000       0x43 ./Core/Src/task_buttons.o
+ .debug_macro   0x00000000       0x34 ./Core/Src/task_buttons.o
+ .debug_macro   0x00000000       0x57 ./Core/Src/task_buttons.o
+ .debug_macro   0x00000000      0x369 ./Core/Src/task_buttons.o
+ .debug_macro   0x00000000       0x10 ./Core/Src/task_buttons.o
+ .debug_macro   0x00000000       0x16 ./Core/Src/task_buttons.o
+ .debug_macro   0x00000000       0x43 ./Core/Src/task_buttons.o
+ .debug_macro   0x00000000       0x34 ./Core/Src/task_buttons.o
+ .debug_macro   0x00000000       0x10 ./Core/Src/task_buttons.o
+ .debug_macro   0x00000000       0x58 ./Core/Src/task_buttons.o
  .debug_macro   0x00000000       0x8e ./Core/Src/task_buttons.o
- .debug_macro   0x00000000       0x51 ./Core/Src/task_buttons.o
+ .debug_macro   0x00000000       0x1c ./Core/Src/task_buttons.o
+ .debug_macro   0x00000000      0x177 ./Core/Src/task_buttons.o
+ .debug_macro   0x00000000       0x16 ./Core/Src/task_buttons.o
+ .debug_macro   0x00000000      0x146 ./Core/Src/task_buttons.o
  .debug_macro   0x00000000      0x103 ./Core/Src/task_buttons.o
  .debug_macro   0x00000000       0x6a ./Core/Src/task_buttons.o
  .debug_macro   0x00000000      0x1df ./Core/Src/task_buttons.o
@@ -1971,8 +2006,6 @@ Discarded input sections
  .debug_macro   0x00000000      0x190 ./Core/Src/task_buttons.o
  .debug_macro   0x00000000       0xf5 ./Core/Src/task_buttons.o
  .debug_macro   0x00000000     0x3440 ./Core/Src/task_buttons.o
- .debug_macro   0x00000000      0x189 ./Core/Src/task_buttons.o
- .debug_macro   0x00000000       0x5b ./Core/Src/task_buttons.o
  .debug_macro   0x00000000      0x422 ./Core/Src/task_buttons.o
  .debug_macro   0x00000000      0xd59 ./Core/Src/task_buttons.o
  .debug_macro   0x00000000      0x30c ./Core/Src/task_buttons.o
@@ -2000,21 +2033,6 @@ Discarded input sections
  .debug_macro   0x00000000       0xa6 ./Core/Src/task_buttons.o
  .debug_macro   0x00000000      0x409 ./Core/Src/task_buttons.o
  .debug_macro   0x00000000       0xca ./Core/Src/task_buttons.o
- .group         0x00000000        0xc ./Core/Src/task_display.o
- .group         0x00000000        0xc ./Core/Src/task_display.o
- .group         0x00000000        0xc ./Core/Src/task_display.o
- .group         0x00000000        0xc ./Core/Src/task_display.o
- .group         0x00000000        0xc ./Core/Src/task_display.o
- .group         0x00000000        0xc ./Core/Src/task_display.o
- .group         0x00000000        0xc ./Core/Src/task_display.o
- .group         0x00000000        0xc ./Core/Src/task_display.o
- .group         0x00000000        0xc ./Core/Src/task_display.o
- .group         0x00000000        0xc ./Core/Src/task_display.o
- .group         0x00000000        0xc ./Core/Src/task_display.o
- .group         0x00000000        0xc ./Core/Src/task_display.o
- .group         0x00000000        0xc ./Core/Src/task_display.o
- .group         0x00000000        0xc ./Core/Src/task_display.o
- .group         0x00000000        0xc ./Core/Src/task_display.o
  .group         0x00000000        0xc ./Core/Src/task_display.o
  .group         0x00000000        0xc ./Core/Src/task_display.o
  .group         0x00000000        0xc ./Core/Src/task_display.o
@@ -2126,19 +2144,6 @@ Discarded input sections
  .debug_macro   0x00000000       0xa6 ./Core/Src/task_display.o
  .debug_macro   0x00000000      0x409 ./Core/Src/task_display.o
  .debug_macro   0x00000000       0x4c ./Core/Src/task_display.o
- .debug_macro   0x00000000       0x35 ./Core/Src/task_display.o
- .debug_macro   0x00000000      0x369 ./Core/Src/task_display.o
- .debug_macro   0x00000000       0x10 ./Core/Src/task_display.o
- .debug_macro   0x00000000       0x16 ./Core/Src/task_display.o
- .debug_macro   0x00000000       0x43 ./Core/Src/task_display.o
- .debug_macro   0x00000000       0x34 ./Core/Src/task_display.o
- .debug_macro   0x00000000       0x10 ./Core/Src/task_display.o
- .debug_macro   0x00000000       0x58 ./Core/Src/task_display.o
- .debug_macro   0x00000000       0x8e ./Core/Src/task_display.o
- .debug_macro   0x00000000       0x1c ./Core/Src/task_display.o
- .debug_macro   0x00000000      0x177 ./Core/Src/task_display.o
- .debug_macro   0x00000000       0x16 ./Core/Src/task_display.o
- .debug_macro   0x00000000      0x146 ./Core/Src/task_display.o
  .debug_macro   0x00000000       0x22 ./Core/Src/task_display.o
  .group         0x00000000        0xc ./Core/Src/task_joystick.o
  .group         0x00000000        0xc ./Core/Src/task_joystick.o
@@ -2245,6 +2250,7 @@ Discarded input sections
  .debug_macro   0x00000000      0x190 ./Core/Src/task_joystick.o
  .debug_macro   0x00000000       0xf5 ./Core/Src/task_joystick.o
  .debug_macro   0x00000000     0x3440 ./Core/Src/task_joystick.o
+ .debug_macro   0x00000000       0x55 ./Core/Src/task_joystick.o
  .debug_macro   0x00000000      0x422 ./Core/Src/task_joystick.o
  .debug_macro   0x00000000      0xd59 ./Core/Src/task_joystick.o
  .debug_macro   0x00000000      0x30c ./Core/Src/task_joystick.o
@@ -7225,7 +7231,7 @@ LOAD C:/ST/STM32CubeIDE_1.16.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.ext
 LOAD C:/ST/STM32CubeIDE_1.16.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623/tools/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp\libm.a
 LOAD C:/ST/STM32CubeIDE_1.16.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623/tools/bin/../lib/gcc/arm-none-eabi/12.3.1/thumb/v6-m/nofp\libgcc.a
 
-.debug_info     0x00000000    0x1aba5
+.debug_info     0x00000000    0x1abd6
  .debug_info    0x00000000      0xbf8 ./Core/Src/adc.o
  .debug_info    0x00000bf8      0xb34 ./Core/Src/app.o
  .debug_info    0x0000172c      0x355 ./Core/Src/buttons.o
@@ -7242,28 +7248,28 @@ LOAD C:/ST/STM32CubeIDE_1.16.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.ext
  .debug_info    0x00005de3      0x168 ./Core/Src/sysmem.o
  .debug_info    0x00005f4b      0x381 ./Core/Src/system_stm32c0xx.o
  .debug_info    0x000062cc      0x32b ./Core/Src/task_blinky.o
- .debug_info    0x000065f7      0x3ea ./Core/Src/task_buttons.o
- .debug_info    0x000069e1      0x43e ./Core/Src/task_display.o
- .debug_info    0x00006e1f     0x108a ./Core/Src/task_joystick.o
- .debug_info    0x00007ea9      0x7cb ./Core/Src/task_pwm.o
- .debug_info    0x00008674      0xdde ./Core/Src/tim.o
- .debug_info    0x00009452      0xb23 ./Core/Src/usart.o
- .debug_info    0x00009f75       0x30 ./Core/Startup/startup_stm32c071rbtx.o
- .debug_info    0x00009fa5      0x85e ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal.o
- .debug_info    0x0000a803     0x153b ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_adc.o
- .debug_info    0x0000bd3e      0x894 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_cortex.o
- .debug_info    0x0000c5d2      0x826 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_dma.o
- .debug_info    0x0000cdf8      0x612 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_gpio.o
- .debug_info    0x0000d40a     0x219f ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c.o
- .debug_info    0x0000f5a9      0x9d9 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c_ex.o
- .debug_info    0x0000ff82      0x923 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_rcc.o
- .debug_info    0x000108a5      0x7c1 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_rcc_ex.o
- .debug_info    0x00011066     0x2b65 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_tim.o
- .debug_info    0x00013bcb     0x1878 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_tim_ex.o
- .debug_info    0x00015443     0x47f5 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart.o
- .debug_info    0x00019c38      0xf6d ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart_ex.o
+ .debug_info    0x000065f7      0x3f1 ./Core/Src/task_buttons.o
+ .debug_info    0x000069e8      0x468 ./Core/Src/task_display.o
+ .debug_info    0x00006e50     0x108a ./Core/Src/task_joystick.o
+ .debug_info    0x00007eda      0x7cb ./Core/Src/task_pwm.o
+ .debug_info    0x000086a5      0xdde ./Core/Src/tim.o
+ .debug_info    0x00009483      0xb23 ./Core/Src/usart.o
+ .debug_info    0x00009fa6       0x30 ./Core/Startup/startup_stm32c071rbtx.o
+ .debug_info    0x00009fd6      0x85e ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal.o
+ .debug_info    0x0000a834     0x153b ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_adc.o
+ .debug_info    0x0000bd6f      0x894 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_cortex.o
+ .debug_info    0x0000c603      0x826 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_dma.o
+ .debug_info    0x0000ce29      0x612 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_gpio.o
+ .debug_info    0x0000d43b     0x219f ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c.o
+ .debug_info    0x0000f5da      0x9d9 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c_ex.o
+ .debug_info    0x0000ffb3      0x923 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_rcc.o
+ .debug_info    0x000108d6      0x7c1 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_rcc_ex.o
+ .debug_info    0x00011097     0x2b65 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_tim.o
+ .debug_info    0x00013bfc     0x1878 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_tim_ex.o
+ .debug_info    0x00015474     0x47f5 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart.o
+ .debug_info    0x00019c69      0xf6d ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart_ex.o
 
-.debug_abbrev   0x00000000     0x44ce
+.debug_abbrev   0x00000000     0x44d5
  .debug_abbrev  0x00000000      0x206 ./Core/Src/adc.o
  .debug_abbrev  0x00000206      0x227 ./Core/Src/app.o
  .debug_abbrev  0x0000042d      0x1d9 ./Core/Src/buttons.o
@@ -7281,25 +7287,25 @@ LOAD C:/ST/STM32CubeIDE_1.16.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.ext
  .debug_abbrev  0x00001727      0x119 ./Core/Src/system_stm32c0xx.o
  .debug_abbrev  0x00001840      0x144 ./Core/Src/task_blinky.o
  .debug_abbrev  0x00001984      0x154 ./Core/Src/task_buttons.o
- .debug_abbrev  0x00001ad8      0x17d ./Core/Src/task_display.o
- .debug_abbrev  0x00001c55      0x295 ./Core/Src/task_joystick.o
- .debug_abbrev  0x00001eea      0x19e ./Core/Src/task_pwm.o
- .debug_abbrev  0x00002088      0x22a ./Core/Src/tim.o
- .debug_abbrev  0x000022b2      0x20f ./Core/Src/usart.o
- .debug_abbrev  0x000024c1       0x24 ./Core/Startup/startup_stm32c071rbtx.o
- .debug_abbrev  0x000024e5      0x2cb ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal.o
- .debug_abbrev  0x000027b0      0x26d ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_adc.o
- .debug_abbrev  0x00002a1d      0x2b7 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_cortex.o
- .debug_abbrev  0x00002cd4      0x1d5 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_dma.o
- .debug_abbrev  0x00002ea9      0x1d6 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_gpio.o
- .debug_abbrev  0x0000307f      0x26e ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c.o
- .debug_abbrev  0x000032ed      0x1e3 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c_ex.o
- .debug_abbrev  0x000034d0      0x28c ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_rcc.o
- .debug_abbrev  0x0000375c      0x245 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_rcc_ex.o
- .debug_abbrev  0x000039a1      0x28a ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_tim.o
- .debug_abbrev  0x00003c2b      0x2aa ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_tim_ex.o
- .debug_abbrev  0x00003ed5      0x314 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart.o
- .debug_abbrev  0x000041e9      0x2e5 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart_ex.o
+ .debug_abbrev  0x00001ad8      0x184 ./Core/Src/task_display.o
+ .debug_abbrev  0x00001c5c      0x295 ./Core/Src/task_joystick.o
+ .debug_abbrev  0x00001ef1      0x19e ./Core/Src/task_pwm.o
+ .debug_abbrev  0x0000208f      0x22a ./Core/Src/tim.o
+ .debug_abbrev  0x000022b9      0x20f ./Core/Src/usart.o
+ .debug_abbrev  0x000024c8       0x24 ./Core/Startup/startup_stm32c071rbtx.o
+ .debug_abbrev  0x000024ec      0x2cb ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal.o
+ .debug_abbrev  0x000027b7      0x26d ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_adc.o
+ .debug_abbrev  0x00002a24      0x2b7 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_cortex.o
+ .debug_abbrev  0x00002cdb      0x1d5 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_dma.o
+ .debug_abbrev  0x00002eb0      0x1d6 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_gpio.o
+ .debug_abbrev  0x00003086      0x26e ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c.o
+ .debug_abbrev  0x000032f4      0x1e3 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c_ex.o
+ .debug_abbrev  0x000034d7      0x28c ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_rcc.o
+ .debug_abbrev  0x00003763      0x245 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_rcc_ex.o
+ .debug_abbrev  0x000039a8      0x28a ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_tim.o
+ .debug_abbrev  0x00003c32      0x2aa ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_tim_ex.o
+ .debug_abbrev  0x00003edc      0x314 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart.o
+ .debug_abbrev  0x000041f0      0x2e5 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart_ex.o
 
 .debug_aranges  0x00000000     0x1710
  .debug_aranges
@@ -7448,7 +7454,7 @@ LOAD C:/ST/STM32CubeIDE_1.16.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.ext
  .debug_rnglists
                 0x00001151       0x80 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart_ex.o
 
-.debug_macro    0x00000000    0x1a963
+.debug_macro    0x00000000    0x1ab36
  .debug_macro   0x00000000      0x22a ./Core/Src/adc.o
  .debug_macro   0x0000022a      0xa8a ./Core/Src/adc.o
  .debug_macro   0x00000cb4       0x2e ./Core/Src/adc.o
@@ -7538,33 +7544,35 @@ LOAD C:/ST/STM32CubeIDE_1.16.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.ext
  .debug_macro   0x000172fd      0x23c ./Core/Src/sysmem.o
  .debug_macro   0x00017539      0x217 ./Core/Src/system_stm32c0xx.o
  .debug_macro   0x00017750      0x23d ./Core/Src/task_blinky.o
- .debug_macro   0x0001798d      0x25d ./Core/Src/task_buttons.o
- .debug_macro   0x00017bea      0x379 ./Core/Src/task_display.o
- .debug_macro   0x00017f63       0x16 ./Core/Src/task_display.o
- .debug_macro   0x00017f79       0x16 ./Core/Src/task_display.o
- .debug_macro   0x00017f8f       0xd0 ./Core/Src/task_display.o
- .debug_macro   0x0001805f      0x3bf ./Core/Src/task_joystick.o
- .debug_macro   0x0001841e      0x11c ./Core/Src/task_joystick.o
- .debug_macro   0x0001853a       0x94 ./Core/Src/task_joystick.o
- .debug_macro   0x000185ce       0x55 ./Core/Src/task_joystick.o
- .debug_macro   0x00018623      0x24d ./Core/Src/task_pwm.o
- .debug_macro   0x00018870      0x22a ./Core/Src/tim.o
- .debug_macro   0x00018a9a      0x22a ./Core/Src/usart.o
- .debug_macro   0x00018cc4      0x22f ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal.o
- .debug_macro   0x00018ef3      0x235 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_adc.o
- .debug_macro   0x00019128      0x211 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_cortex.o
- .debug_macro   0x00019339      0x211 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_dma.o
- .debug_macro   0x0001954a      0x246 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_gpio.o
- .debug_macro   0x00019790      0x2dd ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c.o
- .debug_macro   0x00019a6d      0x211 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c_ex.o
- .debug_macro   0x00019c7e      0x247 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_rcc.o
- .debug_macro   0x00019ec5      0x223 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_rcc_ex.o
- .debug_macro   0x0001a0e8      0x219 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_tim.o
- .debug_macro   0x0001a301      0x217 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_tim_ex.o
- .debug_macro   0x0001a518      0x22e ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart.o
- .debug_macro   0x0001a746      0x21d ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart_ex.o
+ .debug_macro   0x0001798d      0x32f ./Core/Src/task_buttons.o
+ .debug_macro   0x00017cbc       0x16 ./Core/Src/task_buttons.o
+ .debug_macro   0x00017cd2       0x9e ./Core/Src/task_buttons.o
+ .debug_macro   0x00017d70      0x10b ./Core/Src/task_buttons.o
+ .debug_macro   0x00017e7b       0x16 ./Core/Src/task_buttons.o
+ .debug_macro   0x00017e91       0x55 ./Core/Src/task_buttons.o
+ .debug_macro   0x00017ee6      0x2d1 ./Core/Src/task_display.o
+ .debug_macro   0x000181b7       0xd0 ./Core/Src/task_display.o
+ .debug_macro   0x00018287      0x3bf ./Core/Src/task_joystick.o
+ .debug_macro   0x00018646      0x11c ./Core/Src/task_joystick.o
+ .debug_macro   0x00018762       0x94 ./Core/Src/task_joystick.o
+ .debug_macro   0x000187f6      0x24d ./Core/Src/task_pwm.o
+ .debug_macro   0x00018a43      0x22a ./Core/Src/tim.o
+ .debug_macro   0x00018c6d      0x22a ./Core/Src/usart.o
+ .debug_macro   0x00018e97      0x22f ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal.o
+ .debug_macro   0x000190c6      0x235 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_adc.o
+ .debug_macro   0x000192fb      0x211 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_cortex.o
+ .debug_macro   0x0001950c      0x211 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_dma.o
+ .debug_macro   0x0001971d      0x246 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_gpio.o
+ .debug_macro   0x00019963      0x2dd ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c.o
+ .debug_macro   0x00019c40      0x211 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c_ex.o
+ .debug_macro   0x00019e51      0x247 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_rcc.o
+ .debug_macro   0x0001a098      0x223 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_rcc_ex.o
+ .debug_macro   0x0001a2bb      0x219 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_tim.o
+ .debug_macro   0x0001a4d4      0x217 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_tim_ex.o
+ .debug_macro   0x0001a6eb      0x22e ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart.o
+ .debug_macro   0x0001a919      0x21d ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart_ex.o
 
-.debug_line     0x00000000    0x217c5
+.debug_line     0x00000000    0x218be
  .debug_line    0x00000000      0x8ea ./Core/Src/adc.o
  .debug_line    0x000008ea      0xa25 ./Core/Src/app.o
  .debug_line    0x0000130f      0x8ae ./Core/Src/buttons.o
@@ -7581,26 +7589,26 @@ LOAD C:/ST/STM32CubeIDE_1.16.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.ext
  .debug_line    0x00007bf1      0x583 ./Core/Src/sysmem.o
  .debug_line    0x00008174      0x857 ./Core/Src/system_stm32c0xx.o
  .debug_line    0x000089cb      0x81b ./Core/Src/task_blinky.o
- .debug_line    0x000091e6      0x8c0 ./Core/Src/task_buttons.o
- .debug_line    0x00009aa6      0xaa6 ./Core/Src/task_display.o
- .debug_line    0x0000a54c      0xdcb ./Core/Src/task_joystick.o
- .debug_line    0x0000b317      0x82f ./Core/Src/task_pwm.o
- .debug_line    0x0000bb46      0x971 ./Core/Src/tim.o
- .debug_line    0x0000c4b7      0x880 ./Core/Src/usart.o
- .debug_line    0x0000cd37       0x7d ./Core/Startup/startup_stm32c071rbtx.o
- .debug_line    0x0000cdb4      0xb22 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal.o
- .debug_line    0x0000d8d6     0x19e9 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_adc.o
- .debug_line    0x0000f2bf      0xc45 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_cortex.o
- .debug_line    0x0000ff04      0xe54 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_dma.o
- .debug_line    0x00010d58      0xc6e ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_gpio.o
- .debug_line    0x000119c6     0x3aee ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c.o
- .debug_line    0x000154b4      0xa11 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c_ex.o
- .debug_line    0x00015ec5      0xe32 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_rcc.o
- .debug_line    0x00016cf7      0xcbb ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_rcc_ex.o
- .debug_line    0x000179b2     0x3cd1 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_tim.o
- .debug_line    0x0001b683     0x1cee ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_tim_ex.o
- .debug_line    0x0001d371     0x35a0 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart.o
- .debug_line    0x00020911      0xeb4 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart_ex.o
+ .debug_line    0x000091e6      0xa13 ./Core/Src/task_buttons.o
+ .debug_line    0x00009bf9      0xa4c ./Core/Src/task_display.o
+ .debug_line    0x0000a645      0xdcb ./Core/Src/task_joystick.o
+ .debug_line    0x0000b410      0x82f ./Core/Src/task_pwm.o
+ .debug_line    0x0000bc3f      0x971 ./Core/Src/tim.o
+ .debug_line    0x0000c5b0      0x880 ./Core/Src/usart.o
+ .debug_line    0x0000ce30       0x7d ./Core/Startup/startup_stm32c071rbtx.o
+ .debug_line    0x0000cead      0xb22 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal.o
+ .debug_line    0x0000d9cf     0x19e9 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_adc.o
+ .debug_line    0x0000f3b8      0xc45 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_cortex.o
+ .debug_line    0x0000fffd      0xe54 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_dma.o
+ .debug_line    0x00010e51      0xc6e ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_gpio.o
+ .debug_line    0x00011abf     0x3aee ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c.o
+ .debug_line    0x000155ad      0xa11 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c_ex.o
+ .debug_line    0x00015fbe      0xe32 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_rcc.o
+ .debug_line    0x00016df0      0xcbb ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_rcc_ex.o
+ .debug_line    0x00017aab     0x3cd1 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_tim.o
+ .debug_line    0x0001b77c     0x1cee ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_tim_ex.o
+ .debug_line    0x0001d46a     0x35a0 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart.o
+ .debug_line    0x00020a0a      0xeb4 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart_ex.o
 
 .debug_str      0x00000000    0x9a8b2
  .debug_str     0x00000000    0x8f172 ./Core/Src/adc.o
@@ -7635,10 +7643,10 @@ LOAD C:/ST/STM32CubeIDE_1.16.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.ext
                               0x8f115 (size before relaxing)
  .debug_str     0x00094cdb       0x1a ./Core/Src/task_blinky.o
                               0x8f549 (size before relaxing)
- .debug_str     0x00094cf5       0xab ./Core/Src/task_buttons.o
-                              0x8f6ef (size before relaxing)
- .debug_str     0x00094da0      0x764 ./Core/Src/task_display.o
-                              0x9303a (size before relaxing)
+ .debug_str     0x00094cf5      0x6ca ./Core/Src/task_buttons.o
+                              0x92dd6 (size before relaxing)
+ .debug_str     0x000953bf      0x145 ./Core/Src/task_display.o
+                              0x8fc70 (size before relaxing)
  .debug_str     0x00095504      0x3e8 ./Core/Src/task_joystick.o
                               0x934ed (size before relaxing)
  .debug_str     0x000958ec       0x4e ./Core/Src/task_pwm.o
