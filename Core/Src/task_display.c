@@ -54,7 +54,7 @@ void current_steps_display(void)
 		snprintf(buffer_info, sizeof(buffer_info), "%u Steps", system_info.steps);
 	break;
 	case GOAL:
-		snprintf(buffer_info, sizeof(buffer_info), "%u / %u", system_info.steps, system_info.goal);
+		snprintf(buffer_info, sizeof(buffer_info), "%u / %u", system_info.steps, system_info.saved_goal);
 	break;
 
 	default:
@@ -72,12 +72,12 @@ void goal_progress_display(void)
 	switch (system_info.goal_state) {
 	case GOAL_NORMAL:
 		snprintf(buffer_title, sizeof(buffer_title), "Goal Progress");
-		percentage = (system_info.steps * PERCENT_SCALE) / system_info.goal;
+		percentage = (system_info.steps * PERCENT_SCALE) / system_info.saved_goal;
 		snprintf(buffer_info, sizeof(buffer_info), "%u%%", percentage);
 	break;
 	case GOAL_SET:
 		snprintf(buffer_title, sizeof(buffer_title), "Set Your Goal !!");
-		snprintf(buffer_info, sizeof(buffer_info), "New Goal: %u", system_info.goal);
+		snprintf(buffer_info, sizeof(buffer_info), "New Goal: %u", system_info.displayed_goal);
 	break;
 
 	default:

@@ -46,7 +46,8 @@ typedef struct {
 	dist_units_t dist_units;
     int16_t steps;
     uint16_t distance;
-    uint16_t goal;
+    uint16_t displayed_goal;
+    uint16_t saved_goal;
 } system_info_t;
 
 void app_main(void);
@@ -69,7 +70,9 @@ void set_system_info_steps(int16_t current_steps);
 
 void set_system_info_distance(uint16_t current_distance);
 
-void set_system_info_goal(uint16_t current_goal);
+void set_system_info_displayed_goal(uint16_t current_displayed_goal);
+
+void set_system_info_saved_goal(uint16_t current_saved_goal);
 
 
 #endif /* INC_APP_H_ */

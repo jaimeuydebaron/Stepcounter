@@ -12,10 +12,6 @@
 typedef struct {
     uint16_t x_pos;
     uint16_t y_pos;
-    uint16_t x_centre;
-    uint16_t y_centre;
-    char x_direction[6];
-    char y_direction[6];
     uint16_t x_percentage;
     uint16_t y_percentage;
 } joystick_info_t;

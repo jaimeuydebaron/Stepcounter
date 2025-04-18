@@ -52,7 +52,8 @@ void system_info_init(void)
 	system_info.dist_units = KM;
 	system_info.steps = 0;
 	system_info.distance = 0;
-	system_info.goal = 1000;
+	system_info.saved_goal = 1000;
+	system_info.displayed_goal = system_info.saved_goal;
 }
 
 system_info_t get_system_info(void)
@@ -101,9 +102,14 @@ void set_system_info_distance(uint16_t current_distance)
 	system_info.distance = current_distance;
 }
 
-void set_system_info_goal(uint16_t current_goal)
+void set_system_info_displayed_goal(uint16_t current_displayed_goal)
 {
-	system_info.goal = current_goal;
+	system_info.displayed_goal = current_displayed_goal;
+}
+
+void set_system_info_saved_goal(uint16_t current_saved_goal)
+{
+	system_info.saved_goal = current_saved_goal;
 }
 
 void app_main(void)

@@ -30,6 +30,12 @@
 #define X_CENTRE 2280
 #define Y_CENTRE 2290
 
+#define SPACE_LEFT LEFT_MAX - X_CENTRE
+#define SPACE_RIGHT X_CENTRE -LEFT_MAX
+
+#define SPACE_UP Y_CENTRE - UP_MAX
+#define SPACE_DOWN DOWN_MAX - Y_CENTRE
+
 #define PERCENT_SCALER 100
 #define PERCENT_RESET 0
 
@@ -43,8 +49,10 @@
 #define MAX_GOAL 15000
 #define MIN_GOAL 500
 #define MAX_GOAL_THRESHOLD 200
+#define MIN_GOAL_THRESHOLD 100
 
-#define JOYSTICK_HOLD_THRESHOLD 200
+#define JOYSTICK_HOLD_THRESHOLD 1000
+#define JOYSTICK_PRESS_THRESHOLD 100
 
 static uint16_t raw_adc[3];
 static joystick_info_t joystick;
@@ -57,12 +65,6 @@ static bool buzzer_played = false;
 static uint16_t buzzer_count;
 static uint16_t potentiometer;
 static uint16_t new_goal;
-static uint16_t old_goal;
-
-static uint16_t space_left;
-static uint16_t space_right;
-static uint16_t space_up;
-static uint16_t space_down;
 
 static int16_t current_steps;
 static display_state_t current_display_state;
@@ -72,8 +74,9 @@ static step_goal_units_t current_goal_units;
 static goal_state_t current_goal_state;
 static uint16_t start_tick = 0;
 static uint16_t stop_tick = 0;
-static bool just_switched_goal = false;
+static bool switch_goal = false;
 static bool save_goal = false;
+static uint16_t old_goal;
 
 void joystick_get_pos(void)
 {
@@ -86,52 +89,43 @@ void joystick_get_pos(void)
 void testing_add_steps(void)
 {
 	system_info_t system_info = get_system_info();
-	if ((system_info.current_state == STATE_TESTING) && (system_info.steps <= system_info.goal)) {
-		current_steps += joystick.y_percentage * TEST_CHANGE_STEPS_SCALER * system_info.goal / 100;
-		if (system_info.steps >= system_info.goal) {
-			current_steps = system_info.goal;
-		}
+	if ((system_info.current_state == STATE_TESTING) && (system_info.steps <= system_info.saved_goal)) {
+		current_steps += joystick.y_percentage * TEST_CHANGE_STEPS_SCALER * system_info.saved_goal / 100;
+	}
+	if (system_info.steps >= system_info.saved_goal) {
+		current_steps = system_info.saved_goal;
 	}
 	set_system_info_steps(current_steps);
 }
+
 
 void testing_subtract_steps(void)
 {
 	system_info_t system_info = get_system_info();
 	if ((system_info.current_state == STATE_TESTING) && (system_info.steps >= 0)) {
-		current_steps -= joystick.y_percentage * TEST_CHANGE_STEPS_SCALER * system_info.goal / 100;
-		if (system_info.steps <= 0) {
-			current_steps = 0;
-		}
+		current_steps -= joystick.y_percentage * TEST_CHANGE_STEPS_SCALER * system_info.saved_goal / 100;
+	}
+	if (system_info.steps <= 0) {
+		current_steps = 0;
 	}
 	set_system_info_steps(current_steps);
 }
 
 void joystick_set_percentage(void)
 {
-
-	joystick.x_centre = X_CENTRE;
-	joystick.y_centre = Y_CENTRE;
-
-	space_left = LEFT_MAX - joystick.x_centre;
-	space_right = joystick.x_centre - RIGHT_MAX;
 	joystick.x_percentage = PERCENT_RESET;
+	if (joystick.x_pos < (X_CENTRE - TOLERANCE)) {
+		joystick.x_percentage = PERCENT_SCALER * (X_CENTRE - joystick.x_pos) / SPACE_RIGHT;
 
-	if (joystick.x_pos < (joystick.x_centre - TOLERANCE)) {
-		joystick.x_percentage = PERCENT_SCALER * (joystick.x_centre - joystick.x_pos) / space_right;
-
-	} else if (joystick.x_pos > (joystick.x_centre + TOLERANCE)) {
-		joystick.x_percentage = PERCENT_SCALER * (joystick.x_pos - joystick.x_centre) / space_left;
+	} else if (joystick.x_pos > (X_CENTRE + TOLERANCE)) {
+		joystick.x_percentage = PERCENT_SCALER * (joystick.x_pos - X_CENTRE) / SPACE_LEFT;
 	}
-
-	space_up = joystick.y_centre - UP_MAX;
-	space_down = DOWN_MAX - joystick.y_centre;
 	joystick.y_percentage = PERCENT_RESET;
-	if (joystick.y_pos < (joystick.y_centre - TOLERANCE)) {
-		joystick.y_percentage = PERCENT_SCALER * (joystick.y_centre - joystick.y_pos) / space_up;
+	if (joystick.y_pos < (Y_CENTRE - TOLERANCE)) {
+		joystick.y_percentage = PERCENT_SCALER * (Y_CENTRE - joystick.y_pos) / SPACE_UP;
 		testing_add_steps();
-	} else if (joystick.y_pos > (joystick.y_centre + TOLERANCE)) {
-		joystick.y_percentage = PERCENT_SCALER * (joystick.y_pos - joystick.y_centre) / space_down;
+	} else if (joystick.y_pos > (Y_CENTRE + TOLERANCE)) {
+		joystick.y_percentage = PERCENT_SCALER * (joystick.y_pos - Y_CENTRE) / SPACE_DOWN;
 		testing_subtract_steps();
 	}
 
@@ -140,7 +134,7 @@ void joystick_set_percentage(void)
 void change_screen(void)
 {
 	system_info_t system_info = get_system_info();
-	if ((joystick.x_pos < (joystick.x_centre - TOLERANCE)) && (just_switched_screen == false) && (system_info.goal_state == GOAL_NORMAL)) {
+	if ((joystick.x_pos < (X_CENTRE - TOLERANCE)) && (just_switched_screen == false) && (system_info.goal_state == GOAL_NORMAL)) {
 		switch (system_info.display_state) {
 		case STATE_CURRENT_STEPS:
 			current_display_state = STATE_GOAL_PROGRESS;
@@ -163,7 +157,7 @@ void change_screen(void)
 
 		}
 	}
-	if (joystick.x_pos > (joystick.x_centre + TOLERANCE) && (just_switched_screen == false) && (system_info.goal_state == GOAL_NORMAL)) {
+	if (joystick.x_pos > (X_CENTRE + TOLERANCE) && (just_switched_screen == false) && (system_info.goal_state == GOAL_NORMAL)) {
 		switch (system_info.display_state) {
 		case STATE_CURRENT_STEPS:
 			current_display_state = STATE_DISTANCE_TRAVELLED;
@@ -192,10 +186,12 @@ void change_screen(void)
 
 }
 
+
+
 void change_units(void)
 {
 	system_info_t system_info = get_system_info();
-	if ((joystick.y_pos < (joystick.y_centre - TOLERANCE)) && (just_switched_unit == false)) {
+	if ((joystick.y_pos < (Y_CENTRE - TOLERANCE)) && (just_switched_unit == false)) {
 		if ((system_info.display_state == STATE_CURRENT_STEPS) && (system_info.current_state == STATE_NORMAL_OPERATION)) {
 			if (system_info.step_goal_units == STEPS) {
 				current_goal_units = GOAL;
@@ -228,55 +224,53 @@ void change_units(void)
 void switch_to_goal_setting(void)
 {
 	system_info_t system_info = get_system_info();
+	old_goal = system_info.saved_goal;
 	if ((system_info.display_state == STATE_GOAL_PROGRESS)) {
 		switch (buttons_checkButton(JOYSTICK)) {
-			case PUSHED:
-				start_tick = HAL_GetTick();
-			break;
-			case RELEASED:
-				stop_tick = HAL_GetTick();
-			break;
-			case NO_CHANGE:
-			break;
-			default:
-			break;
+		case PUSHED:
+			start_tick = HAL_GetTick();
+			save_goal = false;
+		break;
+		case RELEASED:
+			stop_tick = HAL_GetTick();
+		break;
+		case NO_CHANGE:
+		break;
+		default:
+		break;
 		}
 		if ((system_info.goal_state == GOAL_NORMAL) && (stop_tick - start_tick >= JOYSTICK_HOLD_THRESHOLD)) {
-			just_switched_goal = !just_switched_goal;
+			switch_goal = !switch_goal;
 			stop_tick = 0;
 			start_tick = 0;
-		} else if (system_info.goal_state == GOAL_SET) {
-			if (buttons_checkButton(JOYSTICK) == PUSHED) { // This part is broken
-				just_switched_goal = !just_switched_goal;
-				stop_tick = 0;
-				start_tick = 0;
-				save_goal = false;
-			} else if (stop_tick - start_tick >= JOYSTICK_HOLD_THRESHOLD) {
-				just_switched_goal = !just_switched_goal;
-				stop_tick = 0;
-				start_tick = 0;
-				save_goal = true;
-			}
-
 		}
-		if (just_switched_goal) {
+		if ((system_info.goal_state == GOAL_SET) && (stop_tick - start_tick >= JOYSTICK_HOLD_THRESHOLD)) {
+			switch_goal = !switch_goal;
+			stop_tick = 0;
+			start_tick = 0;
+			save_goal = true;
+		}
+		if ((system_info.goal_state == GOAL_SET) && (stop_tick - start_tick < JOYSTICK_HOLD_THRESHOLD) && (stop_tick - start_tick > JOYSTICK_PRESS_THRESHOLD)) {
+			switch_goal = !switch_goal;
+			stop_tick = 0;
+			start_tick = 0;
+			save_goal = false;
+		}
+		if (switch_goal) {
 			current_goal_state = GOAL_SET;
 		} else {
 			current_goal_state = GOAL_NORMAL;
 		}
-	} else if ((system_info.display_state == STATE_CURRENT_STEPS) || (system_info.display_state == STATE_DISTANCE_TRAVELLED)) {
+		if (save_goal == true) {
+			set_system_info_saved_goal(new_goal);
+		} else if (save_goal == false) {
+			set_system_info_saved_goal(old_goal);
+		}
+	} else {
 		switch (buttons_checkButton(JOYSTICK)) {
-			case PUSHED:
-				current_goal_state = GOAL_NORMAL;
-			break;
-			case RELEASED:
-				current_goal_state = GOAL_NORMAL;
-			break;
-			case NO_CHANGE:
-				current_goal_state = GOAL_NORMAL;
-			break;
-			default:
-			break;
+		default:
+			set_system_info_goal_state(GOAL_NORMAL);
+		break;
 		}
 	}
 	set_system_info_goal_state(current_goal_state);
@@ -286,32 +280,24 @@ void change_goal(void)
 {
 	system_info_t system_info = get_system_info();
 	if ((system_info.display_state == STATE_GOAL_PROGRESS) && (system_info.goal_state == GOAL_SET)) {
-
-		new_goal = 4 * potentiometer;
-
-		// Only update if the change is significant (e.g., >50)
-		if (abs(new_goal - system_info.goal) > GOAL_CHANGE_THRESHOLD) {
-			// Clamp the goal value
+		new_goal = 3.8 * potentiometer;
+		if (abs(new_goal - system_info.displayed_goal) > GOAL_CHANGE_THRESHOLD) {
 			if (new_goal >= MAX_GOAL - MAX_GOAL_THRESHOLD) {
 				new_goal = MAX_GOAL;
-			} else if (new_goal <= MIN_GOAL) {
+			} else if (new_goal <= MIN_GOAL + MIN_GOAL_THRESHOLD) {
 				new_goal = MIN_GOAL;
 			}
 
-			set_system_info_goal(new_goal);
+			set_system_info_displayed_goal(new_goal);
 		}
-	}
-	if (save_goal) {
-		set_system_info_goal(new_goal);
-	} else if (!save_goal) {
-		set_system_info_goal(old_goal);
+
 	}
 }
 
 void play_buzzer(void)
 {
 	system_info_t system_info = get_system_info();
-	if (system_info.steps >= system_info.goal) {
+	if (system_info.steps >= system_info.saved_goal) {
 		goal_reached = true;
 	} else {
 		goal_reached = false;
