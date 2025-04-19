@@ -22,7 +22,7 @@
 /* Program */
 
 // Joystick Center Calibration and Tolerance
-#define JOYSTICK_TOLERANCE 1000
+#define JOYSTICK_TOLERANCE 400
 #define X_CENTRE 2280
 #define Y_CENTRE 2290
 
@@ -33,10 +33,10 @@
 #define DOWN_MAX 4095
 
 // Joystick Movement Space Calculations
-#define SPACE_LEFT LEFT_MAX - X_CENTRE
-#define SPACE_RIGHT X_CENTRE - LEFT_MAX
-#define SPACE_UP Y_CENTRE - UP_MAX
-#define SPACE_DOWN DOWN_MAX - Y_CENTRE
+#define SPACE_LEFT abs(LEFT_MAX - X_CENTRE)
+#define SPACE_RIGHT abs(X_CENTRE - LEFT_MAX)
+#define SPACE_UP abs(Y_CENTRE - UP_MAX)
+#define SPACE_DOWN abs(DOWN_MAX - Y_CENTRE)
 
 // Percentage Scaling Constants
 #define PERCENT_SCALER 100
@@ -78,7 +78,7 @@ static bool moved_left;
 static bool moved_right;
 
 // Steps Control Variables (used in testing_add_steps, testing_subtract_steps)
-static int16_t current_steps;
+static float current_steps;
 
 // Display and Unit State Variables (used in change_screen, change_units)
 static display_state_t current_display_state = STATE_CURRENT_STEPS;
@@ -91,8 +91,10 @@ static uint16_t start_tick;
 static uint16_t stop_tick;
 static bool switch_goal = false;
 static bool save_goal = false;
+static bool toggle_counter = false;
 static uint16_t old_goal;
 static display_state_t prev_display_state;
+static uint32_t current_tick;
 
 // Buzzer Logic State (used in play_buzzer)
 static bool goal_reached = false;
@@ -111,6 +113,11 @@ void joystick_init(void)
     raw_adc[2] = X_CENTRE;
 }
 
+joystick_info_t get_joystick_info(void)
+{
+	return joystick;
+}
+
 // Reads joystick and potentiometer ADC values and updates their positions
 void joystick_get_pos(void)
 {
@@ -125,7 +132,8 @@ void testing_add_steps(void)
 {
 	system_info_t system_info = get_system_info();
 	if ((system_info.current_state == STATE_TESTING) && (system_info.steps <= system_info.saved_goal)) {
-		current_steps += system_info.saved_goal / 150;
+		current_steps = system_info.steps;
+		current_steps += (joystick.y_percentage / 100.0f) * (system_info.saved_goal * 0.01f);
 	}
 	if (system_info.steps >= system_info.saved_goal) {
 		current_steps = system_info.saved_goal;
@@ -138,7 +146,8 @@ void testing_subtract_steps(void)
 {
 	system_info_t system_info = get_system_info();
 	if ((system_info.current_state == STATE_TESTING) && (system_info.steps >= 0)) {
-		current_steps -= system_info.saved_goal / 150;
+		current_steps = system_info.steps;
+		current_steps -= (joystick.y_percentage / 100.0f) * (system_info.saved_goal * 0.01f);
 	}
 	if (system_info.steps <= 0) {
 		current_steps = 0;
@@ -232,54 +241,49 @@ void switch_to_goal_setting(void)
 {
 	system_info_t system_info = get_system_info();
 	old_goal = system_info.saved_goal;
-	if ((system_info.display_state == STATE_GOAL_PROGRESS)) {
+	current_tick = HAL_GetTick();
+	if (system_info.display_state == STATE_GOAL_PROGRESS) {
 		switch (buttons_checkButton(JOYSTICK)) {
 		case PUSHED:
-			start_tick = HAL_GetTick();
-			save_goal = false;
-		break;
+			if (!toggle_counter) {
+				start_tick = current_tick;  // Start timing *only* in GOAL_PROGRESS
+				toggle_counter = true;
+			}
+			break;
 		case RELEASED:
-			stop_tick = HAL_GetTick();
-		break;
+			if (toggle_counter) {
+				stop_tick = current_tick;
+				toggle_counter = false;
+				uint32_t duration = stop_tick - start_tick;
+				if (duration >= 1000) {  // Held for 1s
+					switch_goal = !switch_goal;
+					save_goal = (system_info.goal_state == GOAL_SET);  // Save only if already in SET
+				} else if (duration >= 200) {  // Quick press
+					switch_goal = !switch_goal;
+					save_goal = false;
+				}
+				start_tick = 0;
+				stop_tick = 0;
+			}
+			break;
 		case NO_CHANGE:
-		break;
 		default:
-		break;
+			break;
 		}
-		if ((system_info.goal_state == GOAL_NORMAL) && (stop_tick - start_tick >= JOYSTICK_HOLD_THRESHOLD)) {
-			switch_goal = !switch_goal;
-			stop_tick = 0;
-			start_tick = 0;
-		}
-		if ((system_info.goal_state == GOAL_SET) && (stop_tick - start_tick >= JOYSTICK_HOLD_THRESHOLD)) {
-			switch_goal = !switch_goal;
-			stop_tick = 0;
-			start_tick = 0;
-			save_goal = true;
-		}
-		if ((system_info.goal_state == GOAL_SET) && (stop_tick - start_tick < JOYSTICK_HOLD_THRESHOLD) && (stop_tick - start_tick > JOYSTICK_PRESS_THRESHOLD)) {
-			switch_goal = !switch_goal;
-			stop_tick = 0;
-			start_tick = 0;
-			save_goal = false;
-		}
-		if (switch_goal) {
-			current_goal_state = GOAL_SET;
+		current_goal_state = switch_goal ? GOAL_SET : GOAL_NORMAL;
+		if (save_goal) {
+			set_system_info_saved_goal(system_info.displayed_goal);
 		} else {
-			current_goal_state = GOAL_NORMAL;
-		}
-		if (save_goal == true) {
-			set_system_info_saved_goal(new_goal);
-		} else if (save_goal == false) {
 			set_system_info_saved_goal(old_goal);
 		}
 	} else {
+		toggle_counter = false;
+		start_tick = 0;
+		stop_tick = 0;
 		switch (buttons_checkButton(JOYSTICK)) {
 		default:
 			set_system_info_goal_state(GOAL_NORMAL);
-			stop_tick = 0;
-			start_tick = 0;
-		break;
+			break;
 		}
 	}
 	set_system_info_goal_state(current_goal_state);

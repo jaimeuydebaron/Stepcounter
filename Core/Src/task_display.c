@@ -8,11 +8,14 @@
 /* Include statements */
 
 // HAL layer includes
+#include "stdio.h"
 #include "ssd1306_conf.h"
 #include "ssd1306_fonts.h"
 #include "ssd1306.h"
 #include "usart.h"
 #include "app.h"
+
+#include "task_joystick.h"
 
 /* Program */
 
@@ -52,6 +55,7 @@ void display_init(void)
 void current_steps_display(void)
 {
 	system_info_t system_info = get_system_info();
+	joystick_info_t joystick = get_joystick_info();
 	ssd1306_Fill(Black);
 	snprintf(buffer_title, sizeof(buffer_title), "Current Steps");
 	switch (system_info.step_goal_units) {
@@ -60,6 +64,10 @@ void current_steps_display(void)
 	break;
 	case GOAL:
 		snprintf(buffer_info, sizeof(buffer_info), "%u / %u", system_info.steps, system_info.saved_goal);
+		static char buffer_temp[50];
+		snprintf(buffer_temp, sizeof(buffer_temp), "%u", joystick.y_percentage);
+		ssd1306_SetCursor(CURSOR_ORIGIN_X, 21);
+		ssd1306_WriteString(buffer_temp, FONT, COLOUR);
 	break;
 	default:
 	break;
@@ -79,7 +87,8 @@ void goal_progress_display(void)
 	break;
 	case GOAL_SET:
 		snprintf(buffer_title, sizeof(buffer_title), "Set Your Goal !!");
-		snprintf(buffer_info, sizeof(buffer_info), "New Goal: %u", system_info.displayed_goal);
+		snprintf(buffer_info, sizeof(buffer_info), "New Goal: %u", system_info.displayed_goal);\
+
 	break;
 	default:
 	break;

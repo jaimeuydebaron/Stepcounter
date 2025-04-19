@@ -18,6 +18,8 @@ typedef struct {
 
 void joystick_init(void);
 
+joystick_info_t get_joystick_info(void);
+
 void joystick_get_pos(void);
 
 void testing_add_steps(void);
