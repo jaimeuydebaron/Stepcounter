@@ -215,22 +215,18 @@ void change_screen(void)
 void change_units(void)
 {
 	system_info_t system_info = get_system_info();
-
 	if ((joystick.y_pos < (Y_CENTRE - JOYSTICK_TOLERANCE)) && !just_switched_unit && (system_info.current_state == STATE_NORMAL_OPERATION)) {
-
 		if (system_info.display_state == STATE_CURRENT_STEPS) {
 			current_goal_units = (system_info.step_goal_units == STEPS) ? GOAL : STEPS;
 			set_system_info_step_goal_units(current_goal_units);
 			just_switched_unit = true;
 		}
-
 		if (system_info.display_state == STATE_DISTANCE_TRAVELLED) {
 			current_dist_units = (system_info.dist_units == KM) ? YD : KM;
 			set_system_info_step_dist_units(current_dist_units);
 			just_switched_unit = true;
 		}
 	}
-
 	if (joystick.y_pos <= 2600 && joystick.y_pos >= 1900) {
 		just_switched_unit = false;
 	}
@@ -294,13 +290,12 @@ void change_goal(void)
 {
 	system_info_t system_info = get_system_info();
 	if ((system_info.display_state == STATE_GOAL_PROGRESS) && (system_info.goal_state == GOAL_SET)) {
-		new_goal = 3.8 * potentiometer;
+		float pot_normalized = (float)(potentiometer - 195) / (4095 - 195);  // range: 0.0 – 1.0
+		uint16_t mapped_goal = 500 + (uint16_t)(pot_normalized * (15000 - 500));  // range: 500 – 15000
+		new_goal = (mapped_goal + 25) / 50 * 50;
+		if (new_goal > MAX_GOAL) new_goal = MAX_GOAL;
+		if (new_goal < MIN_GOAL) new_goal = MIN_GOAL;
 		if (abs(new_goal - system_info.displayed_goal) > GOAL_CHANGE_THRESHOLD) {
-			if (new_goal >= MAX_GOAL - MAX_GOAL_THRESHOLD) {
-				new_goal = MAX_GOAL;
-			} else if (new_goal <= MIN_GOAL + MIN_GOAL_THRESHOLD) {
-				new_goal = MIN_GOAL;
-			}
 			set_system_info_displayed_goal(new_goal);
 		}
 	}

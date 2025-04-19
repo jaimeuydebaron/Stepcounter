@@ -37,7 +37,7 @@ static uint32_t steps;                  // Tracks the number of steps incremente
 void switch_to_testing(void)
 {
     system_info_t system_info = get_system_info();
-    if (double_tap_count <= DOUBLE_TAP_THRESHOLD && !just_switched_to_testing) {
+    if (double_tap_count <= DOUBLE_TAP_THRESHOLD && !just_switched_to_testing && system_info.goal_state != GOAL_SET) {
         if (system_info.current_state == STATE_TESTING) {
             current_main_state = prev_main_state;
         } else {

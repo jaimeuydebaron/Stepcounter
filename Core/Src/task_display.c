@@ -15,8 +15,6 @@
 #include "usart.h"
 #include "app.h"
 
-#include "task_joystick.h"
-
 /* Program */
 
 // Font settings for display
@@ -55,7 +53,6 @@ void display_init(void)
 void current_steps_display(void)
 {
 	system_info_t system_info = get_system_info();
-	joystick_info_t joystick = get_joystick_info();
 	ssd1306_Fill(Black);
 	snprintf(buffer_title, sizeof(buffer_title), "Current Steps");
 	switch (system_info.step_goal_units) {
@@ -64,10 +61,6 @@ void current_steps_display(void)
 	break;
 	case GOAL:
 		snprintf(buffer_info, sizeof(buffer_info), "%u / %u", system_info.steps, system_info.saved_goal);
-		static char buffer_temp[50];
-		snprintf(buffer_temp, sizeof(buffer_temp), "%u", joystick.y_percentage);
-		ssd1306_SetCursor(CURSOR_ORIGIN_X, 21);
-		ssd1306_WriteString(buffer_temp, FONT, COLOUR);
 	break;
 	default:
 	break;
