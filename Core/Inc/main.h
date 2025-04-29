@@ -83,10 +83,10 @@ void Error_Handler(void);
 #define RGB_RED_GPIO_Port GPIOD
 #define RGB_BLUE_Pin GPIO_PIN_4
 #define RGB_BLUE_GPIO_Port GPIOD
-#define OLED_I2C_SCL_Pin GPIO_PIN_8
-#define OLED_I2C_SCL_GPIO_Port GPIOB
-#define OLED_I2C_SDA_Pin GPIO_PIN_9
-#define OLED_I2C_SDA_GPIO_Port GPIOB
+#define SCREEN_2_Pin GPIO_PIN_8
+#define SCREEN_2_GPIO_Port GPIOB
+#define SCREEN_1_Pin GPIO_PIN_9
+#define SCREEN_1_GPIO_Port GPIOB
 #define SW3_Pin GPIO_PIN_10
 #define SW3_GPIO_Port GPIOC
 #define SW3_EXTI_IRQn EXTI4_15_IRQn

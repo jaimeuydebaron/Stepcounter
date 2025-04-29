@@ -96,7 +96,7 @@ void HAL_I2C_MspInit(I2C_HandleTypeDef* i2cHandle)
     PB8     ------> I2C1_SCL
     PB9     ------> I2C1_SDA
     */
-    GPIO_InitStruct.Pin = OLED_I2C_SCL_Pin|OLED_I2C_SDA_Pin;
+    GPIO_InitStruct.Pin = SCREEN_2_Pin|SCREEN_1_Pin;
     GPIO_InitStruct.Mode = GPIO_MODE_AF_OD;
     GPIO_InitStruct.Pull = GPIO_NOPULL;
     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
@@ -148,9 +148,9 @@ void HAL_I2C_MspDeInit(I2C_HandleTypeDef* i2cHandle)
     PB8     ------> I2C1_SCL
     PB9     ------> I2C1_SDA
     */
-    HAL_GPIO_DeInit(OLED_I2C_SCL_GPIO_Port, OLED_I2C_SCL_Pin);
+    HAL_GPIO_DeInit(SCREEN_2_GPIO_Port, SCREEN_2_Pin);
 
-    HAL_GPIO_DeInit(OLED_I2C_SDA_GPIO_Port, OLED_I2C_SDA_Pin);
+    HAL_GPIO_DeInit(SCREEN_1_GPIO_Port, SCREEN_1_Pin);
 
     /* I2C1 DMA DeInit */
     HAL_DMA_DeInit(i2cHandle->hdmatx);
