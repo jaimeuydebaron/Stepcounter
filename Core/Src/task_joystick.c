@@ -139,9 +139,9 @@ void testing_add_steps(void)
 	if ((system_info.current_state == STATE_TESTING) && (system_info.steps <= system_info.saved_goal) && (system_info.goal_state == GOAL_NORMAL)) {
 		current_steps = system_info.steps;
 		current_steps += (joystick.y_percentage / 100.0f) * (system_info.saved_goal * 0.01f);
-//		if (current_steps >= system_info.saved_goal) {
-//			current_steps = system_info.saved_goal;
-//		} // Commented out because we can go above goal when in testing
+		if (current_steps >= system_info.saved_goal) {
+			current_steps = system_info.saved_goal;
+		}
 		set_system_info_steps(current_steps);
 	}
 }
@@ -315,6 +315,7 @@ void play_buzzer(void)
 		goal_reached = true;
 	} else {
 		goal_reached = false;
+		buzzer_played = false;
 	}
 	if (goal_reached && !buzzer_played) {
 		buzzer_count = HAL_GetTick();
@@ -323,9 +324,6 @@ void play_buzzer(void)
 	}
 	if (HAL_GetTick() - buzzer_count >= BUZZER_DURATION) {
 		pwm_setDutyCycle(&htim16, TIM_CHANNEL_1, 0);
-	}
-	if (!goal_reached) {
-		buzzer_played = false;
 	}
 	last_step = system_info.steps;
 }
