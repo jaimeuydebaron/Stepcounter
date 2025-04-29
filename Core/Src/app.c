@@ -91,7 +91,6 @@ void app_main(void)
 		if (ticks > blinkyNextRun) {
 			blinky_task_execute();
 			blinkyNextRun += BLINKY_PERIOD_TICKS;
-
 		}
 		if (ticks > buttonTaskNextRun) {
 			button_task_execute();
@@ -105,7 +104,6 @@ void app_main(void)
 			display_task_execute();
 			displayTaskNextRun += DISPLAY_TASK_PERIOD_TICKS;
 		}
-
 	}
 }
 

@@ -59,10 +59,12 @@ void check_buttons(void)
 {
 	system_info_t system_info = get_system_info();
     if (buttons_checkButton(UP) == PUSHED) {
-        pwm_task();
-        steps = system_info.steps;
-        steps += STEP_INCREMENT;
-        set_system_info_steps(steps); // Add 80 steps every time button up is pressed
+//        pwm_task();
+        if (system_info.current_state == STATE_NORMAL_OPERATION && system_info.goal_state == GOAL_NORMAL) {
+        	steps = system_info.steps;
+        	steps += STEP_INCREMENT;
+        	set_system_info_steps(steps); // Add 80 steps every time button up is pressed
+        }
     }
     if (buttons_checkButton(DOWN) == PUSHED) {
         rgb_led_toggle(RGB_DOWN);

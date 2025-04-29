@@ -25,6 +25,7 @@
 #define CURSOR_ORIGIN_X 0
 #define CURSOR_ORIGIN_Y 0
 #define CURSOR_NEW_LINE_Y 11
+#define CURSOR_NEW_NEW_LINE_Y 21
 
 // Buffer size
 #define BUFFER_SIZE 50
@@ -36,12 +37,16 @@
 #define PERCENT_SCALE 100
 
 // Alternate units for display
-static uint8_t percentage;
+static uint16_t percentage;
 static uint16_t yards;
 
 // Declare title and information buffers
 static char buffer_title[BUFFER_SIZE];
 static char buffer_info[BUFFER_SIZE];
+
+// Numbers for unit conversion
+static uint16_t kilometres;
+static uint32_t metres;
 
 // Initialize display
 void display_init(void)
@@ -60,7 +65,8 @@ void current_steps_display(void)
 		snprintf(buffer_info, sizeof(buffer_info), "%u Steps", system_info.steps);
 	break;
 	case GOAL:
-		snprintf(buffer_info, sizeof(buffer_info), "%u / %u", system_info.steps, system_info.saved_goal);
+		percentage = (system_info.steps * PERCENT_SCALE) / system_info.saved_goal;
+		snprintf(buffer_info, sizeof(buffer_info), "%u%%", percentage);
 	break;
 	default:
 	break;
@@ -80,8 +86,13 @@ void goal_progress_display(void)
 	break;
 	case GOAL_SET:
 		snprintf(buffer_title, sizeof(buffer_title), "Set Your Goal !!");
-		snprintf(buffer_info, sizeof(buffer_info), "New Goal: %u", system_info.displayed_goal);\
 
+		static char buffer_info_extra[BUFFER_SIZE];
+		snprintf(buffer_info_extra, sizeof(buffer_info_extra), "New Goal: %u", system_info.displayed_goal);
+
+		snprintf(buffer_info, sizeof(buffer_info), "Old Goal: %u", system_info.saved_goal);
+		ssd1306_SetCursor(CURSOR_ORIGIN_X, CURSOR_NEW_NEW_LINE_Y);
+		ssd1306_WriteString(buffer_info_extra, FONT, COLOUR);
 	break;
 	default:
 	break;
@@ -94,13 +105,14 @@ void distance_travelled_display(void)
 	system_info_t system_info = get_system_info();
 	ssd1306_Fill(Black);
 	snprintf(buffer_title, sizeof(buffer_title), "Distance Travelled");
-	system_info.distance = system_info.steps * STEP_TO_DISTANCE / METER_TO_KILOMETRE;
+	metres = system_info.steps * STEP_TO_DISTANCE;
+	kilometres = metres / METER_TO_KILOMETRE;
 	switch (system_info.dist_units) {
 	case KM:
-		snprintf(buffer_info, sizeof(buffer_info), "%u KM", system_info.distance);
+		snprintf(buffer_info, sizeof(buffer_info), "%u.%02lu KM", kilometres, (metres - kilometres * METER_TO_KILOMETRE) * 100 / METER_TO_KILOMETRE);
 	break;
 	case YD:
-		yards = system_info.distance * METER_TO_KILOMETRE * METER_TO_YARD;
+		yards = metres * METER_TO_YARD;
 		snprintf(buffer_info, sizeof(buffer_info), "%u YD", yards);
 	break;
 	default:
