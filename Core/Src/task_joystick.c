@@ -259,7 +259,6 @@ void switch_to_goal_setting(void)
 				} else if (duration >= JOYSTICK_PRESS_THRESHOLD) {  // Quick press
 					if (system_info.goal_state == GOAL_SET) {
 						switch_goal = !switch_goal;
-
 					}
 					save_goal = false;
 				}
