@@ -83,7 +83,7 @@ static bool moved_left;
 static bool moved_right;
 
 // Steps Control Variables (used in testing_add_steps, testing_subtract_steps)
-static int current_steps;
+static int32_t current_steps;
 
 // Display and Unit State Variables (used in change_screen, change_units)
 static display_state_t current_display_state = STATE_CURRENT_STEPS;
