@@ -65,7 +65,7 @@
 #define MIN_GOAL_THRESHOLD 100
 
 // Joystick Hold/Press Time Thresholds
-#define JOYSTICK_HOLD_THRESHOLD 800
+#define JOYSTICK_HOLD_THRESHOLD 1000
 #define JOYSTICK_PRESS_THRESHOLD 10
 
 // ADC and Joystick Position Data (used in joystick_get_pos)
@@ -92,14 +92,13 @@ static step_goal_units_t current_goal_units;
 
 // Goal Setting State Variables (used in switch_to_goal_setting)
 static goal_state_t current_goal_state;
-static uint16_t start_tick;
-static uint16_t stop_tick;
+static uint32_t start_tick;
 static bool switch_goal = false;
 static bool save_goal = false;
 static bool toggle_counter = false;
 static uint16_t old_goal;
 static display_state_t prev_display_state;
-static uint32_t current_tick;
+static uint32_t duration;
 
 // Buzzer Logic State (used in play_buzzer)
 static bool goal_reached = false;
@@ -237,37 +236,87 @@ void change_units(void)
 // Detects long press of joystick button to switch between goal states (NORMAL <-> SET)
 void switch_to_goal_setting(void)
 {
+//	system_info_t system_info = get_system_info();
+//	old_goal = system_info.saved_goal;
+//	current_tick = HAL_GetTick();
+//	if (system_info.display_state == STATE_GOAL_PROGRESS) {
+//		switch (buttons_checkButton(JOYSTICK)) {
+//		case PUSHED:
+//			if (!toggle_counter) {
+//				start_tick = current_tick;  // Start timing *only* in GOAL_PROGRESS
+//				toggle_counter = true;
+//			}
+//			break;
+//		case RELEASED:
+//			if (toggle_counter) {
+//				stop_tick = current_tick;
+//				toggle_counter = false;
+//				uint32_t duration = stop_tick - start_tick;
+//				if (duration >= JOYSTICK_HOLD_THRESHOLD) {  // Held for 1s
+//					switch_goal = !switch_goal;
+//					save_goal = (system_info.goal_state == GOAL_SET);  // Save only if already in SET
+//				} else if (duration >= JOYSTICK_PRESS_THRESHOLD) {  // Quick press
+//					if (system_info.goal_state == GOAL_SET) {
+//						switch_goal = !switch_goal;
+//					}
+//					save_goal = false;
+//				}
+//				start_tick = 0;
+//				stop_tick = 0;
+//			}
+//			break;
+//		case NO_CHANGE:
+//		default:
+//			break;
+//		}
+//		current_goal_state = switch_goal ? GOAL_SET : GOAL_NORMAL;
+//		if (save_goal) {
+//			set_system_info_saved_goal(system_info.displayed_goal);
+//		} else {
+//			set_system_info_saved_goal(old_goal);
+//		}
+//	} else {
+//		toggle_counter = false;
+//		start_tick = 0;
+//		stop_tick = 0;
+//		switch (buttons_checkButton(JOYSTICK)) {
+//		default:
+//			set_system_info_goal_state(GOAL_NORMAL);
+//			break;
+//		}
+//	}
+//	set_system_info_goal_state(current_goal_state);
+
 	system_info_t system_info = get_system_info();
 	old_goal = system_info.saved_goal;
-	current_tick = HAL_GetTick();
 	if (system_info.display_state == STATE_GOAL_PROGRESS) {
 		switch (buttons_checkButton(JOYSTICK)) {
 		case PUSHED:
 			if (!toggle_counter) {
-				start_tick = current_tick;  // Start timing *only* in GOAL_PROGRESS
+				start_tick = HAL_GetTick();  // Start timing *only* in GOAL_PROGRESS
 				toggle_counter = true;
 			}
 			break;
 		case RELEASED:
-			if (toggle_counter) {
-				stop_tick = current_tick;
-				toggle_counter = false;
-				uint32_t duration = stop_tick - start_tick;
-				if (duration >= JOYSTICK_HOLD_THRESHOLD) {  // Held for 1s
+			toggle_counter = false;
+			if (duration < JOYSTICK_HOLD_THRESHOLD) {  // Quick press
+				if (system_info.goal_state == GOAL_SET) {
 					switch_goal = !switch_goal;
-					save_goal = (system_info.goal_state == GOAL_SET);  // Save only if already in SET
-				} else if (duration >= JOYSTICK_PRESS_THRESHOLD) {  // Quick press
-					if (system_info.goal_state == GOAL_SET) {
-						switch_goal = !switch_goal;
-					}
-					save_goal = false;
 				}
-				start_tick = 0;
-				stop_tick = 0;
+				save_goal = false;
 			}
 			break;
 		case NO_CHANGE:
 		default:
+			if (toggle_counter) {
+				duration = HAL_GetTick() - start_tick;
+
+				if (duration >= JOYSTICK_HOLD_THRESHOLD) {  // Held for 1s
+					switch_goal = !switch_goal;
+					save_goal = (system_info.goal_state == GOAL_SET);  // Save only if already in SET
+					toggle_counter = false;
+				}
+			}
 			break;
 		}
 		current_goal_state = switch_goal ? GOAL_SET : GOAL_NORMAL;
@@ -278,8 +327,6 @@ void switch_to_goal_setting(void)
 		}
 	} else {
 		toggle_counter = false;
-		start_tick = 0;
-		stop_tick = 0;
 		switch (buttons_checkButton(JOYSTICK)) {
 		default:
 			set_system_info_goal_state(GOAL_NORMAL);
@@ -287,6 +334,8 @@ void switch_to_goal_setting(void)
 		}
 	}
 	set_system_info_goal_state(current_goal_state);
+
+
 }
 
 // Updates the goal value from the potentiometer input when in GOAL_SET state
