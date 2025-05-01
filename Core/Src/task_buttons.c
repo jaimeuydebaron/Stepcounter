@@ -31,24 +31,18 @@ static main_state_t prev_main_state;    // Previous state of the system
 static main_state_t current_main_state; // Current state of the system
 
 // Static variable for step tracking
-static uint32_t steps;
-static int32_t current_steps; // Tracks the number of steps incremented by UP button presses
+static uint32_t steps; // Tracks the number of steps incremented by UP button presses
 
 // Switches to the testing state if a double tap is detected and updates the system state
 void switch_to_testing(void)
 {
     system_info_t system_info = get_system_info();
-    current_steps = system_info.steps;
     if (double_tap_count <= DOUBLE_TAP_THRESHOLD && !just_switched_to_testing && system_info.goal_state != GOAL_SET) {
         if (system_info.current_state == STATE_TESTING) {
             current_main_state = prev_main_state;
         } else {
             prev_main_state = system_info.current_state;
             current_main_state = STATE_TESTING;
-            if (system_info.steps > system_info.saved_goal) {
-            	current_steps = system_info.saved_goal;
-            	set_system_info_steps(system_info.saved_goal);
-            }
         }
         set_system_info_current_state(current_main_state);
         just_switched_to_testing = true;

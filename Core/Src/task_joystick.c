@@ -236,57 +236,6 @@ void change_units(void)
 // Detects long press of joystick button to switch between goal states (NORMAL <-> SET)
 void switch_to_goal_setting(void)
 {
-//	system_info_t system_info = get_system_info();
-//	old_goal = system_info.saved_goal;
-//	current_tick = HAL_GetTick();
-//	if (system_info.display_state == STATE_GOAL_PROGRESS) {
-//		switch (buttons_checkButton(JOYSTICK)) {
-//		case PUSHED:
-//			if (!toggle_counter) {
-//				start_tick = current_tick;  // Start timing *only* in GOAL_PROGRESS
-//				toggle_counter = true;
-//			}
-//			break;
-//		case RELEASED:
-//			if (toggle_counter) {
-//				stop_tick = current_tick;
-//				toggle_counter = false;
-//				uint32_t duration = stop_tick - start_tick;
-//				if (duration >= JOYSTICK_HOLD_THRESHOLD) {  // Held for 1s
-//					switch_goal = !switch_goal;
-//					save_goal = (system_info.goal_state == GOAL_SET);  // Save only if already in SET
-//				} else if (duration >= JOYSTICK_PRESS_THRESHOLD) {  // Quick press
-//					if (system_info.goal_state == GOAL_SET) {
-//						switch_goal = !switch_goal;
-//					}
-//					save_goal = false;
-//				}
-//				start_tick = 0;
-//				stop_tick = 0;
-//			}
-//			break;
-//		case NO_CHANGE:
-//		default:
-//			break;
-//		}
-//		current_goal_state = switch_goal ? GOAL_SET : GOAL_NORMAL;
-//		if (save_goal) {
-//			set_system_info_saved_goal(system_info.displayed_goal);
-//		} else {
-//			set_system_info_saved_goal(old_goal);
-//		}
-//	} else {
-//		toggle_counter = false;
-//		start_tick = 0;
-//		stop_tick = 0;
-//		switch (buttons_checkButton(JOYSTICK)) {
-//		default:
-//			set_system_info_goal_state(GOAL_NORMAL);
-//			break;
-//		}
-//	}
-//	set_system_info_goal_state(current_goal_state);
-
 	system_info_t system_info = get_system_info();
 	old_goal = system_info.saved_goal;
 	if (system_info.display_state == STATE_GOAL_PROGRESS) {
@@ -334,8 +283,6 @@ void switch_to_goal_setting(void)
 		}
 	}
 	set_system_info_goal_state(current_goal_state);
-
-
 }
 
 // Updates the goal value from the potentiometer input when in GOAL_SET state
