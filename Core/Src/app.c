@@ -21,6 +21,7 @@
 #include "task_joystick.h"
 #include "task_display.h"
 #include "task_pwm.h"
+#include "task_imu.h"
 
 /* Program */
 
@@ -32,11 +33,13 @@
 #define BUTTON_TASK_FREQUENCY_HZ 67
 #define JOYSTICK_TASK_FREQUENCY_HZ 67
 #define DISPLAY_TASK_FREQUENCY_HZ 7
+#define IMU_TASK_FREQUENCY_HZ 5
 
 #define BLINKY_PERIOD_TICKS (TICK_FREQUENCY_HZ/BLINKY_FREQUENCY_HZ)
 #define BUTTON_TASK_PERIOD_TICKS (TICK_FREQUENCY_HZ/BUTTON_TASK_FREQUENCY_HZ)
 #define JOYSTICK_TASK_PERIOD_TICKS (TICK_FREQUENCY_HZ/JOYSTICK_TASK_FREQUENCY_HZ)
 #define DISPLAY_TASK_PERIOD_TICKS (TICK_FREQUENCY_HZ/DISPLAY_TASK_FREQUENCY_HZ)
+#define IMU_TASK_PERIOD_TICKS (TICK_FREQUENCY_HZ/IMU_TASK_FREQUENCY_HZ)
 
 // Starting system information
 #define STARTING_STEPS 0
@@ -48,6 +51,7 @@ static uint32_t blinkyNextRun;
 static uint32_t buttonTaskNextRun;
 static uint32_t joystickTaskNextRun;
 static uint32_t displayTaskNextRun;
+static uint32_t imuTaskNextRun;
 
 // System information structure
 static system_info_t system_info;
@@ -80,6 +84,7 @@ void app_main(void)
 	display_init();
 	system_info_init();
 	joystick_init();
+	imu_init();
 
 	// Turn off all DS LEDs before program run
 	rgb_led_all_off();
@@ -103,6 +108,10 @@ void app_main(void)
 		if (ticks > displayTaskNextRun) {
 			display_task_execute();
 			displayTaskNextRun += DISPLAY_TASK_PERIOD_TICKS;
+		}
+		if (ticks > imuTaskNextRun) {
+			imu_task_execute();
+			imuTaskNextRun += IMU_TASK_PERIOD_TICKS;
 		}
 	}
 }
