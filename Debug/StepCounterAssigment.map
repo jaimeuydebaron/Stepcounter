@@ -3075,7 +3075,7 @@ Discarded input sections
  .debug_macro   0x00000000       0xa6 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_adc_ex.o
  .debug_macro   0x00000000      0x409 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_adc_ex.o
  .debug_line    0x00000000      0xb31 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_adc_ex.o
- .debug_str     0x00000000    0x8f886 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_adc_ex.o
+ .debug_str     0x00000000    0x8f89a ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_adc_ex.o
  .comment       0x00000000       0x44 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_adc_ex.o
  .debug_frame   0x00000000      0x270 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_adc_ex.o
  .ARM.attributes
@@ -3445,7 +3445,7 @@ Discarded input sections
  .debug_macro   0x00000000       0xa6 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_dma_ex.o
  .debug_macro   0x00000000      0x409 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_dma_ex.o
  .debug_line    0x00000000      0x9ae ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_dma_ex.o
- .debug_str     0x00000000    0x8f44e ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_dma_ex.o
+ .debug_str     0x00000000    0x8f462 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_dma_ex.o
  .comment       0x00000000       0x44 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_dma_ex.o
  .debug_frame   0x00000000       0xb0 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_dma_ex.o
  .ARM.attributes
@@ -3573,7 +3573,7 @@ Discarded input sections
  .debug_macro   0x00000000       0xa6 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_exti.o
  .debug_macro   0x00000000      0x409 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_exti.o
  .debug_line    0x00000000      0xbb5 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_exti.o
- .debug_str     0x00000000    0x8f2b5 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_exti.o
+ .debug_str     0x00000000    0x8f2c9 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_exti.o
  .comment       0x00000000       0x44 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_exti.o
  .debug_frame   0x00000000      0x130 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_exti.o
  .ARM.attributes
@@ -3711,7 +3711,7 @@ Discarded input sections
  .debug_macro   0x00000000       0xa6 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash.o
  .debug_macro   0x00000000      0x409 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash.o
  .debug_line    0x00000000      0xb54 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash.o
- .debug_str     0x00000000    0x8f325 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash.o
+ .debug_str     0x00000000    0x8f339 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash.o
  .comment       0x00000000       0x44 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash.o
  .debug_frame   0x00000000      0x1d4 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash.o
  .ARM.attributes
@@ -3867,7 +3867,7 @@ Discarded input sections
  .debug_macro   0x00000000       0xa6 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.o
  .debug_macro   0x00000000      0x409 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.o
  .debug_line    0x00000000      0xce8 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.o
- .debug_str     0x00000000    0x8f4b5 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.o
+ .debug_str     0x00000000    0x8f4c9 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.o
  .comment       0x00000000       0x44 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.o
  .debug_frame   0x00000000      0x2e8 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.o
  .ARM.attributes
@@ -4388,7 +4388,7 @@ Discarded input sections
  .debug_macro   0x00000000       0xa6 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr.o
  .debug_macro   0x00000000      0x409 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr.o
  .debug_line    0x00000000      0x8fa ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr.o
- .debug_str     0x00000000    0x8f280 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr.o
+ .debug_str     0x00000000    0x8f294 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr.o
  .comment       0x00000000       0x44 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr.o
  .debug_frame   0x00000000      0x138 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr.o
  .ARM.attributes
@@ -4538,7 +4538,7 @@ Discarded input sections
  .debug_macro   0x00000000       0xa6 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.o
  .debug_macro   0x00000000      0x409 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.o
  .debug_line    0x00000000      0xa48 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.o
- .debug_str     0x00000000    0x8f391 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.o
+ .debug_str     0x00000000    0x8f3a5 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.o
  .comment       0x00000000       0x44 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.o
  .debug_frame   0x00000000      0x1f4 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.o
  .ARM.attributes
@@ -7712,27 +7712,27 @@ LOAD C:/ST/STM32CubeIDE_1.16.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.ext
                               0x8fa6f (size before relaxing)
  .debug_str     0x0009600c       0x86 ./Core/Startup/startup_stm32c071rbtx.o
  .debug_str     0x00096092      0x41a ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal.o
-                              0x8f762 (size before relaxing)
+                              0x8f776 (size before relaxing)
  .debug_str     0x000964ac      0x8c3 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_adc.o
-                              0x8fed8 (size before relaxing)
+                              0x8feec (size before relaxing)
  .debug_str     0x00096d6f      0x256 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_cortex.o
-                              0x8f578 (size before relaxing)
+                              0x8f58c (size before relaxing)
  .debug_str     0x00096fc5      0x264 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_dma.o
-                              0x8f589 (size before relaxing)
+                              0x8f59d (size before relaxing)
  .debug_str     0x00097229      0x21c ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_gpio.o
-                              0x8f331 (size before relaxing)
+                              0x8f345 (size before relaxing)
  .debug_str     0x00097445      0xe4d ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c.o
                               0x904e1 (size before relaxing)
  .debug_str     0x00098292       0xb8 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c_ex.o
                               0x8f764 (size before relaxing)
  .debug_str     0x0009834a      0x47c ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_rcc.o
-                              0x8f73a (size before relaxing)
+                              0x8f74e (size before relaxing)
  .debug_str     0x000987c6      0x2f1 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_rcc_ex.o
-                              0x8f59f (size before relaxing)
+                              0x8f5b3 (size before relaxing)
  .debug_str     0x00098ab7      0xe1c ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_tim.o
-                              0x9063a (size before relaxing)
+                              0x9064e (size before relaxing)
  .debug_str     0x000998d3      0x558 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_tim_ex.o
-                              0x8ffc8 (size before relaxing)
+                              0x8ffdc (size before relaxing)
  .debug_str     0x00099e2b      0x967 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart.o
                               0x90079 (size before relaxing)
  .debug_str     0x0009a792      0x264 ./Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart_ex.o
