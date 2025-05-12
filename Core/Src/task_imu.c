@@ -13,7 +13,7 @@
 #include "lp_filter.h"
 #include "peak_detection.h"
 
-#define BUFFER_SIZE 50
+#define BUFFER_SIZE 100
 
 
 static avg_t averages;
@@ -57,9 +57,9 @@ void imu_task_execute(void) {
 
 	accel = acceleration_magnitude(averages.avg_x, averages.avg_y, averages.avg_z);
 
-	//snprintf(buffer_x, sizeof(buffer_x), "x: %d | y: %d | z: %d | steps: %d | accel: %ld\r\n", averages.avg_x, averages.avg_y, averages.avg_z, steps, accel);
+	snprintf(buffer_x, sizeof(buffer_x), "x: %d | y: %d | z: %d | steps: %d | accel: %ld\r\n", averages.avg_x, averages.avg_y, averages.avg_z, steps, accel);
 
-	snprintf(buffer_x, sizeof(buffer_x), "x: %d\r\n", averages.avg_x);
+	//snprintf(buffer_x, sizeof(buffer_x), "x: %d\r\n", averages.avg_x);
 //	snprintf(buffer_y, sizeof(buffer_y), "y: %d\r\n", averages.avg_y);
 //	snprintf(buffer_z, sizeof(buffer_z), "z: %d\r\n\n", averages.avg_z);
 //	HAL_UART_Transmit(&huart2, (int16_t*) buffer_x, sizeof(buffer_x), BUFFER_SIZE);

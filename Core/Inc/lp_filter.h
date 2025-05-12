@@ -7,7 +7,7 @@
 
 #ifndef INC_LP_FILTER_H_
 #define INC_LP_FILTER_H_
-#define size 10
+#define BUFF_SIZE 32
 
 #include "stdint.h"
 
@@ -15,10 +15,10 @@
 
 typedef struct {
 	uint8_t current_index;
-	int16_t past_x_values[size];
-	int16_t past_y_values[size];
-	int16_t past_z_values[size];
-	uint16_t coefficients[size]; // Potential use later
+	int16_t past_x_values[BUFF_SIZE];
+	int16_t past_y_values[BUFF_SIZE];
+	int16_t past_z_values[BUFF_SIZE];
+	uint16_t coefficients[BUFF_SIZE]; // Potential use later
 } filter_t;
 
 typedef struct {
