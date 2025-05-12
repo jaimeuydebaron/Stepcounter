@@ -66,6 +66,6 @@ void imu_task_execute(void) {
 //	HAL_UART_Transmit(&huart2, (int16_t*) buffer_y, sizeof(buffer_y), BUFFER_SIZE);
 //	HAL_UART_Transmit(&huart2, (int16_t*) buffer_z, sizeof(buffer_z), BUFFER_SIZE);
 
-	HAL_UART_Transmit(&huart2, (uint8_t*) buffer_x, sizeof(buffer_x), BUFFER_SIZE);
+	HAL_UART_Transmit(&huart2, (uint16_t*) buffer_x, sizeof(buffer_x), BUFFER_SIZE);
 
 }

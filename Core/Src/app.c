@@ -79,6 +79,7 @@ void app_main(void)
 	buttonTaskNextRun = HAL_GetTick() + BUTTON_TASK_PERIOD_TICKS;
 	joystickTaskNextRun = HAL_GetTick() + JOYSTICK_TASK_PERIOD_TICKS;
 	displayTaskNextRun = HAL_GetTick() + DISPLAY_TASK_PERIOD_TICKS;
+	imuTaskNextRun = HAL_GetTick() + IMU_TASK_PERIOD_TICKS;
 
 	// Initialize
 	pwm_init();
@@ -111,10 +112,10 @@ void app_main(void)
 			display_task_execute();
 			displayTaskNextRun += DISPLAY_TASK_PERIOD_TICKS;
 		}
-		if (ticks > imuTaskNextRun) {
-			imu_task_execute();
-			imuTaskNextRun += IMU_TASK_PERIOD_TICKS;
-		}
+//		if (ticks > imuTaskNextRun) {
+//			imu_task_execute();
+//			imuTaskNextRun += IMU_TASK_PERIOD_TICKS;
+//		}
 	}
 }
 
