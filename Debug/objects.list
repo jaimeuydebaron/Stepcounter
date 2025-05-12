@@ -7,6 +7,7 @@
 "./Core/Src/imu_lsm6ds.o"
 "./Core/Src/lp_filter.o"
 "./Core/Src/main.o"
+"./Core/Src/peak_detection.o"
 "./Core/Src/pwm.o"
 "./Core/Src/rgb.o"
 "./Core/Src/spi.o"

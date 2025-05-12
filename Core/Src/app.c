@@ -14,6 +14,7 @@
 #include "rgb.h"
 #include "app.h"
 #include "buttons.h"
+#include "lp_filter.h"
 
 // Written module includes
 #include "task_blinky.h"
@@ -33,7 +34,7 @@
 #define BUTTON_TASK_FREQUENCY_HZ 67
 #define JOYSTICK_TASK_FREQUENCY_HZ 67
 #define DISPLAY_TASK_FREQUENCY_HZ 7
-#define IMU_TASK_FREQUENCY_HZ 5
+#define IMU_TASK_FREQUENCY_HZ 3
 
 #define BLINKY_PERIOD_TICKS (TICK_FREQUENCY_HZ/BLINKY_FREQUENCY_HZ)
 #define BUTTON_TASK_PERIOD_TICKS (TICK_FREQUENCY_HZ/BUTTON_TASK_FREQUENCY_HZ)
@@ -85,6 +86,7 @@ void app_main(void)
 	system_info_init();
 	joystick_init();
 	imu_init();
+	filter_init();
 
 	// Turn off all DS LEDs before program run
 	rgb_led_all_off();
