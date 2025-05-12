@@ -41,11 +41,11 @@ avg_t filter_task(int16_t x, int16_t y, int16_t z)
 
     int16_t sum_x = 0, sum_y = 0, sum_z = 0;
 
-//    for (int i = 0; i < BUFF_SIZE; i++) {
-//        sum_x += filter.past_x_values[i];
-//        sum_y += filter.past_y_values[i];
-//        sum_z += filter.past_z_values[i];
-//    }
+    for (int i = 0; i < BUFF_SIZE; i++) {
+        sum_x += filter.past_x_values[i];
+        sum_y += filter.past_y_values[i];
+        sum_z += filter.past_z_values[i];
+    }
 
     averages.avg_x = sum_x / BUFF_SIZE;
     averages.avg_y = sum_y / BUFF_SIZE;

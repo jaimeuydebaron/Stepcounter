@@ -112,10 +112,10 @@ void app_main(void)
 			display_task_execute();
 			displayTaskNextRun += DISPLAY_TASK_PERIOD_TICKS;
 		}
-//		if (ticks > imuTaskNextRun) {
-//			imu_task_execute();
-//			imuTaskNextRun += IMU_TASK_PERIOD_TICKS;
-//		}
+		if (ticks > imuTaskNextRun) {
+			imu_task_execute();
+			imuTaskNextRun += IMU_TASK_PERIOD_TICKS;
+		}
 	}
 }
 

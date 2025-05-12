@@ -1,5 +1,5 @@
 ../Core/Src/app.c:60:6:system_info_init	1
-../Core/Src/app.c:75:6:app_main	5
+../Core/Src/app.c:75:6:app_main	6
 ../Core/Src/app.c:123:15:get_system_info	1
 ../Core/Src/app.c:128:6:set_system_info_display	1
 ../Core/Src/app.c:133:6:set_system_info_current_state	1
