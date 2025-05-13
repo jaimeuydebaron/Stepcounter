@@ -17,6 +17,8 @@
 #define DUTY_PERCENT_INCREASE 10
 #define MAX_DUTY 100
 
+#define PERCENT_SCALE 100
+
 // Duty cycle variable
 static uint8_t duty_cycle = 0;
 

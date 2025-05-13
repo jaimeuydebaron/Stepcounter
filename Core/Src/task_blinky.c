@@ -10,10 +10,13 @@
 // HAL layer includes
 #include "gpio.h"
 #include "app.h"
+#include "rgb.h"
+#include "pwm.h"
 
 /* Program */
+#define PERCENT_SCALE 100
 
-void blinky_task_execute(void)
+void testing_lights(void)
 {
 	system_info_t system_info = get_system_info();
 	if (system_info.current_state == STATE_TESTING) {
@@ -22,3 +25,37 @@ void blinky_task_execute(void)
 		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_RESET);
 	}
 }
+
+
+void goal_progress_lights(void)
+{
+	system_info_t system_info = get_system_info();
+	uint8_t percentage = (system_info.steps * PERCENT_SCALE) / system_info.saved_goal;
+	if (percentage < 25) {
+		pwm_setDutyCycle(&htim2, TIM_CHANNEL_3, percentage * 4);
+	}
+	if (percentage >= 50) {
+		rgb_led_on(RGB_RIGHT);
+	} else {
+		rgb_led_off(RGB_RIGHT);
+	}
+	if (percentage >= 75) {
+		rgb_led_on(RGB_DOWN);
+	} else {
+		rgb_led_off(RGB_DOWN);
+	}
+	if (percentage >= 100) {
+		rgb_led_on(RGB_LEFT);
+	} else {
+		rgb_led_off(RGB_LEFT);
+	}
+}
+
+
+void blinky_task_execute(void)
+{
+	testing_lights();
+	goal_progress_lights();
+}
+
+

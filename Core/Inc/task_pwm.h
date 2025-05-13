@@ -8,6 +8,7 @@
 #ifndef SRC_TASK_PWM_H_
 #define SRC_TASK_PWM_H_
 
+void goal_progress_lights(void);
 void pwm_task(void);
 void pwm_init(void);
 
