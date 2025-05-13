@@ -7,7 +7,7 @@
 
 #ifndef INC_LP_FILTER_H_
 #define INC_LP_FILTER_H_
-#define BUFF_SIZE 32
+#define BUFF_SIZE 16
 
 #include "stdint.h"
 

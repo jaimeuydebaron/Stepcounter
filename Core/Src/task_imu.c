@@ -15,10 +15,9 @@
 
 #define BUFFER_SIZE 100
 
-
 static avg_t averages;
 static int steps;
-static int32_t accel;
+static int32_t acceleration;
 
 
 
@@ -29,10 +28,7 @@ void imu_init(void) {
 
 void imu_task_execute(void) {
 
-	static char buffer_x[BUFFER_SIZE];
-//	static char buffer_y[BUFFER_SIZE];
-//	static char buffer_z[BUFFER_SIZE];
-
+	static char buffer[BUFFER_SIZE];
 
 	uint8_t acc_x_low = imu_lsm6ds_read_byte(OUTX_L_XL);
 	uint8_t acc_x_high = imu_lsm6ds_read_byte(OUTX_H_XL);
@@ -50,22 +46,12 @@ void imu_task_execute(void) {
 
 	averages = filter_task(acc_x, acc_y, acc_z);
 
-
 	steps = detect_peak(averages.avg_x, averages.avg_y, averages.avg_z);
 
+	acceleration = acceleration_magnitude(averages.avg_x, averages.avg_y, averages.avg_z);
 
+	snprintf(buffer, sizeof(buffer), "x: %d | y: %d | z: %d | steps: %d | accel: %ld\r\n", averages.avg_x, averages.avg_y, averages.avg_z, steps, acceleration);
 
-	accel = acceleration_magnitude(averages.avg_x, averages.avg_y, averages.avg_z);
-
-	snprintf(buffer_x, sizeof(buffer_x), "x: %d | y: %d | z: %d | steps: %d | accel: %ld\r\n", averages.avg_x, averages.avg_y, averages.avg_z, steps, accel);
-
-	//snprintf(buffer_x, sizeof(buffer_x), "x: %d\r\n", averages.avg_x);
-//	snprintf(buffer_y, sizeof(buffer_y), "y: %d\r\n", averages.avg_y);
-//	snprintf(buffer_z, sizeof(buffer_z), "z: %d\r\n\n", averages.avg_z);
-//	HAL_UART_Transmit(&huart2, (int16_t*) buffer_x, sizeof(buffer_x), BUFFER_SIZE);
-//	HAL_UART_Transmit(&huart2, (int16_t*) buffer_y, sizeof(buffer_y), BUFFER_SIZE);
-//	HAL_UART_Transmit(&huart2, (int16_t*) buffer_z, sizeof(buffer_z), BUFFER_SIZE);
-
-	HAL_UART_Transmit(&huart2, (uint16_t*) buffer_x, sizeof(buffer_x), BUFFER_SIZE);
+	HAL_UART_Transmit(&huart2, (uint16_t*) buffer, sizeof(buffer), BUFFER_SIZE);
 
 }

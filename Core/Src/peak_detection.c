@@ -9,10 +9,12 @@
 #include "peak_detection.h"
 #include "stdint.h"
 #include "stdio.h"
-#define ACCELERATION_THRESHOLD 400000
-#define ACCEL_ZERO 200000
+
+#define ACCELERATION_THRESHOLD 290000000
+#define SAMPLE_COOLDOWN 35
+
 static int steps = 0;
-static int samples = 100;
+static int sample_count = SAMPLE_COOLDOWN;
 
 
 int32_t acceleration_magnitude(int16_t x, int16_t y, int16_t z)
@@ -23,11 +25,12 @@ int32_t acceleration_magnitude(int16_t x, int16_t y, int16_t z)
 int8_t detect_peak(int16_t x, int16_t y, int16_t z)
 {
 
-	if ((acceleration_magnitude(x, y, z) - ACCEL_ZERO) > ACCELERATION_THRESHOLD)
+	if (acceleration_magnitude(x, y, z) > ACCELERATION_THRESHOLD && sample_count > SAMPLE_COOLDOWN)
 	{
 		steps++;
+		sample_count = 0;
 	}
-	samples ++;
+	sample_count++;
 
 	return steps;
 

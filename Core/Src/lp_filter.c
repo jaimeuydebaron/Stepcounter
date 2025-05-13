@@ -10,6 +10,10 @@
 #include "stdio.h"
 #include "stdint.h"
 
+#define X_CORRECTION -95
+#define Y_CORRECTION -220
+#define Z_CORRECTION 112
+#define SCALE_FACTOR 0.99
 
 static filter_t filter;
 static avg_t averages;
@@ -30,26 +34,30 @@ void filter_init(void)
 
 avg_t filter_task(int16_t x, int16_t y, int16_t z)
 {
-    filter.past_x_values[filter.current_index] = x;
-    filter.past_y_values[filter.current_index] = y;
-    filter.past_z_values[filter.current_index] = z;
+    filter.past_x_values[filter.current_index] = (x - X_CORRECTION) * SCALE_FACTOR;
+    filter.past_y_values[filter.current_index] = (y - Y_CORRECTION) * SCALE_FACTOR;
+    filter.past_z_values[filter.current_index] = (z - Z_CORRECTION) * SCALE_FACTOR;
+
+    if (sample_count < BUFF_SIZE) {
+       	sample_count++;
+       }
 
     filter.current_index += 1;
-    if (filter.current_index >= BUFF_SIZE) {
+    if (filter.current_index >= sample_count) {
     	filter.current_index = 0;
     }
 
-    int16_t sum_x = 0, sum_y = 0, sum_z = 0;
+    int32_t sum_x = 0, sum_y = 0, sum_z = 0;
 
-    for (int i = 0; i < BUFF_SIZE; i++) {
+    for (int i = 0; i < sample_count; i++) {
         sum_x += filter.past_x_values[i];
         sum_y += filter.past_y_values[i];
         sum_z += filter.past_z_values[i];
     }
 
-    averages.avg_x = sum_x / BUFF_SIZE;
-    averages.avg_y = sum_y / BUFF_SIZE;
-    averages.avg_z = sum_z / BUFF_SIZE;
+    averages.avg_x = sum_x / sample_count;
+    averages.avg_y = sum_y / sample_count;
+    averages.avg_z = sum_z / sample_count;
 
     return averages;
 }
