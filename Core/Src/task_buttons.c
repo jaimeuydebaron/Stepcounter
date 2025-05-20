@@ -25,7 +25,6 @@
 static uint8_t double_tap_count = 135; // Counter for double tap detection
 static bool just_switched_to_testing = false;  // Flag to indicate if system just switched to testing state
 static uint32_t just_switched_tick = 0; // Timestamp when the system switched to testing
-static bool toggle_usart = false;
 
 // Static variables for state management
 static main_state_t prev_main_state;    // Previous state of the system
@@ -38,6 +37,7 @@ static uint32_t steps; // Tracks the number of steps incremented by UP button pr
 void switch_to_testing(void)
 {
     system_info_t system_info = get_system_info();
+    double_tap_count++;
     if (double_tap_count <= DOUBLE_TAP_THRESHOLD && !just_switched_to_testing && system_info.goal_state != GOAL_SET) {
         if (system_info.current_state == STATE_TESTING) {
             current_main_state = prev_main_state;
@@ -55,22 +55,14 @@ void switch_to_testing(void)
     }
 }
 
-bool get_usart_toggle(void) {
-	return toggle_usart;
-}
-
-
 // Checks button presses and performs respective actions (increment steps, switch states, etc.)
 void check_buttons(void)
 {
 	system_info_t system_info = get_system_info();
-    if (buttons_checkButton(UP) == PUSHED) {
-//        pwm_task();
-        if (system_info.current_state == STATE_NORMAL_OPERATION && system_info.goal_state == GOAL_NORMAL) {
-        	steps = system_info.steps;
-        	steps += STEP_INCREMENT;
-        	set_system_info_steps(steps); // Add 80 steps every time button up is pressed
-        }
+    if (buttons_checkButton(UP) == PUSHED && system_info.current_state == STATE_NORMAL_OPERATION && system_info.goal_state == GOAL_NORMAL) {
+		steps = system_info.steps;
+		steps += STEP_INCREMENT;
+		set_system_info_steps(steps);
     }
     if (buttons_checkButton(DOWN) == PUSHED) {
         rgb_led_toggle(RGB_DOWN);
@@ -78,22 +70,16 @@ void check_buttons(void)
     }
     if (buttons_checkButton(RIGHT) == PUSHED) {
         rgb_led_toggle(RGB_RIGHT);
-        toggle_usart = !toggle_usart;
-
-
     }
     if (buttons_checkButton(LEFT) == PUSHED) {
         rgb_led_toggle(RGB_LEFT);
     }
 }
 
-
-
 // Updates button states, handles LED colors, and manages double tap count
 void button_task_execute(void)
 {
     buttons_update();
     rgb_colour_all_on();
-    double_tap_count++;
     check_buttons();
 }

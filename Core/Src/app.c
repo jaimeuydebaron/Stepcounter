@@ -95,7 +95,6 @@ void app_main(void)
 	while (1)
 	{
 		uint32_t ticks = HAL_GetTick();
-
 		if (ticks > blinkyNextRun) {
 			blinky_task_execute();
 			blinkyNextRun += BLINKY_PERIOD_TICKS;

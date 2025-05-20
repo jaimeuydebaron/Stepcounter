@@ -16,6 +16,12 @@
 // Percentage value scaler
 #define PERCENT_SCALE 100
 
+// Percentage value definitions
+#define TWENT_FIVE_PERCENT 25
+#define FIFTY_PERCENT 50
+#define SEVENTY_FIVE_PERCENT 75
+#define FULL_PERCENT 100
+
 /* Program */
 
 // Turns on LD1 when in testing mode
@@ -34,20 +40,22 @@ void goal_progress_lights(void)
 {
 	system_info_t system_info = get_system_info();
 	uint8_t percentage = (system_info.steps * PERCENT_SCALE) / system_info.saved_goal;
-	if (percentage < 25) {
+	if (percentage < TWENT_FIVE_PERCENT) {
 		pwm_setDutyCycle(&htim2, TIM_CHANNEL_3, percentage * 4);
+	} else {
+		pwm_setDutyCycle(&htim2, TIM_CHANNEL_3, FULL_PERCENT);
 	}
-	if (percentage >= 50) {
+	if (percentage >= FIFTY_PERCENT) {
 		rgb_led_on(RGB_RIGHT);
 	} else {
 		rgb_led_off(RGB_RIGHT);
 	}
-	if (percentage >= 75) {
+	if (percentage >= SEVENTY_FIVE_PERCENT) {
 		rgb_led_on(RGB_DOWN);
 	} else {
 		rgb_led_off(RGB_DOWN);
 	}
-	if (percentage >= 100) {
+	if (percentage >= FULL_PERCENT) {
 		rgb_led_on(RGB_LEFT);
 	} else {
 		rgb_led_off(RGB_LEFT);
