@@ -12,7 +12,7 @@
 #include "stdint.h"
 #include "stdio.h"
 
-int32_t acceleration_magnitude(int16_t x, int16_t y, int16_t z);
+uint32_t acceleration_magnitude(int16_t x, int16_t y, int16_t z);
 bool detect_peak(int16_t x, int16_t y, int16_t z);
 
 #endif /* INC_PEAK_DETECTION_H_ */

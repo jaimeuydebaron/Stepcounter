@@ -25,6 +25,7 @@
 static uint8_t double_tap_count = 135; // Counter for double tap detection
 static bool just_switched_to_testing = false;  // Flag to indicate if system just switched to testing state
 static uint32_t just_switched_tick = 0; // Timestamp when the system switched to testing
+static bool toggle_usart = false;
 
 // Static variables for state management
 static main_state_t prev_main_state;    // Previous state of the system
@@ -54,6 +55,11 @@ void switch_to_testing(void)
     }
 }
 
+bool get_usart_toggle(void) {
+	return toggle_usart;
+}
+
+
 // Checks button presses and performs respective actions (increment steps, switch states, etc.)
 void check_buttons(void)
 {
@@ -72,11 +78,16 @@ void check_buttons(void)
     }
     if (buttons_checkButton(RIGHT) == PUSHED) {
         rgb_led_toggle(RGB_RIGHT);
+        toggle_usart = !toggle_usart;
+
+
     }
     if (buttons_checkButton(LEFT) == PUSHED) {
         rgb_led_toggle(RGB_LEFT);
     }
 }
+
+
 
 // Updates button states, handles LED colors, and manages double tap count
 void button_task_execute(void)
