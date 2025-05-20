@@ -109,7 +109,7 @@ void distance_travelled_display(void)
 	kilometres = metres / METER_TO_KILOMETRE;
 	switch (system_info.dist_units) {
 	case KM:
-		snprintf(buffer_info, sizeof(buffer_info), "%u.%02lu KM", kilometres, (metres - kilometres * METER_TO_KILOMETRE) * 100 / METER_TO_KILOMETRE);
+		snprintf(buffer_info, sizeof(buffer_info), "%u.%02lu KM", kilometres, (metres - kilometres * METER_TO_KILOMETRE) * PERCENT_SCALE / METER_TO_KILOMETRE);
 	break;
 	case YD:
 		yards = metres * METER_TO_YARD;
@@ -142,21 +142,4 @@ void display_task_execute(void)
 	ssd1306_SetCursor(CURSOR_ORIGIN_X, CURSOR_NEW_LINE_Y);
 	ssd1306_WriteString(buffer_info, FONT, COLOUR);
 	ssd1306_UpdateScreen();
-
-//	Program for debugging with TeraTerm
-//	static char buffer_a[50];
-//
-//	switch (system_info.display_state) {
-//		case STATE_CURRENT_STEPS:
-//			snprintf(buffer_a, sizeof(buffer_a), "current steps");
-//		break;
-//		case STATE_GOAL_PROGRESS:
-//			snprintf(buffer_a, sizeof(buffer_a), "goal progress\n\r");
-//		break;
-//		case STATE_DISTANCE_TRAVELLED:
-//			snprintf(buffer_a, sizeof(buffer_a), "distance travelled\n\r");
-//		break;
-//
-//	}
-//	HAL_UART_Transmit(&huart2, (uint8_t*) buffer_a, sizeof(buffer_a), HAL_MAX_DELAY);
 }
