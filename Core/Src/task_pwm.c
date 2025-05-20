@@ -39,4 +39,3 @@ void pwm_task(void)
 	}
 	pwm_setDutyCycle(&htim2, TIM_CHANNEL_3, duty_cycle);
 }
-

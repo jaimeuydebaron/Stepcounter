@@ -13,9 +13,12 @@
 #include "rgb.h"
 #include "pwm.h"
 
-/* Program */
+// Percentage value scaler
 #define PERCENT_SCALE 100
 
+/* Program */
+
+// Turns on LD1 when in testing mode
 void testing_lights(void)
 {
 	system_info_t system_info = get_system_info();
@@ -26,7 +29,7 @@ void testing_lights(void)
 	}
 }
 
-
+// Changes DS1-DS4 depending on the percentage of our goal
 void goal_progress_lights(void)
 {
 	system_info_t system_info = get_system_info();
@@ -51,11 +54,9 @@ void goal_progress_lights(void)
 	}
 }
 
-
+// Main lights task handler
 void blinky_task_execute(void)
 {
 	testing_lights();
 	goal_progress_lights();
 }
-
-
