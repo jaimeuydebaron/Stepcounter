@@ -4909,6 +4909,7 @@ void system_info_init(void)
 {
  80025c8:	b580      	push	{r7, lr}
  80025ca:	af00      	add	r7, sp, #0
+	// States
 	system_info.prev_state = STATE_NORMAL_OPERATION;
  80025cc:	4b11      	ldr	r3, [pc, #68]	@ (8002614 <system_info_init+0x4c>)
  80025ce:	2200      	movs	r2, #0
@@ -4925,14 +4926,20 @@ void system_info_init(void)
  80025de:	4b0d      	ldr	r3, [pc, #52]	@ (8002614 <system_info_init+0x4c>)
  80025e0:	2200      	movs	r2, #0
  80025e2:	711a      	strb	r2, [r3, #4]
+
+	// Current steps display units
 	system_info.step_goal_units = STEPS;
  80025e4:	4b0b      	ldr	r3, [pc, #44]	@ (8002614 <system_info_init+0x4c>)
  80025e6:	2200      	movs	r2, #0
  80025e8:	70da      	strb	r2, [r3, #3]
+
+	// Distance travelled display units
 	system_info.dist_units = KM;
  80025ea:	4b0a      	ldr	r3, [pc, #40]	@ (8002614 <system_info_init+0x4c>)
  80025ec:	2200      	movs	r2, #0
  80025ee:	715a      	strb	r2, [r3, #5]
+
+	// Steps
 	system_info.steps = STARTING_STEPS;
  80025f0:	4b08      	ldr	r3, [pc, #32]	@ (8002614 <system_info_init+0x4c>)
  80025f2:	2200      	movs	r2, #0
@@ -4941,6 +4948,8 @@ void system_info_init(void)
  80025f6:	4b07      	ldr	r3, [pc, #28]	@ (8002614 <system_info_init+0x4c>)
  80025f8:	2200      	movs	r2, #0
  80025fa:	811a      	strh	r2, [r3, #8]
+
+	// Goal
 	system_info.saved_goal = STARTING_GOAL;
  80025fc:	4b05      	ldr	r3, [pc, #20]	@ (8002614 <system_info_init+0x4c>)
  80025fe:	22fa      	movs	r2, #250	@ 0xfa

@@ -59,14 +59,23 @@ static system_info_t system_info;
 
 void system_info_init(void)
 {
+	// States
 	system_info.prev_state = STATE_NORMAL_OPERATION;
 	system_info.current_state = STATE_NORMAL_OPERATION;
 	system_info.display_state = STATE_CURRENT_STEPS;
 	system_info.goal_state = GOAL_NORMAL;
+
+	// Current steps display units
 	system_info.step_goal_units = STEPS;
+
+	// Distance travelled display units
 	system_info.dist_units = KM;
+
+	// Steps
 	system_info.steps = STARTING_STEPS;
 	system_info.distance = STARTING_DISTANCE;
+
+	// Goal
 	system_info.saved_goal = STARTING_GOAL;
 	system_info.displayed_goal = system_info.saved_goal;
 }

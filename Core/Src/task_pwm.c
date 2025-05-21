@@ -33,7 +33,6 @@ void pwm_init(void)
 void pwm_task(void)
 {
 	duty_cycle = duty_cycle + DUTY_PERCENT_INCREASE;
-
 	if (duty_cycle > MAX_DUTY) {
 		duty_cycle = 0;
 	}
