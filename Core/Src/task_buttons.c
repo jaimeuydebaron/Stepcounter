@@ -36,13 +36,13 @@ static uint32_t steps; // Tracks the number of steps incremented by UP button pr
 // Switches to the testing state if a double tap is detected and updates the system state
 void switch_to_testing(void)
 {
-    system_info_t system_info = get_system_info();
+    system_info_states_t system_info_states = get_system_info_states();
     double_tap_count++;
-    if (double_tap_count <= DOUBLE_TAP_THRESHOLD && !just_switched_to_testing && system_info.goal_state != GOAL_SET) {
-        if (system_info.current_state == STATE_TESTING) {
+    if (double_tap_count <= DOUBLE_TAP_THRESHOLD && !just_switched_to_testing && system_info_states.goal_state != GOAL_SET) {
+        if (system_info_states.current_state == STATE_TESTING) {
             current_main_state = prev_main_state;
         } else {
-            prev_main_state = system_info.current_state;
+            prev_main_state = system_info_states.current_state;
             current_main_state = STATE_TESTING;
         }
         set_system_info_current_state(current_main_state);
@@ -58,9 +58,10 @@ void switch_to_testing(void)
 // Checks button presses and performs respective actions (increment steps, switch states, etc.)
 void check_buttons(void)
 {
-	system_info_t system_info = get_system_info();
-    if (buttons_checkButton(UP) == PUSHED && system_info.current_state == STATE_NORMAL_OPERATION && system_info.goal_state == GOAL_NORMAL) {
-		steps = system_info.steps;
+	system_info_states_t system_info_states = get_system_info_states();
+	system_info_steps_t system_info_steps = get_system_info_steps();
+    if (buttons_checkButton(UP) == PUSHED && system_info_states.current_state == STATE_NORMAL_OPERATION && system_info_states.goal_state == GOAL_NORMAL) {
+		steps = system_info_steps.steps;
 		steps += STEP_INCREMENT;
 		set_system_info_steps(steps);
     }

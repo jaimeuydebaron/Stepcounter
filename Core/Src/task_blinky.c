@@ -27,8 +27,8 @@
 // Turns on LD1 when in testing mode
 void testing_lights(void)
 {
-	system_info_t system_info = get_system_info();
-	if (system_info.current_state == STATE_TESTING) {
+	system_info_states_t system_info_states = get_system_info_states();
+	if (system_info_states.current_state == STATE_TESTING) {
 		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_SET);
 	} else {
 		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_RESET);
@@ -38,8 +38,9 @@ void testing_lights(void)
 // Changes DS1-DS4 depending on the percentage of our goal
 void goal_progress_lights(void)
 {
-	system_info_t system_info = get_system_info();
-	uint8_t percentage = (system_info.steps * PERCENT_SCALE) / system_info.saved_goal;
+	system_info_steps_t system_info_steps = get_system_info_steps();
+	system_info_goal_t system_info_goal = get_system_info_goal();
+	uint8_t percentage = (system_info_steps.steps * PERCENT_SCALE) / system_info_goal.saved_goal;
 	if (percentage < TWENT_FIVE_PERCENT) {
 		pwm_setDutyCycle(&htim2, TIM_CHANNEL_3, percentage * 4);
 	} else {

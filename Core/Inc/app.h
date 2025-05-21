@@ -41,17 +41,34 @@ typedef struct {
 	main_state_t prev_state;
 	main_state_t current_state;
 	display_state_t display_state;
-	step_goal_units_t step_goal_units;
 	goal_state_t goal_state;
+} system_info_states_t;
+
+typedef struct {
+	step_goal_units_t step_goal_units;
 	dist_units_t dist_units;
+} system_info_units_t;
+
+typedef struct {
     int16_t steps;
     uint16_t distance;
+} system_info_steps_t;
+
+typedef struct {
     uint16_t displayed_goal;
     uint16_t saved_goal;
-} system_info_t;
+} system_info_goal_t;
 
 void app_main(void);
-system_info_t get_system_info(void);
+
+system_info_states_t get_system_info_states(void);
+
+system_info_units_t get_system_info_units(void);
+
+system_info_steps_t get_system_info_steps(void);
+
+system_info_goal_t get_system_info_goal(void);
+
 void system_info_init(void);
 
 void set_system_info_display(display_state_t current_display_state);

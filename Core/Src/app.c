@@ -55,29 +55,32 @@ static uint32_t displayTaskNextRun;
 static uint32_t imuTaskNextRun;
 
 // System information structure
-static system_info_t system_info;
+static system_info_states_t system_info_states;
+static system_info_units_t system_info_units;
+static system_info_steps_t system_info_steps;
+static system_info_goal_t system_info_goal;
 
 void system_info_init(void)
 {
 	// States
-	system_info.prev_state = STATE_NORMAL_OPERATION;
-	system_info.current_state = STATE_NORMAL_OPERATION;
-	system_info.display_state = STATE_CURRENT_STEPS;
-	system_info.goal_state = GOAL_NORMAL;
+	system_info_states.prev_state = STATE_NORMAL_OPERATION;
+	system_info_states.current_state = STATE_NORMAL_OPERATION;
+	system_info_states.display_state = STATE_CURRENT_STEPS;
+	system_info_states.goal_state = GOAL_NORMAL;
 
 	// Current steps display units
-	system_info.step_goal_units = STEPS;
+	system_info_units.step_goal_units = STEPS;
 
 	// Distance travelled display units
-	system_info.dist_units = KM;
+	system_info_units.dist_units = KM;
 
 	// Steps
-	system_info.steps = STARTING_STEPS;
-	system_info.distance = STARTING_DISTANCE;
+	system_info_steps.steps = STARTING_STEPS;
+	system_info_steps.distance = STARTING_DISTANCE;
 
 	// Goal
-	system_info.saved_goal = STARTING_GOAL;
-	system_info.displayed_goal = system_info.saved_goal;
+	system_info_goal.saved_goal = STARTING_GOAL;
+	system_info_goal.displayed_goal = system_info_goal.saved_goal;
 }
 
 // Main scheduler
@@ -127,58 +130,75 @@ void app_main(void)
 	}
 }
 
-// Setting functions for system_info elements
-system_info_t get_system_info(void)
+// Getting function for system_info elements
+system_info_states_t get_system_info_states(void)
 {
-	return system_info;
+	return system_info_states;
 }
 
+system_info_units_t get_system_info_units(void)
+{
+	return system_info_units;
+}
+
+system_info_steps_t get_system_info_steps(void)
+{
+	return system_info_steps;
+}
+
+system_info_goal_t get_system_info_goal(void)
+{
+	return system_info_goal;
+}
+
+
+// Setting functions for system_info elements
 void set_system_info_display(display_state_t current_display_state)
 {
-	system_info.display_state = current_display_state;
+	system_info_states.display_state = current_display_state;
 }
 
 void set_system_info_current_state(main_state_t current_main_state)
 {
-	system_info.current_state = current_main_state;
+	system_info_states.current_state = current_main_state;
 }
 
 void set_system_info_prev_state(main_state_t prev_main_state)
 {
-	system_info.prev_state = prev_main_state;
+	system_info_states.prev_state = prev_main_state;
 }
 
 void set_system_info_goal_state(goal_state_t current_goal_state)
 {
-	system_info.goal_state = current_goal_state;
+	system_info_states.goal_state = current_goal_state;
 }
 
 void set_system_info_step_goal_units(step_goal_units_t current_goal_units)
 {
-	system_info.step_goal_units = current_goal_units;
+	system_info_units.step_goal_units = current_goal_units;
 }
 
 void set_system_info_step_dist_units(dist_units_t current_dist_units)
 {
-	system_info.dist_units = current_dist_units;
+	system_info_units.dist_units = current_dist_units;
 }
 
 void set_system_info_steps(int16_t current_steps)
 {
-	system_info.steps = current_steps;
+	system_info_steps.steps = current_steps;
 }
 
 void set_system_info_distance(uint16_t current_distance)
 {
-	system_info.distance = current_distance;
+	system_info_steps.distance = current_distance;
 }
 
 void set_system_info_displayed_goal(uint16_t current_displayed_goal)
 {
-	system_info.displayed_goal = current_displayed_goal;
+	system_info_goal.displayed_goal = current_displayed_goal;
 }
 
 void set_system_info_saved_goal(uint16_t current_saved_goal)
 {
-	system_info.saved_goal = current_saved_goal;
+	system_info_goal.saved_goal = current_saved_goal;
 }
