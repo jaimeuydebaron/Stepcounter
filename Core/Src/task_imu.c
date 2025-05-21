@@ -62,10 +62,4 @@ void imu_task_execute(void)
 	}
 
 	acceleration = acceleration_magnitude(averages.avg_x, averages.avg_y, averages.avg_z);
-
-
-	//snprintf(buffer, sizeof(buffer), "x: %d | y: %d | z: %d \r\n", acc_x, acc_y, acc_z);
-    //snprintf(buffer, sizeof(buffer), "x: %d | y: %d | z: %d | steps: %d | accel: %ld\r\n", averages.avg_x, averages.avg_y, averages.avg_z, steps, acceleration);
- 	//HAL_UART_Transmit(&huart2, (uint16_t*) buffer, sizeof(buffer), BUFFER_SIZE);
-
 }

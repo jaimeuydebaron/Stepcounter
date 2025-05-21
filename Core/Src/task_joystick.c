@@ -135,7 +135,7 @@ void joystick_get_pos(void)
 void testing_add_steps(void)
 {
 	system_info_t system_info = get_system_info();
-	if ((system_info.current_state == STATE_TESTING) && (system_info.steps <= system_info.saved_goal) && (system_info.goal_state == GOAL_NORMAL)) {
+	if (system_info.current_state == STATE_TESTING && system_info.steps <= system_info.saved_goal && system_info.goal_state == GOAL_NORMAL) {
 		current_steps = system_info.steps;
 		current_steps += (joystick.y_percentage / 100.0f) * (system_info.saved_goal * 0.01f);
 		if (current_steps >= system_info.saved_goal) {
@@ -165,7 +165,6 @@ void joystick_set_percentage(void)
 	joystick.x_percentage = PERCENT_RESET;
 	if (joystick.x_pos < (X_CENTRE - JOYSTICK_TOLERANCE)) {
 		joystick.x_percentage = PERCENT_SCALER * (X_CENTRE - joystick.x_pos) / SPACE_RIGHT;
-
 	} else if (joystick.x_pos > (X_CENTRE + JOYSTICK_TOLERANCE)) {
 		joystick.x_percentage = PERCENT_SCALER * (joystick.x_pos - X_CENTRE) / SPACE_LEFT;
 	}
@@ -179,30 +178,36 @@ void joystick_set_percentage(void)
 	}
 }
 
-// Changes the current screen based on left/right joystick movement
-void change_screen(void)
+// Switch-case to change the screens
+void screen_change_handler(system_info_t system_info)
+{
+	switch (system_info.display_state) {
+		case STATE_CURRENT_STEPS:
+			current_display_state = moved_left ? STATE_GOAL_PROGRESS : STATE_DISTANCE_TRAVELLED;
+			prev_display_state = STATE_CURRENT_STEPS;
+			break;
+		case STATE_GOAL_PROGRESS:
+			current_display_state = moved_left ? STATE_DISTANCE_TRAVELLED : STATE_CURRENT_STEPS;
+			prev_display_state = STATE_GOAL_PROGRESS;
+			break;
+		case STATE_DISTANCE_TRAVELLED:
+			current_display_state = moved_left ? STATE_CURRENT_STEPS : STATE_GOAL_PROGRESS;
+			prev_display_state = STATE_DISTANCE_TRAVELLED;
+			break;
+		default:
+			break;
+	}
+}
+
+// Determines whether a screen change is required
+void detect_change_screen(void)
 {
 	system_info_t system_info = get_system_info();
 	if (!just_switched_screen && system_info.goal_state == GOAL_NORMAL) {
 		moved_left  = joystick.x_pos < (X_CENTRE - JOYSTICK_TOLERANCE);
 		moved_right = joystick.x_pos > (X_CENTRE + JOYSTICK_TOLERANCE);
 		if (moved_left || moved_right) {
-			switch (system_info.display_state) {
-				case STATE_CURRENT_STEPS:
-					current_display_state = moved_left ? STATE_GOAL_PROGRESS : STATE_DISTANCE_TRAVELLED;
-					prev_display_state = STATE_CURRENT_STEPS;
-					break;
-				case STATE_GOAL_PROGRESS:
-					current_display_state = moved_left ? STATE_DISTANCE_TRAVELLED : STATE_CURRENT_STEPS;
-					prev_display_state = STATE_GOAL_PROGRESS;
-					break;
-				case STATE_DISTANCE_TRAVELLED:
-					current_display_state = moved_left ? STATE_CURRENT_STEPS : STATE_GOAL_PROGRESS;
-					prev_display_state = STATE_DISTANCE_TRAVELLED;
-					break;
-				default:
-					break;
-			}
+			screen_change_handler(system_info);
 			just_switched_screen = true;
 		}
 		set_system_info_display(current_display_state);
@@ -234,56 +239,69 @@ void change_units(void)
 }
 
 // Detects long press of joystick button to switch between goal states (NORMAL <-> SET)
+void handle_goal_toggle(system_info_t system_info)
+{
+	old_goal = system_info.saved_goal;
+	switch (buttons_checkButton(JOYSTICK)) {
+	case PUSHED:
+		if (!toggle_counter) {
+			start_tick = HAL_GetTick();  // Start timing on press
+			toggle_counter = true;
+		}
+		break;
+	case RELEASED:
+		toggle_counter = false;
+		duration = HAL_GetTick() - start_tick;  // Update duration on release
+		if (duration < JOYSTICK_HOLD_THRESHOLD) {  // Quick press
+			if (system_info.goal_state == GOAL_SET) {
+				switch_goal = !switch_goal;
+			}
+			save_goal = false;
+		}
+		break;
+	case NO_CHANGE:
+	default:
+		if (toggle_counter) {
+			duration = HAL_GetTick() - start_tick;
+			if (duration >= JOYSTICK_HOLD_THRESHOLD) {  // Long press
+				switch_goal = !switch_goal;
+				save_goal = (system_info.goal_state == GOAL_SET);
+				toggle_counter = false;
+			}
+		}
+		break;
+	}
+	current_goal_state = switch_goal ? GOAL_SET : GOAL_NORMAL;
+	if (save_goal) {
+		set_system_info_saved_goal(system_info.displayed_goal);
+	} else {
+		set_system_info_saved_goal(old_goal);
+	}
+}
+
+// Reset the goal state
+void reset_goal_state(void)
+{
+	toggle_counter = false;
+	switch (buttons_checkButton(JOYSTICK)) {
+	default:
+		set_system_info_goal_state(GOAL_NORMAL);
+		break;
+	}
+}
+
+// Switch between goal setting and goal progress
 void switch_to_goal_setting(void)
 {
 	system_info_t system_info = get_system_info();
-	old_goal = system_info.saved_goal;
 	if (system_info.display_state == STATE_GOAL_PROGRESS) {
-		switch (buttons_checkButton(JOYSTICK)) {
-		case PUSHED:
-			if (!toggle_counter) {
-				start_tick = HAL_GetTick();  // Start timing *only* in GOAL_PROGRESS
-				toggle_counter = true;
-			}
-			break;
-		case RELEASED:
-			toggle_counter = false;
-			if (duration < JOYSTICK_HOLD_THRESHOLD) {  // Quick press
-				if (system_info.goal_state == GOAL_SET) {
-					switch_goal = !switch_goal;
-				}
-				save_goal = false;
-			}
-			break;
-		case NO_CHANGE:
-		default:
-			if (toggle_counter) {
-				duration = HAL_GetTick() - start_tick;
-
-				if (duration >= JOYSTICK_HOLD_THRESHOLD) {  // Held for 1s
-					switch_goal = !switch_goal;
-					save_goal = (system_info.goal_state == GOAL_SET);  // Save only if already in SET
-					toggle_counter = false;
-				}
-			}
-			break;
-		}
-		current_goal_state = switch_goal ? GOAL_SET : GOAL_NORMAL;
-		if (save_goal) {
-			set_system_info_saved_goal(system_info.displayed_goal);
-		} else {
-			set_system_info_saved_goal(old_goal);
-		}
+		handle_goal_toggle(system_info);
 	} else {
-		toggle_counter = false;
-		switch (buttons_checkButton(JOYSTICK)) {
-		default:
-			set_system_info_goal_state(GOAL_NORMAL);
-			break;
-		}
+		reset_goal_state();
 	}
 	set_system_info_goal_state(current_goal_state);
 }
+
 
 // Updates the goal value from the potentiometer input when in GOAL_SET state
 void change_goal(void)
@@ -328,7 +346,7 @@ void joystick_task_execute(void)
 {
 	joystick_get_pos();
 	joystick_set_percentage();
-	change_screen();
+	detect_change_screen();
 	change_units();
 	switch_to_goal_setting();
 	change_goal();
