@@ -16,9 +16,10 @@
 #include "buttons.h"
 #include "main.h"
 #include "task_pwm.h"
+#include "task_steps.h"
 
 // Defines for button control and threshold values
-#define STEP_INCREMENT 80                // Steps to increment when UP button is pressed
+
 #define DOUBLE_TAP_THRESHOLD 67         // Threshold to trigger double tap action
 
 // Static variables for button press management
@@ -59,11 +60,9 @@ void switch_to_testing(void)
 void check_buttons(void)
 {
 	system_info_states_t system_info_states = get_system_info_states();
-	system_info_steps_t system_info_steps = get_system_info_steps();
+
     if (buttons_checkButton(UP) == PUSHED && system_info_states.current_state == STATE_NORMAL_OPERATION && system_info_states.goal_state == GOAL_NORMAL) {
-		steps = system_info_steps.steps;
-		steps += STEP_INCREMENT;
-		set_system_info_steps(steps);
+    	add_eighty_steps();
     }
     if (buttons_checkButton(DOWN) == PUSHED) {
         rgb_led_toggle(RGB_DOWN);

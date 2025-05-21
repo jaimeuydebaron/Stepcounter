@@ -17,6 +17,7 @@
 #include "lp_filter.h"
 #include "peak_detection.h"
 #include "app.h"
+#include "task_steps.h"
 
 // Buffer size
 #define BUFFER_SIZE 100
@@ -25,7 +26,7 @@
 
 // Required variables for the average
 static avg_t averages;
-static int steps;
+
 static int32_t acceleration;
 //static char buffer[BUFFER_SIZE];
 
@@ -39,7 +40,6 @@ void imu_init(void) {
 void imu_task_execute(void)
 {
 	system_info_states_t system_info_states = get_system_info_states();
-	system_info_steps_t system_info_steps = get_system_info_steps();
 
 	uint8_t acc_x_low = imu_lsm6ds_read_byte(OUTX_L_XL);
 	uint8_t acc_x_high = imu_lsm6ds_read_byte(OUTX_H_XL);
@@ -57,9 +57,7 @@ void imu_task_execute(void)
 	averages = filter_task(acc_x, acc_y, acc_z);
 
 	if (system_info_states.current_state == STATE_NORMAL_OPERATION && system_info_states.goal_state == GOAL_NORMAL && detect_peak(averages.avg_x, averages.avg_y, averages.avg_z)) {
-		steps = system_info_steps.steps;
-		steps += 1;
-		set_system_info_steps(steps);
+		add_real_step();
 	}
 
 	acceleration = acceleration_magnitude(averages.avg_x, averages.avg_y, averages.avg_z);

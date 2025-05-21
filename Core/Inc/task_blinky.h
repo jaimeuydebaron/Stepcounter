@@ -9,6 +9,9 @@
 #define TASK_BLINKY_H_
 
 void testing_lights(void);
+
+void goal_progress_lights(void);
+
 void blinky_task_execute(void);
 
 #endif /* TASK_BLINKY_H_ */

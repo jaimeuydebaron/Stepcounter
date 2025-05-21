@@ -9,6 +9,7 @@
 #define INC_TASK_IMU_H_
 
 void imu_init(void);
+
 void imu_task_execute(void);
 
 #endif /* INC_TASK_IMU_H_ */

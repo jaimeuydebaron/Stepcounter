@@ -15,7 +15,6 @@ typedef enum {
 	STATE_TESTING,
 } main_state_t;
 
-
 typedef enum {
 	STATE_CURRENT_STEPS,
 	STATE_GOAL_PROGRESS,

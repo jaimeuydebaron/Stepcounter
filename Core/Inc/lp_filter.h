@@ -7,11 +7,9 @@
 
 #ifndef INC_LP_FILTER_H_
 #define INC_LP_FILTER_H_
-#define BUFF_SIZE 40
-
 #include "stdint.h"
 
-
+#define BUFF_SIZE 40
 
 typedef struct {
 	uint8_t current_index;
@@ -28,7 +26,7 @@ typedef struct {
 } avg_t;
 
 void filter_init(void);
-avg_t filter_task(int16_t x, int16_t y, int16_t z);
 
+avg_t filter_task(int16_t x, int16_t y, int16_t z);
 
 #endif /* INC_LP_FILTER_H_ */
