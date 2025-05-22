@@ -9,6 +9,7 @@
 #define SRC_TASK_PWM_H_
 
 void pwm_task(void);
+
 void pwm_init(void);
 
 #endif /* SRC_TASK_PWM_H_ */

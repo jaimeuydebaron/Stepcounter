@@ -31,14 +31,17 @@ Core/Src/app.o: ../Core/Src/app.c ../Core/Inc/main.h \
  ../Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_i2c_ex.h \
  ../Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_pwr.h \
  ../Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_pwr_ex.h \
+ ../Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_spi.h \
+ ../Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_spi_ex.h \
  ../Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_tim.h \
  ../Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_tim_ex.h \
  ../Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_uart.h \
  ../Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_uart_ex.h \
  ../Core/Inc/gpio.h ../Core/Inc/main.h ../Core/Inc/rgb.h \
- ../Core/Inc/app.h ../Core/Inc/buttons.h ../Core/Inc/task_blinky.h \
- ../Core/Inc/task_buttons.h ../Core/Inc/app.h ../Core/Inc/task_joystick.h \
- ../Core/Inc/task_display.h ../Core/Inc/task_pwm.h
+ ../Core/Inc/app.h ../Core/Inc/buttons.h ../Core/Inc/lp_filter.h \
+ ../Core/Inc/task_blinky.h ../Core/Inc/task_buttons.h \
+ ../Core/Inc/task_joystick.h ../Core/Inc/adc.h ../Core/Inc/task_display.h \
+ ../Core/Inc/task_pwm.h ../Core/Inc/task_imu.h
 ../Core/Inc/main.h:
 ../Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal.h:
 ../Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_ll_system.h:
@@ -72,6 +75,8 @@ Core/Src/app.o: ../Core/Src/app.c ../Core/Inc/main.h \
 ../Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_i2c_ex.h:
 ../Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_pwr.h:
 ../Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_pwr_ex.h:
+../Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_spi.h:
+../Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_spi_ex.h:
 ../Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_tim.h:
 ../Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_tim_ex.h:
 ../Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_uart.h:
@@ -81,9 +86,11 @@ Core/Src/app.o: ../Core/Src/app.c ../Core/Inc/main.h \
 ../Core/Inc/rgb.h:
 ../Core/Inc/app.h:
 ../Core/Inc/buttons.h:
+../Core/Inc/lp_filter.h:
 ../Core/Inc/task_blinky.h:
 ../Core/Inc/task_buttons.h:
-../Core/Inc/app.h:
 ../Core/Inc/task_joystick.h:
+../Core/Inc/adc.h:
 ../Core/Inc/task_display.h:
 ../Core/Inc/task_pwm.h:
+../Core/Inc/task_imu.h:

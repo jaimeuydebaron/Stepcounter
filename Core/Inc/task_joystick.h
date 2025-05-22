@@ -7,7 +7,7 @@
 
 #ifndef SRC_TASK_JOYSTICK_H_
 #define SRC_TASK_JOYSTICK_H_
-#include "app.h"
+#include "adc.h"
 
 typedef struct {
     uint16_t x_pos;
@@ -22,25 +22,16 @@ joystick_info_t get_joystick_info(void);
 
 void joystick_get_pos(void);
 
-void testing_add_steps(void);
-
-void testing_subtract_steps(void);
-
 void joystick_set_percentage(void);
 
-void change_screen(void);
+void screen_change_handler(system_info_states_t system_info_states);
+
+void detect_change_screen(void);
 
 void change_units(void);
-
-void switch_to_goal_setting(void);
-
-void change_goal(void);
-
-void play_buzzer(void);
 
 void joystick_task_execute(void);
 
 void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc);
-
 
 #endif /* SRC_TASK_JOYSTICK_H_ */
