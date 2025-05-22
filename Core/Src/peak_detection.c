@@ -20,7 +20,7 @@
 // Acceleration calculation definitions
 #define ACCELERATION_UPPER_THRESHOLD 290000000
 #define ACCELERATION_LOWER_THRESHOLD 250000000
-#define STEP_MIN_PERIOD 50
+#define STEP_MIN_PERIOD 55
 #define STEP_MAX_PERIOD 150
 
 // Required peak detection variables

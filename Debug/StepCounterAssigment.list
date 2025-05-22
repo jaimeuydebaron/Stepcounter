@@ -7107,7 +7107,7 @@ bool detect_peak(int16_t x, int16_t y, int16_t z)
  800331c:	d80b      	bhi.n	8003336 <detect_peak+0x8a>
  800331e:	4b14      	ldr	r3, [pc, #80]	@ (8003370 <detect_peak+0xc4>)
  8003320:	681b      	ldr	r3, [r3, #0]
- 8003322:	2b32      	cmp	r3, #50	@ 0x32
+ 8003322:	2b37      	cmp	r3, #55	@ 0x37
  8003324:	dd07      	ble.n	8003336 <detect_peak+0x8a>
 			peak_detected = false;
  8003326:	4b11      	ldr	r3, [pc, #68]	@ (800336c <detect_peak+0xc0>)
