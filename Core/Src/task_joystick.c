@@ -22,8 +22,6 @@
 #include "task_steps.h"
 #include "task_goal.h"
 
-/* Program */
-
 // Joystick Center Calibration and Tolerance
 #define JOYSTICK_TOLERANCE 400
 #define X_CENTRE 2280
@@ -48,17 +46,15 @@
 // Testing State Step Change Parameters
 #define TEST_CHANGE_STEPS_SCALER 0.01
 
-
-
 // Joystick Hold/Press Time Thresholds
 #define JOYSTICK_PRESS_THRESHOLD 10
+
+/* Program */
 
 // ADC and Joystick Position Data (used in joystick_get_pos)
 static uint16_t raw_adc[3];
 static joystick_info_t joystick;
-
 static uint16_t potentiometer;
-
 
 // Joystick Screen & Unit Switching Flags (used in change_screen, change_units)
 static bool just_switched_screen = false;
@@ -70,7 +66,6 @@ static bool moved_right;
 static display_state_t current_display_state = STATE_CURRENT_STEPS;
 static dist_units_t current_dist_units;
 static step_goal_units_t current_goal_units;
-
 static display_state_t prev_display_state;
 
 // Initialize joystick struct

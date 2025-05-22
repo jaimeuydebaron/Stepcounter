@@ -151,7 +151,6 @@ system_info_goal_t get_system_info_goal(void)
 	return system_info_goal;
 }
 
-
 // Setting functions for system_info elements
 void set_system_info_display(display_state_t current_display_state)
 {

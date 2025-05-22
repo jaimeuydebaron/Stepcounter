@@ -9,7 +9,7 @@
 #include "app.h"
 #include "task_joystick.h"
 
-#define STEP_INCREMENT 80                // Steps to increment when UP button is pressed
+#define STEP_INCREMENT 80 // Steps to increment when UP button is pressed
 
 /* Program */
 

@@ -11,13 +11,12 @@
 #include "tim.h"
 #include "pwm.h"
 
-/* Program */
-
 // Duty cycle constants
 #define DUTY_PERCENT_INCREASE 10
 #define MAX_DUTY 100
-
 #define PERCENT_SCALE 100
+
+/* Program */
 
 // Duty cycle variable
 static uint8_t duty_cycle = 0;

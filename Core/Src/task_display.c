@@ -36,6 +36,8 @@
 #define METER_TO_YARD 1.0936133
 #define PERCENT_SCALE 100
 
+/* Program */
+
 // Alternate units for display
 static uint16_t percentage;
 static uint16_t yards;

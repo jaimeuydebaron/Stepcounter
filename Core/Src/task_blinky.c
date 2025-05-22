@@ -15,6 +15,7 @@
 
 // Percentage value scaler
 #define PERCENT_SCALE 100
+#define LED_SCALER 4
 
 // Percentage value definitions
 #define TWENT_FIVE_PERCENT 25
@@ -42,7 +43,7 @@ void goal_progress_lights(void)
 	system_info_goal_t system_info_goal = get_system_info_goal();
 	uint8_t percentage = (system_info_steps.steps * PERCENT_SCALE) / system_info_goal.saved_goal;
 	if (percentage < TWENT_FIVE_PERCENT) {
-		pwm_setDutyCycle(&htim2, TIM_CHANNEL_3, percentage * 4);
+		pwm_setDutyCycle(&htim2, TIM_CHANNEL_3, percentage * LED_SCALER);
 	} else {
 		pwm_setDutyCycle(&htim2, TIM_CHANNEL_3, FULL_PERCENT);
 	}

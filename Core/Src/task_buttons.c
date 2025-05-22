@@ -19,8 +19,9 @@
 #include "task_steps.h"
 
 // Defines for button control and threshold values
-
 #define DOUBLE_TAP_THRESHOLD 67         // Threshold to trigger double tap action
+
+/* Program */
 
 // Static variables for button press management
 static uint8_t double_tap_count = 135; // Counter for double tap detection
@@ -32,7 +33,6 @@ static main_state_t prev_main_state;    // Previous state of the system
 static main_state_t current_main_state; // Current state of the system
 
 // Static variable for step tracking
-static uint32_t steps; // Tracks the number of steps incremented by UP button presses
 
 // Switches to the testing state if a double tap is detected and updates the system state
 void switch_to_testing(void)

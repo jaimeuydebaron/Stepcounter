@@ -27,25 +27,25 @@ Idx Name          Size      VMA       LMA       File off  Algn
                   ALLOC
  11 .ARM.attributes 00000028  00000000  00000000  0000f09c  2**0
                   CONTENTS, READONLY
- 12 .debug_info   0001ea6f  00000000  00000000  0000f0c4  2**0
+ 12 .debug_info   0001ea5e  00000000  00000000  0000f0c4  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 13 .debug_abbrev 00005121  00000000  00000000  0002db33  2**0
+ 13 .debug_abbrev 00005121  00000000  00000000  0002db22  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 14 .debug_aranges 00001a60  00000000  00000000  00032c58  2**3
+ 14 .debug_aranges 00001a60  00000000  00000000  00032c48  2**3
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 15 .debug_rnglists 00001444  00000000  00000000  000346b8  2**0
+ 15 .debug_rnglists 00001444  00000000  00000000  000346a8  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 16 .debug_macro  0001cc11  00000000  00000000  00035afc  2**0
+ 16 .debug_macro  0001cc17  00000000  00000000  00035aec  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 17 .debug_line   00028922  00000000  00000000  0005270d  2**0
+ 17 .debug_line   00028922  00000000  00000000  00052703  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 18 .debug_str    0009d7dc  00000000  00000000  0007b02f  2**0
+ 18 .debug_str    0009d7e9  00000000  00000000  0007b025  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 19 .comment      00000043  00000000  00000000  0011880b  2**0
+ 19 .comment      00000043  00000000  00000000  0011880e  2**0
                   CONTENTS, READONLY
- 20 .debug_frame  000063f8  00000000  00000000  00118850  2**2
+ 20 .debug_frame  000063f8  00000000  00000000  00118854  2**2
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 21 .debug_line_str 0000007e  00000000  00000000  0011ec48  2**0
+ 21 .debug_line_str 0000007e  00000000  00000000  0011ec4c  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
 
 Disassembly of section .text:
@@ -5278,7 +5278,6 @@ system_info_goal_t get_system_info_goal(void)
 
 08002828 <set_system_info_display>:
 
-
 // Setting functions for system_info elements
 void set_system_info_display(display_state_t current_display_state)
 {
@@ -9077,7 +9076,7 @@ void goal_progress_lights(void)
  8003dee:	781b      	ldrb	r3, [r3, #0]
  8003df0:	2b18      	cmp	r3, #24
  8003df2:	d809      	bhi.n	8003e08 <goal_progress_lights+0x60>
-		pwm_setDutyCycle(&htim2, TIM_CHANNEL_3, percentage * 4);
+		pwm_setDutyCycle(&htim2, TIM_CHANNEL_3, percentage * LED_SCALER);
  8003df4:	18bb      	adds	r3, r7, r2
  8003df6:	781b      	ldrb	r3, [r3, #0]
  8003df8:	009b      	lsls	r3, r3, #2
@@ -9167,8 +9166,8 @@ void blinky_task_execute(void)
 	...
 
 08003e7c <switch_to_testing>:
+
 // Static variable for step tracking
-static uint32_t steps; // Tracks the number of steps incremented by UP button presses
 
 // Switches to the testing state if a double tap is detected and updates the system state
 void switch_to_testing(void)
@@ -10562,7 +10561,7 @@ void imu_task_execute(void)
  80047f0:	200008e8 	.word	0x200008e8
 
 080047f4 <joystick_init>:
-
+static step_goal_units_t current_goal_units;
 static display_state_t prev_display_state;
 
 // Initialize joystick struct

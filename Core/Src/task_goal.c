@@ -11,7 +11,10 @@
 #include "buttons.h"
 #include "task_goal.h"
 
+// Joystick hold for 1s threshold
 #define JOYSTICK_HOLD_THRESHOLD 1000
+
+/* Program */
 
 // Goal Setting State Variables (used in switch_to_goal_setting)
 static goal_state_t current_goal_state;
