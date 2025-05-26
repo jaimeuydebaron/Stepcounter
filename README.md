@@ -8,7 +8,7 @@ ENCE361 Step Counter Project: README
 [jbe165@uclive.ac.nz](jbe165@uclive.ac.nz){.uri}
 :::
 
-# Introduction {#sec1}
+# Introduction
 
 The ENCE361 Step Counter project tasked the development of a device that
 tracked a user's steps. The device included an STMicroelectronics
@@ -63,7 +63,7 @@ tasks. The relationships between each module are displayed in Figure
 [1](#fig: dependency graph){reference-type="ref"
 reference="fig: dependency graph"}.
 
-![Final dependency tree.](Dependency Graph.png){#fig: dependency graph
+![Final dependency tree.](Dependency_Graph.png){#fig: dependency graph
 width="15cm"}
 
 The dependency graph highlighted cohesion and limited coupling in the
@@ -195,7 +195,7 @@ reference="fig: python graph"}. This method eliminated double step
 counting and pace-sensitive detection issues seen during testing.
 
 ![Graph of acceleration magnitude while walking at a consistent
-pace.](Python Terminal graph.png){#fig: python graph width="15cm"}
+pace.](Python_Terminal_graph.png){#fig: python graph width="15cm"}
 
 From the graph, values for the upper and lower thresholds were selected
 in addition to the expected period of a step. Once the upper
@@ -248,7 +248,7 @@ The dependency tree was analysed and an ideal dependency tree was drawn
 reference="fig: dependency graph ideal"}).
 
 ![Ideal dependency
-tree.](Dependency Graph Ideal.png){#fig: dependency graph ideal
+tree.](Dependency_Graph_Ideal.png){#fig: dependency graph ideal
 width="15cm"}
 
 The key discrepancies between the ideal and actual dependency trees are
