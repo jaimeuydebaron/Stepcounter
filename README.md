@@ -1,11 +1,10 @@
-::: center
-ENCE361 Step Counter Project: README
+# ENCE361 Step Counter Project README
 
 **Jaime Uy De Baron, 99044236, Josh Bergerson, 16319935**
 
 \*Corresponding author. E-mail:
-[juy13@uclive.ac.nz](juy13@uclive.ac.nz){.uri},
-[jbe165@uclive.ac.nz](jbe165@uclive.ac.nz){.uri}
+[juy13@uclive.ac.nz](juy13@uclive.ac.nz)
+[jbe165@uclive.ac.nz](jbe165@uclive.ac.nz)
 :::
 
 # Introduction
@@ -60,11 +59,9 @@ display:
 
 Modules were used effectively to abstract code and handle distinct
 tasks. The relationships between each module are displayed in Figure
-[1](#fig: dependency graph){reference-type="ref"
-reference="fig: dependency graph"}.
+[1](#fig: dependency graph).
 
-![Final dependency tree.](Dependency_Graph.png){#fig: dependency graph
-width="15cm"}
+![Final dependency tree.](Dependency_Graph.png)
 
 The dependency graph highlighted cohesion and limited coupling in the
 code. The main modules in the first layer were `task_blinky`,
