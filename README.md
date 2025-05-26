@@ -42,7 +42,7 @@ display:
   different units depending on the user's preference.
 
 - Depressing the joystick while viewing the goal progress allows the
-  user to set the goal with the aid of a variable resistor.
+  user to set the goal with the aid of a potentiometer.
 
 - Long pressing the joystick saves the goal, whereas a short press
   reverts to the old goal.
