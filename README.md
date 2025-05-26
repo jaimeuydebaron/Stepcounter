@@ -187,8 +187,7 @@ This method utilises a combination of two thresholds and two timers to
 accurately detect steps. It was observed that a complete step followed
 an oscillation pattern where the magnitude increased above then below
 the waveform's average, as seen in Figure
-[2](#fig: python graph){reference-type="ref"
-reference="fig: python graph"}. This method eliminated double step
+[2](#fig: python graph). This method eliminated double step
 counting and pace-sensitive detection issues seen during testing.
 
 ![Graph of acceleration magnitude while walking at a consistent
@@ -209,20 +208,15 @@ related to this project.
 
 ## CPU Load Analysis
 
-::: {#tab:task_times}
-  **Task**                      **Task Frequency**   **Time ($\mu$s)**
-  --------------------------- -------------------- -------------------
-  `blinky_task_execute()`                        2                  71
-  `button_task_execute()`                       67                 104
-  `joystick_task_execute()`                     67                 186
-  `display_task_execute()`                       7                3197
-  `imu_task_execute()`                         200                 683
+**Table 1: Operation frequency and execution time of various tasks in microseconds.**
 
-  : Operation frequency and execution time of various tasks in
-  microseconds.
-:::
-
-[]{#tab:task_times label="tab:task_times"}
+| Task                     | Task Frequency | Time (μs) |
+|--------------------------|----------------|-----------|
+| `blinky_task_execute()`  | 2              | 71        |
+| `button_task_execute()`  | 67             | 104       |
+| `joystick_task_execute()`| 67             | 186       |
+| `display_task_execute()` | 7              | 3197      |
+| `imu_task_execute()`     | 200            | 683       |
 
 CPU load was calculated using the following equation.
 
@@ -241,12 +235,10 @@ and editing as these required visiting multiple files and ensuring their
 intended operation.
 
 The dependency tree was analysed and an ideal dependency tree was drawn
-(Figure [3](#fig: dependency graph ideal){reference-type="ref"
-reference="fig: dependency graph ideal"}).
+(Figure [3](#fig: dependency graph ideal)).
 
 ![Ideal dependency
-tree.](Dependency_Graph_Ideal.png){#fig: dependency graph ideal
-width="15cm"}
+tree.](Dependency_Graph_Ideal.png)
 
 The key discrepancies between the ideal and actual dependency trees are
 as follows:
