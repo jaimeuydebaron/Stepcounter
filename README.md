@@ -224,7 +224,7 @@ $$Load = \sum T_k \times P_k$$
 The total CPU load was 17.9%. Therefore, no processes are slowed down by
 other functions, and thus the program operates as intended.
 
-## Discussion and Conclusion
+## Discussion
 
 However, the modularisation of the program has its trade-offs. Module
 dependency involved interchanging between multiple layers (Figure
